@@ -18,7 +18,7 @@ service cloud.firestore {
       // If document doesn't exist yet (create), allow
       // Otherwise, gems/credits must match existing values (only server can modify)
       return (!('gems' in request.resource.data) && !('credits' in request.resource.data)) ||
-             !resource.exists ||
+             resource == null ||
              ((request.resource.data.gems == resource.data.gems) &&
               (request.resource.data.credits == resource.data.credits));
     }
@@ -100,12 +100,16 @@ service cloud.firestore {
       allow read: if isOwner(userId);
       
       // Allow create only if user is authenticated and creating their own document
-      allow create: if isAuthenticated() &&
-                       request.auth.uid == userId;
+      // and it can't choose its own credits or mark its own reward
+      allow create: if isOwner(userId) &&
+                       request.resource.data.get('gems', 0) == 0 &&
+                       request.resource.data.get('credits', 0) == 0 &&
+                       !('hasRatedApp' in request.resource.data);
 
       // Allow update only if user owns the document and credits aren't being tampered with
       allow update: if isOwner(userId) &&
-                       creditsUnchanged();
+                       !request.resource.data.diff(resource.data).affectedKeys()
+                         .hasAny(['gems', 'credits', 'hasRatedApp']);
       
       // Allow delete only if user owns the document
       allow delete: if isOwner(userId);

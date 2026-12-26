@@ -7,17 +7,17 @@ import { renderHook, waitFor } from '@testing-library/react';
 import { useImageGeneration } from '../useImageGeneration.js';
 
 // Mock dependencies
-vi.mock('../api/client.js', () => ({
+vi.mock('../../api/client.js', () => ({
   default: {
     post: vi.fn(),
   },
 }));
 
-vi.mock('../contexts/UserContext.jsx', () => ({
+vi.mock('../../contexts/UserContext.jsx', () => ({
   useAuth: () => ({ user: { uid: 'test-user' } }),
 }));
 
-vi.mock('../utils/logger.js', () => ({
+vi.mock('../../utils/logger.js', () => ({
   logger: {
     log: vi.fn(),
     error: vi.fn(),
@@ -39,7 +39,7 @@ describe('useImageGeneration', () => {
   });
 
   it('should generate image successfully', async () => {
-    const { default: apiClient } = await import('../api/client.js');
+    const { default: apiClient } = await import('../../api/client.js');
     apiClient.post.mockResolvedValue({
       data: {
         imageUrl: 'https://example.com/image.jpg',
@@ -64,7 +64,7 @@ describe('useImageGeneration', () => {
   });
 
   it('should handle errors', async () => {
-    const { default: apiClient } = await import('../api/client.js');
+    const { default: apiClient } = await import('../../api/client.js');
     apiClient.post.mockRejectedValue(new Error('API Error'));
 
     const { result } = renderHook(() => useImageGeneration());
