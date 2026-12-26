@@ -708,6 +708,47 @@ app.post('/api/create-payment-intent', authenticateUser, async (req, res) => {
 });
 
 /**
+ * Adds the credits for one payment, once. The Stripe webhook and /api/confirm-payment both
+ * go through here. The payment is saved under Stripe's own ID in the same transaction that adds
+ * the credits, so repeats and simultaneous calls find it already there.
+ */
+async function creditPaymentOnce(paymentIntent, userId, credits) {
+  const payments = db.collection('transactions');
+  const paymentRef = payments.doc(paymentIntent.id);
+  const userRef = db.collection('users').doc(userId);
+  return db.runTransaction(async (transaction) => {
+    const paymentDoc = await transaction.get(paymentRef);
+    // /api/confirm-payment used to save payments under a random ID.
+    const older = await transaction.get(
+      payments.where('paymentIntentId', '==', paymentIntent.id).where('status', '==', 'completed').limit(1)
+    );
+    const userDoc = await transaction.get(userRef);
+    if ((paymentDoc.exists && paymentDoc.data().status === 'completed') || !older.empty) {
+      return { alreadyProcessed: true };
+    }
+
+    const now = admin.firestore.FieldValue.serverTimestamp();
+    const userData = userDoc.exists ? userDoc.data() : {};
+    const current = Math.floor(Math.max(0, Number(userData.gems ?? userData.credits ?? 0) || 0));
+    transaction.set(userRef, {
+      gems: current + credits,
+      updatedAt: now,
+      ...(userDoc.exists ? {} : { createdAt: now }),
+    }, { merge: true });
+    transaction.set(paymentRef, {
+      userId,
+      paymentIntentId: paymentIntent.id,
+      credits,
+      amount: paymentIntent.amount,
+      currency: paymentIntent.currency,
+      status: 'completed',
+      createdAt: now,
+    });
+    return { alreadyProcessed: false };
+  });
+}
+
+/**
  * POST /api/stripe/webhook
  * Handles Stripe webhook events for payment confirmation
  */
@@ -758,79 +799,16 @@ app.post('/api/stripe/webhook', express.raw({ type: 'application/json' }), async
         
         if (userId && userId !== 'anonymous' && creditsToAdd > 0) {
           try {
-            // CRITICAL: Use atomic transaction with document ID as lock
-            // Use paymentIntent.id as document ID - if it exists, already processed
-            // This provides true idempotency even with concurrent webhooks
-            try {
-              await db.runTransaction(async (transaction) => {
-                // Try to create transaction document atomically (acts as lock)
-                const transactionRef = db.collection('transactions').doc(paymentIntent.id);
-                const txDoc = await transaction.get(transactionRef);
-                
-                // If transaction document exists, already processed
-                if (txDoc.exists && txDoc.data().status === 'completed') {
-                  throw new Error('Already processed');
-                }
-                
-                // Add credits atomically
-                const userRef = db.collection('users').doc(userId);
-                const userDoc = await transaction.get(userRef);
-                
-                if (!userDoc.exists) {
-                  transaction.set(userRef, {
-                    gems: creditsToAdd,
-                    createdAt: admin.firestore.FieldValue.serverTimestamp(),
-                    updatedAt: admin.firestore.FieldValue.serverTimestamp(),
-                  });
-                } else {
-                  const userData = userDoc.data();
-                  let currentCredits = userData.gems ?? userData.credits ?? 0;
-                  currentCredits = Math.floor(Math.max(0, Number(currentCredits)));
-                  const newBalance = currentCredits + creditsToAdd;
-                  
-                  transaction.update(userRef, {
-                    gems: newBalance,
-                    updatedAt: admin.firestore.FieldValue.serverTimestamp(),
-                  });
-                }
-                
-                // Log transaction atomically (in same transaction)
-                // Use paymentIntent.id as document ID for true idempotency
-                transaction.set(transactionRef, {
-                  userId,
-                  paymentIntentId: paymentIntent.id,
-                  credits: creditsToAdd,
-                  amount: paymentIntent.amount,
-                  currency: paymentIntent.currency,
-                  status: 'completed',
-                  createdAt: admin.firestore.FieldValue.serverTimestamp(),
-                }, { merge: false }); // merge: false ensures it fails if document exists
-              });
-            } catch (txError) {
-              // If "Already processed", that's expected - ignore
-              if (txError.message === 'Already processed') {
-                console.log(`[webhook] Payment intent ${paymentIntent.id} already processed. Skipping.`);
-                break;
-              }
-              // If document already exists (ALREADY_EXISTS error), also already processed
-              if (txError.code === 6) { // ALREADY_EXISTS
-                console.log(`[webhook] Payment intent ${paymentIntent.id} already processed (document exists). Skipping.`);
-                break;
-              }
-              // Other errors should be thrown to trigger retry
-              throw txError;
+            const { alreadyProcessed } = await creditPaymentOnce(paymentIntent, userId, creditsToAdd);
+            if (alreadyProcessed) {
+              console.log(`[webhook] Payment intent ${paymentIntent.id} already processed. Skipping.`);
+              break;
             }
-            
+
             // Get final balance for logging
             const finalBalance = await getUserCredits(userId);
             console.log(`[webhook] Added ${creditsToAdd} credits to user ${userId}. New balance: ${finalBalance}`);
           } catch (creditError) {
-            // If error is "Already processed", that's expected - ignore it
-            if (creditError.message === 'Already processed') {
-              console.log(`[webhook] Payment intent ${paymentIntent.id} already processed.`);
-              break;
-            }
-            
             console.error('[webhook] Error updating credits:', creditError);
             // Return error so Stripe retries (important for user to get credits)
             return res.status(500).json({ 
@@ -1403,25 +1381,6 @@ app.post('/api/confirm-payment', authenticateUser, async (req, res) => {
       });
     }
 
-    // CRITICAL: Check if transaction already processed (idempotency)
-    const existingTransaction = await db.collection('transactions')
-      .where('paymentIntentId', '==', paymentIntentId)
-      .where('status', '==', 'completed')
-      .limit(1)
-      .get();
-    
-    if (!existingTransaction.empty) {
-      // Transaction already processed, return existing result
-      const existing = existingTransaction.docs[0].data();
-      const currentBalance = await getUserCredits(userId);
-      return res.json({
-        success: true,
-        creditBalance: currentBalance,
-        creditsAdded: existing.credits,
-        message: 'Payment already confirmed',
-      });
-    }
-
     // Retrieve payment intent from Stripe
     const paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId);
 
@@ -1452,28 +1411,13 @@ app.post('/api/confirm-payment', authenticateUser, async (req, res) => {
     // Ensure integer
     creditsToAdd = Math.floor(creditsToAdd);
 
-    // Update user's credit balance (atomic)
-    const newBalance = await addUserCredits(userId, creditsToAdd);
-
-    // Log transaction
-    try {
-      await db.collection('transactions').add({
-        userId,
-        paymentIntentId,
-        credits: creditsToAdd,
-        amount: paymentIntent.amount,
-        currency: paymentIntent.currency,
-        status: 'completed',
-        createdAt: admin.firestore.FieldValue.serverTimestamp(),
-      });
-    } catch (logError) {
-      console.warn('[confirm-payment] Failed to log transaction:', logError);
-    }
+    const { alreadyProcessed } = await creditPaymentOnce(paymentIntent, userId, creditsToAdd);
 
     res.json({
       success: true,
-      creditBalance: newBalance,
+      creditBalance: await getUserCredits(userId),
       creditsAdded: creditsToAdd,
+      ...(alreadyProcessed ? { message: 'Payment already confirmed' } : {}),
     });
   } catch (error) {
     console.error('[confirm-payment] Error:', error);
