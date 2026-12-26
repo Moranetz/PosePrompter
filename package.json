@@ -19,7 +19,7 @@
   "dependencies": {
     "@stripe/react-stripe-js": "^2.4.0",
     "@stripe/stripe-js": "^2.4.0",
-    "firebase": "^10.13.2",
+    "firebase": "^13.5.1",
     "framer-motion": "^10.16.16",
     "lucide-react": "^0.426.0",
     "posthog-js": "^1.372.3",
@@ -32,11 +32,11 @@
     "@testing-library/user-event": "^14.5.1",
     "@types/react": "^18.3.11",
     "@types/react-dom": "^18.3.5",
-    "@vitejs/plugin-react": "^4.3.3",
+    "@vitejs/plugin-react": "^6.4.0",
     "concurrently": "^8.2.2",
     "esbuild": "^0.27.0",
-    "jsdom": "^23.0.1",
-    "vite": "^5.4.21",
-    "vitest": "^1.1.0"
+    "jsdom": "^29.1.1",
+    "vite": "^8.4.6",
+    "vitest": "^4.1.12"
   }
 }
