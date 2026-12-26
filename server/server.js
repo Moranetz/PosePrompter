@@ -9,6 +9,7 @@
  * - Credit management and generation history
  */
 
+import { paymentKey } from './paymentKey.js';
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
@@ -651,7 +652,7 @@ const uploadImageToStorage = async (userId, imageUrl, imageId) => {
  */
 app.post('/api/create-payment-intent', authenticateUser, async (req, res) => {
   try {
-    const { amount, creditPackage } = req.body;
+    const { amount, creditPackage, checkoutId } = req.body;
     // Derive userId from the verified token, not the request body.
     const userId = req.user.uid;
 
@@ -678,7 +679,7 @@ app.post('/api/create-payment-intent', authenticateUser, async (req, res) => {
     }
 
     // Create payment intent with idempotency key to prevent duplicates
-    const idempotencyKey = `${userId || 'anonymous'}-${creditPackage}-${Date.now()}`;
+    const idempotencyKey = paymentKey(userId, creditPackage, checkoutId);
     const paymentIntent = await stripe.paymentIntents.create({
       amount: amount,
       currency: 'usd',

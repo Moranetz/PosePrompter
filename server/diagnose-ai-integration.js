@@ -272,7 +272,6 @@ async function main() {
   
   generateReport(health, envVars, apiKeys, firebase);
   
-  log('\nFor detailed troubleshooting, see: AI_INTEGRATION_DIAGNOSTIC_FRAMEWORK.md\n', 'blue');
 }
 
 main().catch(console.error);

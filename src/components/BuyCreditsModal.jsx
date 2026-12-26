@@ -574,6 +574,7 @@ const BuyCreditsModal = ({ isOpen, onClose, onSuccess }) => {
         amount: pkg.price * 100, // Convert to cents
         creditPackage: pkg.id,
         userId: user.uid,
+        checkoutId: crypto.randomUUID(), // the same one goes out again if this request is retried
       });
 
       const data = response.data;
