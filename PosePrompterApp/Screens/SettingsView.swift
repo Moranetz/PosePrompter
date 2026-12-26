@@ -188,9 +188,9 @@ struct SettingsView: View {
                 .foregroundStyle(.white)
 
             VStack(spacing: 1) {
-                linkRow(title: "Website", icon: "globe", url: "https://poseprompter.com")
-                linkRow(title: "Terms of Service", icon: "doc.plaintext", url: "https://poseprompter.com/#terms")
-                linkRow(title: "Privacy Policy", icon: "hand.raised", url: "https://poseprompter.com/#privacy")
+                linkRow(title: "Website", icon: "globe", url: "https://pose-prompter.web.app")
+                linkRow(title: "Terms of Service", icon: "doc.plaintext", url: "https://pose-prompter.web.app/#terms")
+                linkRow(title: "Privacy Policy", icon: "hand.raised", url: "https://pose-prompter.web.app/#privacy")
             }
             .glassCard(cornerRadius: 12)
         }

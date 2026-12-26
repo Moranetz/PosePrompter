@@ -13,7 +13,7 @@ services:
       - key: PORT
         value: 3001
       - key: CLIENT_URL
-        value: https://poseprompter.com
+        value: https://pose-prompter.web.app
       - key: STRIPE_SECRET_KEY
         sync: false
       - key: FIREBASE_SERVICE_ACCOUNT

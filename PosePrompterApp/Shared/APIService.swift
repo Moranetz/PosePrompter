@@ -5,7 +5,7 @@ actor APIService {
     static let shared = APIService()
 
     // TODO: Set your actual API base URL
-    private let baseURL = "https://api.poseprompter.com"
+    private let baseURL = "https://pose-prompter.onrender.com"
 
     enum APIError: LocalizedError {
         case notAuthenticated

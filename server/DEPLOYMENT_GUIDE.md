@@ -1,6 +1,6 @@
 # Backend Deployment Guide
 
-Your backend needs to be deployed so Stripe webhooks can reach it at `https://api.poseprompter.com/api/stripe/webhook`.
+Your backend needs to be deployed so Stripe webhooks can reach it at `https://pose-prompter.onrender.com/api/stripe/webhook`.
 
 ## Quick Deployment Options
 
@@ -19,16 +19,16 @@ Your backend needs to be deployed so Stripe webhooks can reach it at `https://ap
      - `STRIPE_SECRET_KEY`
      - `STRIPE_WEBHOOK_SECRET`
      - `FIREBASE_SERVICE_ACCOUNT`
-     - `CLIENT_URL=https://poseprompter.com`
+     - `CLIENT_URL=https://pose-prompter.web.app`
      - `PORT` (Railway sets this automatically)
 
 5. **Get your Railway URL:**
    - Railway gives you a URL like: `https://your-app.railway.app`
    - This is your backend URL
 
-6. **Set up Custom Domain (api.poseprompter.com):**
+6. **Set up Custom Domain (pose-prompter.onrender.com):**
    - In Railway project → Settings → Domains
-   - Add custom domain: `api.poseprompter.com`
+   - Add custom domain: `pose-prompter.onrender.com`
    - Railway will give you DNS records to add
    - Add CNAME record at your domain registrar:
      - Name: `api`
@@ -54,7 +54,7 @@ Your backend needs to be deployed so Stripe webhooks can reach it at `https://ap
 
 7. **Set up Custom Domain:**
    - In Render dashboard → Custom Domains
-   - Add: `api.poseprompter.com`
+   - Add: `pose-prompter.onrender.com`
    - Add DNS records at your registrar
 
 ### Option 3: Heroku
@@ -80,7 +80,7 @@ Your backend needs to be deployed so Stripe webhooks can reach it at `https://ap
    heroku config:set STRIPE_SECRET_KEY=sk_test_...
    heroku config:set STRIPE_WEBHOOK_SECRET=whsec_...
    heroku config:set FIREBASE_SERVICE_ACCOUNT='{"type":"service_account",...}'
-   heroku config:set CLIENT_URL=https://poseprompter.com
+   heroku config:set CLIENT_URL=https://pose-prompter.web.app
    ```
 
 5. **Deploy:**
@@ -90,12 +90,12 @@ Your backend needs to be deployed so Stripe webhooks can reach it at `https://ap
 
 6. **Add custom domain:**
    ```bash
-   heroku domains:add api.poseprompter.com
+   heroku domains:add pose-prompter.onrender.com
    ```
 
-## Setting Up DNS for api.poseprompter.com
+## Setting Up DNS for pose-prompter.onrender.com
 
-After deploying, you need to point `api.poseprompter.com` to your backend server.
+After deploying, you need to point `pose-prompter.onrender.com` to your backend server.
 
 ### If using Railway:
 - Add CNAME record:
@@ -121,7 +121,7 @@ After deploying, you need to point `api.poseprompter.com` to your backend server
    curl https://pose-prompter.onrender.com/api/health
    
    # Or using custom domain (after DNS setup)
-   curl https://api.poseprompter.com/api/health
+   curl https://pose-prompter.onrender.com/api/health
    ```
 
 2. **Should return:**
@@ -145,7 +145,7 @@ VITE_API_BASE_URL=https://pose-prompter.onrender.com
 
 **For custom domain (after DNS setup):**
 ```env
-VITE_API_BASE_URL=https://api.poseprompter.com
+VITE_API_BASE_URL=https://pose-prompter.onrender.com
 ```
 
 ## Testing Webhooks
@@ -171,5 +171,5 @@ Once deployed:
 
 ### CORS errors
 - Update `CLIENT_URL` in backend environment variables
-- Add `https://poseprompter.com` to CORS allowed origins
+- Add `https://pose-prompter.web.app` to CORS allowed origins
 
