@@ -1,12 +1,19 @@
 # PosePrompter
 
-Build a detailed photo prompt by choosing the pose, outfit, lighting and camera from lists. A jointed figure shows the pose while you choose, and you can send the finished prompt to an image generator from the same page.
+A candid photo can be ordered from a list.
+
+One of the poses here is a hand brushing hair back, "caught mid-gesture in moment of natural grace". Nobody caught it. You chose it from a menu, along with the light, the clothes and the camera, and a jointed figure held the pose while you decided.
+
+PosePrompter is for people who can picture a photo and can't describe it well enough for an image generator. It has 32 menus. You can lock the parts you like, shuffle the rest, and make the image without leaving the page.
+
+Turning a look into menus makes you name things people usually leave unsaid. Bodies come with a body fat percentage. Spontaneity is spelled out as an instruction. That's uncomfortable to read, and it's also what an image generator needs.
+
+Pictures are paid for with credits, and I got those payments wrong in several ways. I wrote up the mistakes in [their own project](https://github.com/Moranetz/poseprompter-stripe-teardown). What this one can't tell you is whether the finished picture looks like the one you had in mind.
 
 The web app is at [pose-prompter.web.app](https://pose-prompter.web.app).
 
 ## What you can do
 
-- Choose from 32 categories, or lock the ones you like and shuffle the rest.
 - Add your own options to a category.
 - Save prompts, and share a set of them with other people as a package.
 - Generate images with credits, which are sold through Stripe.
@@ -41,8 +48,6 @@ npm run build
 | `src/components/ArticulatedFigure/` | The jointed figure |
 | `server/` | Payments, credits and image generation |
 | `PosePrompterApp/` | The iPhone app |
-
-I wrote up the payment mistakes I made here in [poseprompter-stripe-teardown](https://github.com/Moranetz/poseprompter-stripe-teardown).
 
 ## License
 
