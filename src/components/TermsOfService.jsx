@@ -57,7 +57,7 @@ const TermsOfService = () => {
         Terms of Service
       </h1>
       <p style={{ fontSize: '14px', color: 'var(--text-secondary)', marginBottom: '32px' }}>
-        Last updated: {new Date().toLocaleDateString()}
+        Last updated: December 10, 2025
       </p>
 
       <div style={{ lineHeight: '1.8', color: 'var(--text-primary)' }}>
