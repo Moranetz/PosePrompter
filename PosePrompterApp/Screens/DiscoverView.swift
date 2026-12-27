@@ -26,50 +26,56 @@ final class SeenPostsTracker: ObservableObject {
     }
 }
 
-// MARK: - Likes Manager
+// MARK: - Favorites
 
+/// The prompts this person hearted, kept on this phone. Nobody else sees or adds to them.
 final class LikesManager: ObservableObject {
     private let likesKey = "PosePrompter_UserLikes"
-    private let countsKey = "PosePrompter_LikeCounts"
     @Published private(set) var likedIDs: Set<String>
-    @Published private(set) var likeCounts: [String: Int]
 
     init() {
-        let storedLikes = UserDefaults.standard.stringArray(forKey: likesKey) ?? []
-        likedIDs = Set(storedLikes)
-
-        // Initialize counts: base likes from post data + user community likes
-        if let storedCounts = UserDefaults.standard.dictionary(forKey: countsKey) as? [String: Int] {
-            likeCounts = storedCounts
-        } else {
-            // Seed with the base likes from each post
-            var initial: [String: Int] = [:]
-            for post in DiscoverPost.samples {
-                initial[post.id] = post.likes
-            }
-            likeCounts = initial
-            UserDefaults.standard.set(initial, forKey: countsKey)
-        }
+        likedIDs = Set(UserDefaults.standard.stringArray(forKey: likesKey) ?? [])
+        // Earlier versions stored made-up like counts here.
+        UserDefaults.standard.removeObject(forKey: "PosePrompter_LikeCounts")
     }
 
     func toggleLike(_ postID: String) {
-        if likedIDs.contains(postID) {
-            likedIDs.remove(postID)
-            likeCounts[postID, default: 0] -= 1
-        } else {
-            likedIDs.insert(postID)
-            likeCounts[postID, default: 0] += 1
-        }
+        if likedIDs.remove(postID) == nil { likedIDs.insert(postID) }
         UserDefaults.standard.set(Array(likedIDs), forKey: likesKey)
-        UserDefaults.standard.set(likeCounts, forKey: countsKey)
     }
 
-    func isLiked(_ postID: String) -> Bool {
-        likedIDs.contains(postID)
+    func isLiked(_ postID: String) -> Bool { likedIDs.contains(postID) }
+}
+
+// MARK: - Prompt tile
+
+/// Drawn, because no picture has been made from these prompts yet. The feed used to show random
+/// stock photos beside them, which looked like results.
+struct PromptTile: View {
+    let title: String
+    var size: CGFloat = 19
+
+    private static let grounds: [(UInt32, UInt32)] = [
+        (0xC1440E, 0x6E1F0A), (0x9C2F5B, 0x4A1233), (0x2A5A7A, 0x12303F), (0x1B6B4F, 0x0C3A2B),
+        (0x7A3E9D, 0x371A52), (0xA8620B, 0x57300A), (0x34509E, 0x17244F), (0x8F2D2D, 0x431010),
+    ]
+
+    private static func color(_ hex: UInt32) -> Color {
+        Color(red: Double(hex >> 16 & 0xFF) / 255, green: Double(hex >> 8 & 0xFF) / 255, blue: Double(hex & 0xFF) / 255)
     }
 
-    func count(for postID: String) -> Int {
-        likeCounts[postID] ?? 0
+    var body: some View {
+        // Same title, same colour, every time.
+        let pick = Self.grounds[title.unicodeScalars.reduce(0) { $0 &+ Int($1.value) } % Self.grounds.count]
+        ZStack(alignment: .topLeading) {
+            LinearGradient(colors: [Self.color(pick.0), Self.color(pick.1)], startPoint: .topLeading, endPoint: .bottomTrailing)
+            Text(title)
+                .font(.system(size: size, weight: .semibold, design: .serif))
+                .foregroundStyle(.white)
+                .multilineTextAlignment(.leading)
+                .minimumScaleFactor(0.7)
+                .padding(14)
+        }
     }
 }
 
@@ -109,27 +115,12 @@ struct DiscoverView: View {
                 $0.tags.contains(where: { $0.lowercased().contains(query) })
             }
         }
-        let seenIDs = seenTracker.seenIDs
-        let counts = likesManager.likeCounts
+        // Hearted first when looking for something, unseen first when browsing.
         let isSearching = !searchText.isEmpty || selectedTag != nil
-
-        posts.sort { a, b in
-            if isSearching {
-                // When searching/filtering: rank by likes first
-                let aLikes = counts[a.id] ?? 0
-                let bLikes = counts[b.id] ?? 0
-                if aLikes != bLikes { return aLikes > bLikes }
-            } else {
-                // Default feed: unseen first, then by likes
-                let aUnseen = !seenIDs.contains(a.id)
-                let bUnseen = !seenIDs.contains(b.id)
-                if aUnseen != bUnseen { return aUnseen }
-                let aLikes = counts[a.id] ?? 0
-                let bLikes = counts[b.id] ?? 0
-                if aLikes != bLikes { return aLikes > bLikes }
-            }
-            return false
-        }
+        let first: (DiscoverPost) -> Bool = isSearching
+            ? { self.likesManager.isLiked($0.id) }
+            : { !self.seenTracker.hasSeen($0.id) }
+        posts = posts.filter(first) + posts.filter { !first($0) }
         return posts
     }
 
@@ -228,7 +219,6 @@ struct DiscoverView: View {
                         isCopied: copiedPostId == post.id,
                         isSeen: seenTracker.hasSeen(post.id),
                         isLiked: likesManager.isLiked(post.id),
-                        likeCount: likesManager.count(for: post.id),
                         onTap: {
                             seenTracker.markSeen(post.id)
                             selectedPost = post
@@ -248,7 +238,6 @@ struct DiscoverView: View {
                         isCopied: copiedPostId == post.id,
                         isSeen: seenTracker.hasSeen(post.id),
                         isLiked: likesManager.isLiked(post.id),
-                        likeCount: likesManager.count(for: post.id),
                         onTap: {
                             seenTracker.markSeen(post.id)
                             selectedPost = post
@@ -288,7 +277,6 @@ struct DiscoverCard: View {
     let isCopied: Bool
     let isSeen: Bool
     let isLiked: Bool
-    let likeCount: Int
     let onTap: () -> Void
     let onCopy: () -> Void
     let onLike: () -> Void
@@ -299,18 +287,9 @@ struct DiscoverCard: View {
         } label: {
             VStack(alignment: .leading, spacing: 0) {
                 ZStack(alignment: .bottomLeading) {
-                    CachedAsyncImage(url: post.imageURL) {
-                        Theme.cardBackground
-                    }
-                    .aspectRatio(1 / post.aspectRatio, contentMode: .fill)
-                    .clipped()
-                    .opacity(isSeen ? 0.7 : 1.0)
-
-                    LinearGradient(
-                        colors: [.clear, .black.opacity(0.6)],
-                        startPoint: .center,
-                        endPoint: .bottom
-                    )
+                    PromptTile(title: post.title)
+                        .aspectRatio(1 / max(0.8, post.aspectRatio * 0.7), contentMode: .fit)
+                        .opacity(isSeen ? 0.7 : 1.0)
 
                     HStack(spacing: 4) {
                         ForEach(post.tags.prefix(2), id: \.self) { tag in
@@ -327,37 +306,23 @@ struct DiscoverCard: View {
                 .clipShape(UnevenRoundedRectangle(topLeadingRadius: 14, bottomLeadingRadius: 0, bottomTrailingRadius: 0, topTrailingRadius: 14))
 
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(post.title)
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.white)
-                        .lineLimit(1)
-
                     Text(post.prompt)
-                        .font(.caption2)
-                        .foregroundStyle(.white.opacity(0.4))
-                        .lineLimit(2)
+                        .font(.caption)
+                        .foregroundStyle(.white.opacity(0.7))
+                        .lineLimit(3)
                         .multilineTextAlignment(.leading)
 
                     HStack(spacing: 6) {
-                        // Like button + count
                         Button {
                             onLike()
                         } label: {
-                            HStack(spacing: 3) {
-                                Image(systemName: isLiked ? "heart.fill" : "heart")
-                                    .font(.caption2)
-                                    .foregroundStyle(isLiked ? .red : .white.opacity(0.4))
-                                Text(formatCompact(likeCount))
-                                    .font(.system(size: 10, weight: .medium).monospacedDigit())
-                                    .foregroundStyle(isLiked ? .red.opacity(0.8) : .white.opacity(0.35))
-                            }
+                            Image(systemName: isLiked ? "heart.fill" : "heart")
+                                .font(.caption)
+                                .foregroundStyle(isLiked ? .red : .white.opacity(0.6))
+                                .frame(width: 28, height: 28)
                         }
                         .buttonStyle(.plain)
-
-                        Text(post.author)
-                            .font(.caption2)
-                            .foregroundStyle(.white.opacity(0.25))
-                            .lineLimit(1)
+                        .accessibilityLabel(isLiked ? "Remove from favorites" : "Add to favorites")
 
                         Spacer()
 
@@ -371,6 +336,7 @@ struct DiscoverCard: View {
                                 .background(Color.white.opacity(0.06), in: Circle())
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel(isCopied ? "Copied" : "Copy prompt")
                     }
                 }
                 .padding(.horizontal, 10)
@@ -388,10 +354,6 @@ struct DiscoverCard: View {
         .buttonStyle(CardPressStyle())
     }
 
-    private func formatCompact(_ n: Int) -> String {
-        if n >= 1000 { return String(format: "%.1fK", Double(n) / 1000.0) }
-        return "\(n)"
-    }
 }
 
 struct CardPressStyle: ButtonStyle {
@@ -455,33 +417,12 @@ struct DiscoverDetailSheet: View {
     }
 
     private var heroImage: some View {
-        ZStack(alignment: .bottomLeading) {
-            CachedAsyncImage(url: post.imageURL) {
-                Theme.cardBackground
-            }
-            .aspectRatio(1 / post.aspectRatio, contentMode: .fill)
+        PromptTile(title: post.title, size: 32)
             .frame(maxWidth: .infinity)
-            .clipped()
-
-            LinearGradient(
-                colors: [.clear, .clear, .black.opacity(0.7)],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-
-            VStack(alignment: .leading, spacing: 4) {
-                Text(post.title)
-                    .font(.title2.weight(.bold))
-                    .foregroundStyle(.white)
-                Text("by \(post.author)")
-                    .font(.subheadline)
-                    .foregroundStyle(.white.opacity(0.7))
-            }
-            .padding(20)
-        }
-        .clipShape(RoundedRectangle(cornerRadius: 20))
-        .padding(.horizontal)
-        .padding(.top, 8)
+            .frame(height: 200)
+            .clipShape(RoundedRectangle(cornerRadius: 20))
+            .padding(.horizontal)
+            .padding(.top, 8)
     }
 
     private var actionButtons: some View {
@@ -596,21 +537,13 @@ struct DiscoverDetailSheet: View {
                         .font(.body)
                         .foregroundStyle(likesManager.isLiked(post.id) ? .red : .white.opacity(0.5))
                         .scaleEffect(heartScale)
-                    Text(formatNumber(likesManager.count(for: post.id)))
+                    Text(likesManager.isLiked(post.id) ? "In your favorites" : "Add to favorites")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(likesManager.isLiked(post.id) ? .red.opacity(0.8) : .white.opacity(0.5))
                 }
             }
             .buttonStyle(.plain)
 
-            HStack(spacing: 6) {
-                Image(systemName: "bookmark.fill")
-                    .font(.caption)
-                    .foregroundStyle(Theme.selectedAccent.opacity(0.7))
-                Text(formatNumber(post.saves))
-                    .font(.caption.weight(.medium))
-                    .foregroundStyle(.white.opacity(0.5))
-            }
             Spacer()
         }
         .padding(.horizontal, 4)
@@ -629,10 +562,6 @@ struct DiscoverDetailSheet: View {
         }
     }
 
-    private func formatNumber(_ n: Int) -> String {
-        if n >= 1000 { return String(format: "%.1fK", Double(n) / 1000.0) }
-        return "\(n)"
-    }
 }
 
 // MARK: - Flow Layout
