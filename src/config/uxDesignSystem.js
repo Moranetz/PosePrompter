@@ -55,30 +55,7 @@ export {
 } from './uxMobile';
 
 // Progress Indicators
-export {
-  PROGRESS,
-  PROGRESS_MESSAGING,
-  PROGRESS_LAYERS,
-  PROGRESS_FORMATS,
-  THRESHOLD_RULES,
-  NOTIFICATION_TRIGGERS
-} from './uxProgress';
-
-// Emotional Design
-export {
-  CORE_EMOTION,
-  EMOTIONAL_DESIGN,
-  ONBOARDING_EMOTION_SEQUENCE,
-  EMOTIONAL_FEEDBACK,
-  AUDIO_IDENTITY,
-  emotionalAudit
-} from './uxEmotional';
-
-// Social Proof
-export {
-  SOCIAL_PROOF_DISPLAYS,
-  PROOF_TYPES
-} from './uxSocial';
+export { PROGRESS } from './uxProgress';
 
 // Layout Patterns
 export {

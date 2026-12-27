@@ -9,9 +9,7 @@ This directory contains the UX Design System split into organized modules for be
 - **`uxConstants.js`** - Core design tokens (BASE grid, touch targets, spacing, typography, icon sizes, colors, hierarchy, forms, patterns, accessibility)
 - **`uxAnimations.js`** - Animation constants (easing curves, springs, timing, haptics, audio)
 - **`uxMobile.js`** - Mobile-specific optimizations (thumb zones, button sizes, gestures, screen priorities)
-- **`uxProgress.js`** - Progress indicators and Zeigarnik Effect implementations
-- **`uxEmotional.js`** - Emotional design constants and feeling-first design patterns
-- **`uxSocial.js`** - Social proof displays and trust signals
+- **`uxProgress.js`** - Sizes and colours for progress bars
 - **`uxLayout.js`** - Layout patterns (vertical rhythm, optical guides, breakpoints, container widths)
 - **`uxHelpers.js`** - Utility functions for UX calculations (progress, spacing, colors, typography)
 
@@ -51,7 +49,6 @@ import { THUMB_ZONES } from './config/uxMobile';
 - **Law of Proximity**: `BASE`, `SPACING` (8px grid system) (uxConstants.js)
 - **Law of Prägnanz**: `TYPOGRAPHY`, `COLORS` (60-30-10 rule) (uxConstants.js)
 - **Von Restorff Effect**: `HIERARCHY`, `COLORS.ACCENT` (uxConstants.js)
-- **Zeigarnik Effect**: `PROGRESS`, `PROGRESS_LAYERS` (uxProgress.js)
 - **Postel's Law**: `FORM` (uxConstants.js)
 - **Optical Guides**: `OPTICAL_GUIDE`, `VERTICAL_RHYTHM` (uxLayout.js)
 
@@ -61,10 +58,8 @@ import { THUMB_ZONES } from './config/uxMobile';
 2. **Animation-related** → Add to `uxAnimations.js`
 3. **Mobile-specific** → Add to `uxMobile.js`
 4. **Progress-related** → Add to `uxProgress.js`
-5. **Emotional design** → Add to `uxEmotional.js`
-6. **Social proof** → Add to `uxSocial.js`
-7. **Layout patterns** → Add to `uxLayout.js`
-8. **Helper functions** → Add to `uxHelpers.js`
+5. **Layout patterns** → Add to `uxLayout.js`
+6. **Helper functions** → Add to `uxHelpers.js`
 
 Then export from `uxDesignSystem.js` for convenience.
 
