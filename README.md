@@ -47,7 +47,7 @@ npm run build
 | `src/data/categories/` | The options in each category |
 | `src/components/ArticulatedFigure/` | The jointed figure |
 | `server/` | Payments, credits and image generation |
-| `PosePrompterApp/` | The iPhone app |
+| `PosePrompterApp/` | The iPhone app. It builds and copies prompts; making images and buying credits are switched off until it can talk to the server |
 
 ## License
 

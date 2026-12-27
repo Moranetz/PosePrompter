@@ -4,7 +4,14 @@ import UIKit
 actor APIService {
     static let shared = APIService()
 
-    // TODO: Set your actual API base URL
+    /// Off until the server can serve this app. Today it can't:
+    /// - this file calls /api/generate and /api/credits; the server has /api/generate-image and
+    ///   /api/credits/balance
+    /// - the server wants a Firebase sign-in token; this app sends the Apple user ID
+    /// - credits bought here are counted on the phone and the server never hears about them
+    /// While it's off, nothing is sold and no credits are spent.
+    static let canGenerate = false
+
     private let baseURL = "https://pose-prompter.onrender.com"
 
     enum APIError: LocalizedError {

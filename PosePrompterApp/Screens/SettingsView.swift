@@ -66,13 +66,15 @@ struct SettingsView: View {
                     }
                     Spacer()
 
-                    VStack(alignment: .trailing, spacing: 2) {
-                        Text("\(storeManager.purchasedCredits)")
-                            .font(.title3.weight(.bold).monospacedDigit())
-                            .foregroundStyle(Theme.selectedAccent)
-                        Text("credits")
-                            .font(.caption2)
-                            .foregroundStyle(.white.opacity(0.4))
+                    if APIService.canGenerate {
+                        VStack(alignment: .trailing, spacing: 2) {
+                            Text("\(storeManager.purchasedCredits)")
+                                .font(.title3.weight(.bold).monospacedDigit())
+                                .foregroundStyle(Theme.selectedAccent)
+                            Text("credits")
+                                .font(.caption2)
+                                .foregroundStyle(.white.opacity(0.4))
+                        }
                     }
                 }
                 .padding(14)

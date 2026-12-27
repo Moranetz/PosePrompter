@@ -16,6 +16,7 @@ struct CreateView: View {
     @State private var isGenerating = false
     @State private var generatedImage: UIImage?
     @State private var showPaywall = false
+    @State private var copied = false
     @State private var showHistory = false
     @State private var showGallery = false
     @State private var showSignIn = false
@@ -35,13 +36,17 @@ struct CreateView: View {
 
                 ScrollView {
                     VStack(spacing: 16) {
-                        creditBalanceBar
+                        if APIService.canGenerate { creditBalanceBar } else { notConnectedNote }
                         promptInputSection
                         if referencePhoto != nil {
                             referencePhotoSection
                         }
-                        modelSelectionSection
-                        generateButton
+                        if APIService.canGenerate {
+                            modelSelectionSection
+                            generateButton
+                        } else {
+                            copyButton
+                        }
                         if isGenerating {
                             generationProgressView
                         }
@@ -78,12 +83,14 @@ struct CreateView: View {
                                 .foregroundStyle(.white.opacity(0.6))
                         }
 
-                        Button {
-                            showPhotosPicker = true
-                            HapticManager.light()
-                        } label: {
-                            Image(systemName: "person.crop.rectangle")
-                                .foregroundStyle(.white.opacity(0.6))
+                        if APIService.canGenerate {
+                            Button {
+                                showPhotosPicker = true
+                                HapticManager.light()
+                            } label: {
+                                Image(systemName: "person.crop.rectangle")
+                                    .foregroundStyle(.white.opacity(0.6))
+                            }
                         }
                     }
                 }
@@ -127,6 +134,35 @@ struct CreateView: View {
                 }
             }
         }
+    }
+
+    // MARK: - While images aren't connected
+
+    private var notConnectedNote: some View {
+        Text("This app can't make the image yet. Edit your prompt here, then copy it into the image tool you use.")
+            .font(.subheadline)
+            .foregroundStyle(.white.opacity(0.8))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(14)
+            .glassCard(cornerRadius: 14)
+            .padding(.top, 8)
+    }
+
+    private var copyButton: some View {
+        Button {
+            UIPasteboard.general.string = promptText
+            copied = true
+            HapticManager.success()
+        } label: {
+            Label(copied ? "Copied" : "Copy Prompt", systemImage: copied ? "checkmark" : "doc.on.doc")
+                .font(.headline.weight(.bold))
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 16)
+        }
+        .buttonStyle(.borderedProminent)
+        .tint(Theme.selectedAccent)
+        .disabled(promptText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+        .onChange(of: promptText) { copied = false }
     }
 
     // MARK: - Credit Balance Bar
@@ -476,7 +512,8 @@ struct CreateView: View {
             return
         }
 
-        guard storeManager.useCredits(selectedModel.creditCost) else {
+        let cost = selectedModel.creditCost
+        guard storeManager.useCredits(cost) else {
             showPaywall = true
             return
         }
@@ -532,8 +569,8 @@ struct CreateView: View {
                     generationProgress = 0
                     isGenerating = false
                     errorMessage = error.localizedDescription
-                    // Refund credits on failure
-                    _ = storeManager.purchasedCredits // trigger observation
+                    // No image, no charge.
+                    storeManager.returnCredits(cost)
                     HapticManager.medium()
                 }
             }

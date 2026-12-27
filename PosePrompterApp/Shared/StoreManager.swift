@@ -45,6 +45,7 @@ final class StoreManager {
     }
 
     func purchase(_ product: Product) async throws -> Bool {
+        guard APIService.canGenerate else { return false }
         let result = try await product.purchase()
 
         switch result {
@@ -82,6 +83,8 @@ final class StoreManager {
         UserDefaults.standard.set(purchasedCredits, forKey: creditsKey)
         return true
     }
+
+    func returnCredits(_ amount: Int) { addCredits(amount) }
 
     private func addCredits(_ amount: Int) {
         purchasedCredits += amount
