@@ -385,6 +385,7 @@ struct WordButtonBar: View {
     let category: PromptCategory
     let state: PromptState
     let onDismiss: () -> Void
+    @State private var showAll = false
 
     private var selectedIndex: Int? {
         if let idx = state.selections[category.id] {
@@ -404,6 +405,21 @@ struct WordButtonBar: View {
                     .foregroundStyle(.white.opacity(0.8))
 
                 Spacer()
+
+                // A strip is fine for a dozen options. Some categories have more than 150.
+                if category.options.count > 20 {
+                    Button {
+                        showAll = true
+                        HapticManager.light()
+                    } label: {
+                        Label("Search \(category.options.count)", systemImage: "magnifyingglass")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(category.groupColor)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Search all \(category.options.count) \(category.name) options")
+                    .padding(.trailing, 6)
+                }
 
                 Button {
                     withAnimation(.spring(response: 0.2)) {
@@ -508,6 +524,10 @@ struct WordButtonBar: View {
                 }
         )
         .ignoresSafeArea(.container, edges: .bottom)
+        .sheet(isPresented: $showAll) {
+            CategoryPickerView(category: category)
+                .environment(state)
+        }
     }
 }
 

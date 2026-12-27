@@ -5,12 +5,12 @@ export const Outfit = [
   {
     id: "outfit_001",
     title: "Eyelet Silk Sequins",
-    prompt: "Outfit textures: Eyelet, silk, sequins, smoked, chiffon, micro-ruffles, pearls, cashmere, smoked baby-doll tops, embroidered, coquette, ingenue, pearl, eyelet, scalloped, ruching, sequence, beaded, intricate, detailed, quality, chiffon, flowy, understated look",
+    prompt: "Outfit textures: Eyelet, silk, sequins, smoked, chiffon, micro-ruffles, pearls, cashmere, smoked baby-doll tops, embroidered, coquette, pearl, eyelet, scalloped, ruching, sequence, beaded, intricate, detailed, quality, chiffon, flowy, understated look",
   },
   {
     id: "outfit_002",
     title: "Pale Yellow Paisley Details",
-    prompt: "Their pale yellow ruched blouse and tan skirt, adorned with embossed paisley details, evoke a timeless yet youthful appeal.",
+    prompt: "Their pale yellow ruched blouse and tan skirt, adorned with embossed paisley details, evoke a timeless yet fresh appeal.",
   },
   {
     id: "outfit_003",
@@ -70,7 +70,7 @@ export const Outfit = [
   {
     id: "outfit_014",
     title: "Custom Leather Tailored Exclusivity",
-    prompt: "The silk ribbons at the waist give the outfit a sense of youthful freedom, but you still wear it with a commanding presence. The sneakers you're wearing are custom leather — not flashy, but you can tell from the polished details that they've been tailored to fit your style, with a luxury feel that's understated, offering comfort without compromising on exclusivity.",
+    prompt: "The silk ribbons at the waist give the outfit a sense of fresh freedom, but you still wear it with a commanding presence. The sneakers you're wearing are custom leather — not flashy, but you can tell from the polished details that they've been tailored to fit your style, with a luxury feel that's understated, offering comfort without compromising on exclusivity.",
   },
   {
     id: "outfit_015",
@@ -165,12 +165,12 @@ export const Outfit = [
   {
     id: "outfit_033",
     title: "Antique Picnic Cloth Tabi Mary Janes",
-    prompt: "They're wearing an off-white cotton eyelet skirt, softly tiered, full-length, with a vintage feel — think antique picnic cloth, but tailored — the hem scalloped delicately and hand-embroidered with tiny floral motifs, like a keepsake from childhood. Paired with it is a cropped buttercream windbreaker, zippered only partway up, modern in cut but softened by ruching along the sleeves and a velvet collar peeking out. You notice the windbreaker is from a niche luxury streetwear brand — not obvious, a flex for those who know. Underneath, a soft, thin camisole with mother-of-pearl buttons — nearly sheer in the flash. The way the fabrics layer — crisp eyelet, ruched nylon, fine silk — creates a hypnotic texture collage, each surface catching the flash differently. Their bare legs glisten with light water droplets — they didn't bother to dry off. Their shoes are well-loved Tabi Mary Janes, patent leather, still glimmering with rain.",
+    prompt: "They're wearing an off-white cotton eyelet skirt, softly tiered, full-length, with a vintage feel — think antique picnic cloth, but tailored — the hem scalloped delicately and hand-embroidered with tiny floral motifs, like a family keepsake. Paired with it is a cropped buttercream windbreaker, zippered only partway up, modern in cut but softened by ruching along the sleeves and a velvet collar peeking out. You notice the windbreaker is from a niche luxury streetwear brand — not obvious, a flex for those who know. Underneath, a soft, thin camisole with mother-of-pearl buttons — nearly sheer in the flash. The way the fabrics layer — crisp eyelet, ruched nylon, fine silk — creates a hypnotic texture collage, each surface catching the flash differently. Their bare legs glisten with light water droplets — they didn't bother to dry off. Their shoes are well-loved Tabi Mary Janes, patent leather, still glimmering with rain.",
   },
   {
     id: "outfit_034",
     title: "Sylvia Plath Wealth",
-    prompt: "They're wearing a mini pearl-beaded dress, sculpted but innocent — cool-toned ivory with tiny sequins embedded like dew across the scalloped hem. A subtle ruched detail runs across the bust, and the straps are slightly off one shoulder, falling in a way that looks accidental but is so visually precise it hurts. The dress has a hidden zipper, high craftsmanship, but no logos — it whispers wealth. Over it, they've thrown on a heather grey collegiate Adidas zip-up, one size too big, with an embroidered crest they never questioned. The juxtaposition is absurd and gorgeous — heritage sportswear slouched over couture pearls. A vintage navy gym bag with cracked leather trim hangs from one hand, weighed down by a single tangerine, a melted protein bar, and a hardback book of Sylvia Plath poems. The bag's zipper is half broken. On their feet: white satin ballet flats with ribbon ties, now damp and scuffed from stepping into the wrong entrance. Their hands are loose at their sides, holding nothing, saying everything.",
+    prompt: "They're wearing a mini pearl-beaded dress, sculpted but gentle — cool-toned ivory with tiny sequins embedded like dew across the scalloped hem. A subtle ruched detail runs across the bust, and the straps are slightly off one shoulder, falling in a way that looks accidental but is so visually precise it hurts. The dress has a hidden zipper, high craftsmanship, but no logos — it whispers wealth. Over it, they've thrown on a heather grey collegiate Adidas zip-up, one size too big, with an embroidered crest they never questioned. The juxtaposition is absurd and gorgeous — heritage sportswear slouched over couture pearls. A vintage navy gym bag with cracked leather trim hangs from one hand, weighed down by a single tangerine, a melted protein bar, and a hardback book of Sylvia Plath poems. The bag's zipper is half broken. On their feet: white satin ballet flats with ribbon ties, now damp and scuffed from stepping into the wrong entrance. Their hands are loose at their sides, holding nothing, saying everything.",
   },
   {
     id: "outfit_035",
@@ -210,7 +210,7 @@ export const Outfit = [
   {
     id: "outfit_042",
     title: "Light Flowing White Dress Kawaii",
-    prompt: "Light flowing white dress with subtle texture - the clean bright fabric acts as a luminous canvas for colorful environmental light spill while the flowing movement of the material adds whimsy and youthful energy",
+    prompt: "Light flowing white dress with subtle texture - the clean bright fabric acts as a luminous canvas for colorful environmental light spill while the flowing movement of the material adds whimsy and fresh energy",
   },
   {
     id: "outfit_043",
@@ -332,8 +332,8 @@ export const OutfitTop = [
   },
   {
     id: "outfittop_021",
-    title: "Sculpted Innocent Cool-Toned",
-    prompt: "Mini pearl-beaded dress, sculpted but innocent, cool-toned ivory",
+    title: "Sculpted Gentle Cool-Toned",
+    prompt: "Mini pearl-beaded dress, sculpted but gentle, cool-toned ivory",
   },
   {
     id: "outfittop_022",
@@ -694,8 +694,8 @@ export const HairAccessories = [
   },
   {
     id: "hairaccessories_010",
-    title: "Childlike Charm",
-    prompt: "Small plastic clip or childlike charm as visual wink",
+    title: "Playful Charm",
+    prompt: "Small plastic clip or playful charm as visual wink",
   },
   {
     id: "hairaccessories_011",

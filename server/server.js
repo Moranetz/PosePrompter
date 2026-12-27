@@ -10,6 +10,7 @@
  */
 
 import { paymentKey } from './paymentKey.js';
+import { ADULTS_ONLY, NOT_MINORS, mixesMinorsWithSexual } from './adultsOnly.js';
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
@@ -928,6 +929,12 @@ app.post('/api/generate-image', authenticateUser, perUserGenerationLimiter, asyn
       });
     }
     
+    if (mixesMinorsWithSexual(sanitizedPrompt)) {
+      return res.status(400).json({
+        error: 'This app only makes images of adults. Please change your prompt.',
+      });
+    }
+
     // Validate options object
     if (options && typeof options !== 'object') {
       return res.status(400).json({
@@ -947,7 +954,7 @@ app.post('/api/generate-image', authenticateUser, perUserGenerationLimiter, asyn
 
     try {
       // Use sanitized prompt for generation
-      const finalPrompt = sanitizedPrompt;
+      const finalPrompt = `${sanitizedPrompt} ${ADULTS_ONLY}`;
       
       // Generate image based on provider
       switch (provider) {
@@ -966,7 +973,7 @@ app.post('/api/generate-image', authenticateUser, perUserGenerationLimiter, asyn
                 input: {
                   image: facePhotoUrl,
                   prompt: `professional photo, ${finalPrompt}, high quality, detailed, sharp focus`,
-                  negative_prompt: 'blurry, low quality, distorted face, deformed, ugly, bad anatomy, bad proportions, extra limbs, disfigured',
+                  negative_prompt: NOT_MINORS + ', blurry, low quality, distorted face, deformed, ugly, bad anatomy, bad proportions, extra limbs, disfigured',
                   ip_adapter_scale: 0.8,
                   controlnet_conditioning_scale: 0.8,
                   num_inference_steps: 30,
@@ -1012,7 +1019,7 @@ app.post('/api/generate-image', authenticateUser, perUserGenerationLimiter, asyn
               input: {
                 image: facePhotoUrl,
                 prompt: `professional photo, ${finalPrompt}, high quality, detailed, sharp focus`,
-                negative_prompt: 'blurry, low quality, distorted face, deformed, ugly, bad anatomy, bad proportions, extra limbs, disfigured',
+                negative_prompt: NOT_MINORS + ', blurry, low quality, distorted face, deformed, ugly, bad anatomy, bad proportions, extra limbs, disfigured',
                 ip_adapter_scale: options.face_strength || 0.8,
                 controlnet_conditioning_scale: options.pose_strength || 0.8,
                 num_inference_steps: options.steps || 30,
@@ -1040,7 +1047,7 @@ app.post('/api/generate-image', authenticateUser, perUserGenerationLimiter, asyn
                 input: {
                   image: facePhotoUrl,
                   prompt: finalPrompt,
-                  negative_prompt: 'blurry, low quality, distorted face, deformed, ugly, bad anatomy',
+                  negative_prompt: NOT_MINORS + ', blurry, low quality, distorted face, deformed, ugly, bad anatomy',
                   num_inference_steps: 30,
                   guidance_scale: 7.5,
                 }
@@ -1053,7 +1060,7 @@ app.post('/api/generate-image', authenticateUser, perUserGenerationLimiter, asyn
               {
                 input: {
                   prompt: finalPrompt,
-                  negative_prompt: 'blurry, low quality, distorted, deformed',
+                  negative_prompt: NOT_MINORS + ', blurry, low quality, distorted, deformed',
                   width: options.width || 1024,
                   height: options.height || 1024,
                   num_outputs: 1,

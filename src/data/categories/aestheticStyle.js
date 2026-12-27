@@ -31,14 +31,14 @@ export const Aesthetic = [
   },
   {
     id: "aesthetic_004",
-    title: "Y2K Doll-Like Hyper-Feminine",
+    title: "Y2K Porcelain Hyper-Feminine",
     comprehensive: true,
-    prompt: "Generate an image embodying a \"Y2K Glamour Shots\" or \"early 2000s hyper-feminine internet aesthetic,\" characterized by an almost artificial, doll-like perfection and a playful, slightly exaggerated sensuality that pushes reality into a stylized, idealized realm. Camera captured on early 2000s consumer-grade digital camera low-megapixel point-and-shoot Canon PowerShot A-series from 2003 or webcam exacerbated by heavy flash - visible digital noise and slightly soft low-resolution quality characteristic of early digital cameras with pixelated softness - shallow unrefined depth of field with busy bokeh not creamy - background indistinct and overexposed forcing all visual attention onto heavily made-up faces. Lighting utilizes direct unfiltered harsh on-camera flash as primary light source with minimal ambient light - flash creates flat high-contrast illumination that eliminates natural shadows and contouring making faces appear two-dimensional and doll-like - intense almost glaring specular highlights on lips gloss eyes contact lenses and any reflective makeup stark and pronounced contributing to plastic or lacquered appearance central to Y2K glam vibe far exceeding natural light reflections. Color palette features high-saturation slightly cool-toned color grade with strong emphasis on bright almost artificial hues - skin tones rendered with exaggerated almost porcelain paleness often with subtle cool cast contributing to doll-like perfection - any blush or lip color vibrant and overtly applied - eye colors unnaturally vibrant and captivating almost glowing key element of Y2K aesthetic pushed by digital enhancement - overall image has high saturation and contrast making colors pop in way that feels almost synthetic and stylized reminiscent of early internet aesthetics and pop art. Textures rendered with smooth almost featureless skin for Y2K digital idealization - while there might be digital noise skin appears unnaturally smooth and poreless result of aggressive digital smoothing and blurring techniques common in early photo editing creating idealized almost airbrushed texture that doesn't exist in reality - texture of hair might also appear slightly processed and less natural.",
+    prompt: "Generate an image embodying a \"Y2K Glamour Shots\" or \"early 2000s hyper-feminine internet aesthetic,\" characterized by an almost artificial, porcelain perfection and a playful, slightly exaggerated sensuality that pushes reality into a stylized, idealized realm. Camera captured on early 2000s consumer-grade digital camera low-megapixel point-and-shoot Canon PowerShot A-series from 2003 or webcam exacerbated by heavy flash - visible digital noise and slightly soft low-resolution quality characteristic of early digital cameras with pixelated softness - shallow unrefined depth of field with busy bokeh not creamy - background indistinct and overexposed forcing all visual attention onto heavily made-up faces. Lighting utilizes direct unfiltered harsh on-camera flash as primary light source with minimal ambient light - flash creates flat high-contrast illumination that eliminates natural shadows and contouring making faces appear two-dimensional and porcelain - intense almost glaring specular highlights on lips gloss eyes contact lenses and any reflective makeup stark and pronounced contributing to plastic or lacquered appearance central to Y2K glam vibe far exceeding natural light reflections. Color palette features high-saturation slightly cool-toned color grade with strong emphasis on bright almost artificial hues - skin tones rendered with exaggerated almost porcelain paleness often with subtle cool cast contributing to porcelain perfection - any blush or lip color vibrant and overtly applied - eye colors unnaturally vibrant and captivating almost glowing key element of Y2K aesthetic pushed by digital enhancement - overall image has high saturation and contrast making colors pop in way that feels almost synthetic and stylized reminiscent of early internet aesthetics and pop art. Textures rendered with smooth almost featureless skin for Y2K digital idealization - while there might be digital noise skin appears unnaturally smooth and poreless result of aggressive digital smoothing and blurring techniques common in early photo editing creating idealized almost airbrushed texture that doesn't exist in reality - texture of hair might also appear slightly processed and less natural.",
   },
   {
     id: "aesthetic_005",
     title: "Dreamy Bedroom Pop Pastels",
-    prompt: "Generate an image that embodies a captivating \"ethereal doll-like beauty\" or \"dreamy bedroom pop\" aesthetic, infused with a delicate vulnerability and a stylized, almost otherworldly charm that enhances and idealizes reality beyond natural human perception. Color palette features soft warm-pastel color grade reminiscent of vintage slightly faded film stock Fuji Superia or custom dreamy LUT - overall color palette dominated by delicate pastels soft rosy pink muted greens and creams warm browns feeling subtly desaturated yet rich creating sense of sweetness vulnerability and gentle romance - skin tones rendered with luminous almost porcelain-like quality appearing fair and delicate but with natural subtle rosy undertones avoiding any overly yellow or gray casts - cohesive color harmony where all hues blend seamlessly creating unified dreamlike visual experience. Textures rendered with exquisite yet delicate fidelity - silky sheen of slip dress intricate embroidery soft flowing strands of hair and subtle texture of quilted bedding all viscerally tangible yet softly rendered - balance of detail and softness enhanced by camera contributes to overall delicate and luxurious feel inviting viewer into intimate space.",
+    prompt: "Generate an image that embodies a captivating \"ethereal porcelain beauty\" or \"dreamy bedroom pop\" aesthetic, infused with a delicate vulnerability and a stylized, almost otherworldly charm that enhances and idealizes reality beyond natural human perception. Color palette features soft warm-pastel color grade reminiscent of vintage slightly faded film stock Fuji Superia or custom dreamy LUT - overall color palette dominated by delicate pastels soft rosy pink muted greens and creams warm browns feeling subtly desaturated yet rich creating sense of sweetness vulnerability and gentle romance - skin tones rendered with luminous almost porcelain-like quality appearing fair and delicate but with natural subtle rosy undertones avoiding any overly yellow or gray casts - cohesive color harmony where all hues blend seamlessly creating unified dreamlike visual experience. Textures rendered with exquisite yet delicate fidelity - silky sheen of slip dress intricate embroidery soft flowing strands of hair and subtle texture of quilted bedding all viscerally tangible yet softly rendered - balance of detail and softness enhanced by camera contributes to overall delicate and luxurious feel inviting viewer into intimate space.",
   },
   {
     id: "aesthetic_006",
@@ -73,7 +73,7 @@ export const Aesthetic = [
     id: "aesthetic_011",
     title: "Kawaii-Core Dream",
     comprehensive: true,
-    prompt: "Generate an image that embodies a playful \"Kawaii-core\" meets \"Dreamy Soft Girl\" aesthetic, infused with an alluring innocence and a vibrant almost hyperreal pop sensibility. This vibe is not merely observed but actively constructed by camera's precise rendering and deliberate post-processing approach making scene feel more vibrant and stylized than natural perception. Camera simulation utilizes high-end full-frame mirrorless camera paired with fast prime lens - depth of field moderately shallow creating creamy yet subtly textured bokeh that gently blurs background - this effect more pronounced and aesthetically pleasing than natural human vision strategically isolates subject making them undeniable focal point while still allowing vibrant background to contribute to Kawaii-core theme without distraction - background blur exhibits soft pleasing out-of-focus highlights from internal lights creating subtle shimmering halo effect that enhances dreamy atmosphere. Subject's face exhibits excellent micro-contrast and resolution rendering skin with natural luminous quality rich in subtle undertones peachy warmth rosy blush avoiding any plastic or overly smoothed appearance - this high fidelity to natural yet subtly enhanced skin texture contributes to alluring innocence making complexion glow with almost ethereal quality that transcends typical real-life observation. Lens offers minimal distortion ensuring geometric integrity - very subtle vignetting might be present gently darkening corners to draw focus further inward enhancing intimacy and visual concentration. Lighting utilizes dynamic mixed lighting combining vibrant internal illumination with subtle ambient overhead lighting - primary light source emanates from bright colorful internal lights casting vibrant multi-hued glow onto subject from behind and to side creating dramatic rim lighting and colorful spill onto clothing and hair effect significantly amplified and stylized by camera's sensor and post-processing making colors feel more electric and saturated than they would appear to naked eye this pop of color crucial for Kawaii-core aesthetic - softer more diffused frontal fill light gently illuminates face ensuring it remains well-exposed and flattering creating subtle highlights that sculpt features without harshness camera's dynamic range ensures bright and dark areas are rendered with detail preventing blown-out highlights or crushed shadows in vibrant scene - controlled specular highlights on hair plastic surfaces and any subtle jewelry having crisp yet not overpowering photographic sparkle adding playful sheen that enhances overall vibrancy and perceived quality. Color palette features vibrant high-saturation color grade leaning towards bright pastel-infused palette reminiscent of Japanese aesthetic trends while maintaining sense of dreamy warmth - reds and pinks intensely saturated but maintain pastel-like softness creating vibrant backdrop that feels both energetic and whimsical - subject's white clothing remains clean and bright with subtle texture acting as luminous canvas for colorful light camera's color processing ensures these hues are rendered with almost painterly intensity that is beyond natural observation creating truly Kawaii feel - skin tones rendered with natural luminous quality with healthy subtle flush avoiding any overly desaturated or artificial appearance this fidelity to natural skin while subtly enhanced contributes to youthful and alluring innocence - overall image possesses subtle warmth making it inviting while vibrant background elements retain their pop this balance creates dreamy soft girl aesthetic with lively energetic undertone. Composition maintains dynamic slightly tilted perspective capturing subject from medium-full shot with engaging slightly coquettish pose looking directly at viewer with alluring yet innocent expression - environment frames subject adding playful context. Textures rendered with exceptional fidelity - light flowing fabric smooth plastic and intricate graphics subtle sheen of hair and texture of skin all viscerally tangible and highly detailed showcasing transformative capabilities of high-resolution sensor and sharp lens - tactile richness makes playful vibrant environment feel immersive and real depth of detail often enhanced by photographic process drawing viewer into charming world.",
+    prompt: "Generate an image that embodies a playful \"Kawaii-core\" meets \"Dreamy Soft Girl\" aesthetic, infused with an alluring softness and a vibrant almost hyperreal pop sensibility. This vibe is not merely observed but actively constructed by camera's precise rendering and deliberate post-processing approach making scene feel more vibrant and stylized than natural perception. Camera simulation utilizes high-end full-frame mirrorless camera paired with fast prime lens - depth of field moderately shallow creating creamy yet subtly textured bokeh that gently blurs background - this effect more pronounced and aesthetically pleasing than natural human vision strategically isolates subject making them undeniable focal point while still allowing vibrant background to contribute to Kawaii-core theme without distraction - background blur exhibits soft pleasing out-of-focus highlights from internal lights creating subtle shimmering halo effect that enhances dreamy atmosphere. Subject's face exhibits excellent micro-contrast and resolution rendering skin with natural luminous quality rich in subtle undertones peachy warmth rosy blush avoiding any plastic or overly smoothed appearance - this high fidelity to natural yet subtly enhanced skin texture contributes to alluring softness making complexion glow with almost ethereal quality that transcends typical real-life observation. Lens offers minimal distortion ensuring geometric integrity - very subtle vignetting might be present gently darkening corners to draw focus further inward enhancing intimacy and visual concentration. Lighting utilizes dynamic mixed lighting combining vibrant internal illumination with subtle ambient overhead lighting - primary light source emanates from bright colorful internal lights casting vibrant multi-hued glow onto subject from behind and to side creating dramatic rim lighting and colorful spill onto clothing and hair effect significantly amplified and stylized by camera's sensor and post-processing making colors feel more electric and saturated than they would appear to naked eye this pop of color crucial for Kawaii-core aesthetic - softer more diffused frontal fill light gently illuminates face ensuring it remains well-exposed and flattering creating subtle highlights that sculpt features without harshness camera's dynamic range ensures bright and dark areas are rendered with detail preventing blown-out highlights or crushed shadows in vibrant scene - controlled specular highlights on hair plastic surfaces and any subtle jewelry having crisp yet not overpowering photographic sparkle adding playful sheen that enhances overall vibrancy and perceived quality. Color palette features vibrant high-saturation color grade leaning towards bright pastel-infused palette reminiscent of Japanese aesthetic trends while maintaining sense of dreamy warmth - reds and pinks intensely saturated but maintain pastel-like softness creating vibrant backdrop that feels both energetic and whimsical - subject's white clothing remains clean and bright with subtle texture acting as luminous canvas for colorful light camera's color processing ensures these hues are rendered with almost painterly intensity that is beyond natural observation creating truly Kawaii feel - skin tones rendered with natural luminous quality with healthy subtle flush avoiding any overly desaturated or artificial appearance this fidelity to natural skin while subtly enhanced contributes to fresh and alluring softness - overall image possesses subtle warmth making it inviting while vibrant background elements retain their pop this balance creates dreamy soft girl aesthetic with lively energetic undertone. Composition maintains dynamic slightly tilted perspective capturing subject from medium-full shot with engaging slightly coquettish pose looking directly at viewer with alluring yet gentle expression - environment frames subject adding playful context. Textures rendered with exceptional fidelity - light flowing fabric smooth plastic and intricate graphics subtle sheen of hair and texture of skin all viscerally tangible and highly detailed showcasing transformative capabilities of high-resolution sensor and sharp lens - tactile richness makes playful vibrant environment feel immersive and real depth of detail often enhanced by photographic process drawing viewer into charming world.",
   },
   {
     id: "aesthetic_012",
@@ -105,8 +105,8 @@ export const Aesthetic = [
   },
   {
     id: "aesthetic_017",
-    title: "Whimsical Ethereal Innocence",
-    prompt: "Generate an image that embodies a Whimsical Ethereal Innocence with a subtly unsettling undertone reminiscent of a dreamlike fairy tale or classic art portrait. This aura is not merely captured but meticulously constructed by the camera's precise rendering which elevates the scene beyond ordinary visual experience giving it a timeless almost painterly quality. The fantastical elements should feel grounded yet magical creating a paradoxical dreamlike realism. The subject should appear within a contained dreamlike world as the sole captivating focus of a quiet narrative as if viewed through a flawless lens into another realm.",
+    title: "Whimsical Ethereal Softness",
+    prompt: "Generate an image that embodies a Whimsical Ethereal Softness with a subtly unsettling undertone reminiscent of a dreamlike fairy tale or classic art portrait. This aura is not merely captured but meticulously constructed by the camera's precise rendering which elevates the scene beyond ordinary visual experience giving it a timeless almost painterly quality. The fantastical elements should feel grounded yet magical creating a paradoxical dreamlike realism. The subject should appear within a contained dreamlike world as the sole captivating focus of a quiet narrative as if viewed through a flawless lens into another realm.",
   },
   {
     id: "aesthetic_018",
@@ -156,7 +156,7 @@ export const Aesthetic = [
   {
     id: "aesthetic_026",
     title: "Kawaii-Core Dreamy Soft Girl",
-    prompt: "Generate an image that embodies a playful \"Kawaii-core\" meets \"Dreamy Soft Girl\" aesthetic infused with an alluring innocence and a vibrant almost hyperreal pop sensibility. This distinct vibe is not merely observed but actively constructed by the camera's precise rendering and a deliberate post-processing approach making the scene feel more vibrant and stylized than natural perception.",
+    prompt: "Generate an image that embodies a playful \"Kawaii-core\" meets \"Dreamy Soft Girl\" aesthetic infused with an alluring softness and a vibrant almost hyperreal pop sensibility. This distinct vibe is not merely observed but actively constructed by the camera's precise rendering and a deliberate post-processing approach making the scene feel more vibrant and stylized than natural perception.",
   },
   {
     id: "aesthetic_027",
@@ -180,8 +180,8 @@ export const Aesthetic = [
   },
   {
     id: "aesthetic_031",
-    title: "Ethereal Doll-Like Vulnerability",
-    prompt: "Generate an image that embodies an ethereal doll-like intensity with a tangible nostalgic aura of hyper-real vulnerability and cultivated innocence that feels physically captured. The subject reclines on a bed gazing directly at the viewer with an unsettling yet captivating directness — her long hair fanned around her — her presence simultaneously fragile and commanding. The image should feel like it exists in a liminal space between fantasy and reality where innocence becomes its own form of power.",
+    title: "Ethereal Porcelain Vulnerability",
+    prompt: "Generate an image that embodies an ethereal porcelain intensity with a tangible nostalgic aura of hyper-real vulnerability and cultivated softness that feels physically captured. The subject reclines on a bed gazing directly at the viewer with an unsettling yet captivating directness — her long hair fanned around her — her presence simultaneously fragile and commanding. The image should feel like it exists in a liminal space between fantasy and reality where softness becomes its own form of power.",
   },
   {
     id: "aesthetic_032",
@@ -230,8 +230,8 @@ export const Aesthetic = [
   },
   {
     id: "aesthetic_041",
-    title: "Ethereal Naturalism Dreamy Innocence",
-    prompt: "Generate an image that embodies profound ethereal naturalism and dreamy innocence aesthetic achieved through nuanced almost painterly rendering characteristic of high-end artistic film photography capturing and enhancing light and texture in ways that transcend ordinary perception. Presented as a diptych — top panel is a medium-close portrait with her hand gently cupping her cheek eyes gazing with a soft inviting yet subtly melancholic expression — bottom panel is a medium-full shot capturing her seated or crouching in rich textured grass contemplating gently. Both panels share the same dreamy grass-and-light environment creating a cohesive narrative of tender vulnerability and timeless innocence.",
+    title: "Ethereal Naturalism Dreamy Softness",
+    prompt: "Generate an image that embodies profound ethereal naturalism and dreamy softness aesthetic achieved through nuanced almost painterly rendering characteristic of high-end artistic film photography capturing and enhancing light and texture in ways that transcend ordinary perception. Presented as a diptych — top panel is a medium-close portrait with her hand gently cupping her cheek eyes gazing with a soft inviting yet subtly melancholic expression — bottom panel is a medium-full shot capturing her seated or crouching in rich textured grass contemplating gently. Both panels share the same dreamy grass-and-light environment creating a cohesive narrative of tender vulnerability and timeless softness.",
   },
   {
     id: "aesthetic_042",
@@ -396,7 +396,7 @@ export const Aesthetic = [
   {
     id: "aesthetic_074",
     title: "Kawaii Winter Wonderland Smartphone",
-    prompt: "Generate an image embodying an exuberant playful hyper-cute Kawaii Winter Wonderland aesthetic infused with pure joy and a vibrant almost ethereal glow. This incredibly cheerful vibe is actively constructed by the camera's specific settings and aggressive beauty filter post-processing pushing visual impact beyond natural perception to create a stylized dreamlike reality. Deliberately pushed high exposure resulting in blown-out highlights on snow and skin creating an ethereal almost heavenly glow that feels far brighter and more magical than true-to-life. This controlled overexposure amplifies pure unadulterated joy and innocence.",
+    prompt: "Generate an image embodying an exuberant playful hyper-cute Kawaii Winter Wonderland aesthetic infused with pure joy and a vibrant almost ethereal glow. This incredibly cheerful vibe is actively constructed by the camera's specific settings and aggressive beauty filter post-processing pushing visual impact beyond natural perception to create a stylized dreamlike reality. Deliberately pushed high exposure resulting in blown-out highlights on snow and skin creating an ethereal almost heavenly glow that feels far brighter and more magical than true-to-life. This controlled overexposure amplifies pure unadulterated joy and softness.",
   },
   {
     id: "aesthetic_075",
@@ -506,7 +506,7 @@ export const Aesthetic = [
   {
     id: "aesthetic_096",
     title: "Enigmatic Bloom Fine Art Ingenue",
-    prompt: "Generate an image embodying an Enigmatic Bloom aura — a captivating blend of ethereal contemplation and quiet resilience rendered in hyper-real yet softly diffused pearlescent light. The vibe is calm intensity introspective beauty and timeless elegance — serene neutral expression with direct yet gently observing gaze reflecting thoughtfulness and understated ingenue quality. Whispering neutrals soft creams and muted earth tones create a harmonious timeless aesthetic — fine art portraiture or high-end minimalist editorial that feels both accessible and profoundly beautiful.",
+    prompt: "Generate an image embodying an Enigmatic Bloom aura — a captivating blend of ethereal contemplation and quiet resilience rendered in hyper-real yet softly diffused pearlescent light. The vibe is calm intensity introspective beauty and timeless elegance — serene neutral expression with direct yet gently observing gaze reflecting thoughtfulness and understated quality. Whispering neutrals soft creams and muted earth tones create a harmonious timeless aesthetic — fine art portraiture or high-end minimalist editorial that feels both accessible and profoundly beautiful.",
   },
   {
     id: "aesthetic_097",
@@ -516,7 +516,7 @@ export const Aesthetic = [
   {
     id: "aesthetic_098",
     title: "Golden Hour Convertible Backlighting Reverie",
-    prompt: "Generate an image embodying a nostalgic serene golden hour daydream aesthetic — cinematic warmth and romantic melancholy in the back seat of a convertible. The vibe is quiet introspection and youthful freedom — dramatic backlighting from setting sun with prominent lens flares and radiant glow around hair. Pensive expression with air of relaxed contemplation. Suited for lifestyle blogs travel journals or high-end social media feeds evoking wanderlust quiet beauty and cinematic introspection.",
+    prompt: "Generate an image embodying a nostalgic serene golden hour daydream aesthetic — cinematic warmth and romantic melancholy in the back seat of a convertible. The vibe is quiet introspection and fresh freedom — dramatic backlighting from setting sun with prominent lens flares and radiant glow around hair. Pensive expression with air of relaxed contemplation. Suited for lifestyle blogs travel journals or high-end social media feeds evoking wanderlust quiet beauty and cinematic introspection.",
   },
   {
     id: "aesthetic_099",
@@ -541,17 +541,17 @@ export const Aesthetic = [
   {
     id: "aesthetic_103",
     title: "Indie Adventure Nostalgic Snapshot",
-    prompt: "Generate an image embodying a quirky indie adventure or unexpected cowboy aesthetic — a nostalgic unpolished charm that feels authentic and unforced far from a professional photoshoot — not a polished equestrian but someone trying something new embracing a playful slightly theatrical moment — the overall feel is innocent adventure lighthearted awkwardness and genuine unpretentious fun embodying a candid personal snapshot style that resonates with a niche appreciation for authenticity over perfection — telling a story of an unexpected encounter or a charmingly unheroic journey — evoking quirky charm relatable amateurism and a genuine unpretentious moment of self-discovery.",
+    prompt: "Generate an image embodying a quirky indie adventure or unexpected cowboy aesthetic — a nostalgic unpolished charm that feels authentic and unforced far from a professional photoshoot — not a polished equestrian but someone trying something new embracing a playful slightly theatrical moment — the overall feel is gentle adventure lighthearted awkwardness and genuine unpretentious fun embodying a candid personal snapshot style that resonates with a niche appreciation for authenticity over perfection — telling a story of an unexpected encounter or a charmingly unheroic journey — evoking quirky charm relatable amateurism and a genuine unpretentious moment of self-discovery.",
   },
   {
     id: "aesthetic_104",
     title: "Indie Rebel Subway Energy",
-    prompt: "Generate an image embodying a playful rebellion artistic self-awareness and undeniable youthful swagger — a curated indie fashion editorial or street style aesthetic — cool energetic authentically rebellious with an infectious almost defiant energy — confident and engaging leaning into the shot — abstract streaks of light and shadow add to the sense of motion and urban dynamism — evoking rebellious spirit artistic vision and electrifying youthful energy suited for alternative fashion or youth culture.",
+    prompt: "Generate an image embodying a playful rebellion artistic self-awareness and undeniable fresh swagger — a curated indie fashion editorial or street style aesthetic — cool energetic authentically rebellious with an infectious almost defiant energy — confident and engaging leaning into the shot — abstract streaks of light and shadow add to the sense of motion and urban dynamism — evoking rebellious spirit artistic vision and electrifying fresh energy suited for alternative fashion or youth culture.",
   },
   {
     id: "aesthetic_105",
-    title: "Alt-Teen Angst Underground Rock",
-    prompt: "Generate an image embodying a defiant alt-teen angst or underground rock aesthetic — raw unfiltered powerfully conveyed through a candid almost snapshot-like perspective — confrontational swagger with rock-on hand gestures and a sullen slightly aggressive pout and narrowed eyes conveying rebellious defiance and youthful disaffection — confident assertive body language embodying an I-don't-care-what-you-think attitude — authentically alternative non-conformist identity — edgy authentic and defiantly cool persona suited for alternative music communities or independent fashion.",
+    title: "Alt-Rock Angst Underground Rock",
+    prompt: "Generate an image embodying a defiant alt-rock angst or underground rock aesthetic — raw unfiltered powerfully conveyed through a candid almost snapshot-like perspective — confrontational swagger with rock-on hand gestures and a sullen slightly aggressive pout and narrowed eyes conveying rebellious defiance and fresh disaffection — confident assertive body language embodying an I-don't-care-what-you-think attitude — authentically alternative non-conformist identity — edgy authentic and defiantly cool persona suited for alternative music communities or independent fashion.",
   },
   {
     id: "aesthetic_106",
@@ -610,8 +610,8 @@ export const Aesthetic = [
   },
   {
     id: "aesthetic_117",
-    title: "Manga Doll Vulnerability Flash",
-    prompt: "Generate an image embodying a manga doll vulnerability aesthetic — rich girl off her leash caught in emotional suspension — doll-like eyeliner with manga-level exaggeration and butterfly-jellyfish layered hair — synthetic shine meets baby-girl softness — performative vulnerability with watery innocence and deliberate chaos — she looks like she just finished crying or never started — you want to protect her but also question how much of this is performative — Tumblr 2011 intimate but unreadable screenshot energy — stillness charged with noise — dumb little bunny energy.",
+    title: "Manga Glam Vulnerability Flash",
+    prompt: "Generate an image embodying a manga glam vulnerability aesthetic — rich girl off her leash caught in emotional suspension — porcelain eyeliner with manga-level exaggeration and butterfly-jellyfish layered hair — synthetic shine meets satin softness — performative vulnerability with watery softness and deliberate chaos — she looks like she just finished crying or never started — you want to protect her but also question how much of this is performative — Tumblr 2011 intimate but unreadable screenshot energy — stillness charged with noise — dumb little bunny energy.",
   },
   {
     id: "aesthetic_118",
@@ -620,13 +620,13 @@ export const Aesthetic = [
   },
   {
     id: "aesthetic_119",
-    title: "Rebellious Luxury Doll Bathroom Mirror",
-    prompt: "Generate an image embodying a rebellious luxury doll aesthetic — someone styled in a bathroom mirror before sneaking out into the night — piecey floaty deliberately cut hair with layers that suggest ribbons of silk softly overlapping — vulnerable elegance with luxury without posing and femininity without sharpness — the feeling of seeing someone soft and private caught at 2 a.m. skin dewy eyes smudged — softness luxury and emotional openness — wind-swept but refined like soft expensive cashmere caught in a breeze.",
+    title: "Rebellious Luxury Muse Bathroom Mirror",
+    prompt: "Generate an image embodying a rebellious luxury muse aesthetic — someone styled in a bathroom mirror before sneaking out into the night — piecey floaty deliberately cut hair with layers that suggest ribbons of silk softly overlapping — vulnerable elegance with luxury without posing and femininity without sharpness — the feeling of seeing someone soft and private caught at 2 a.m. skin dewy eyes smudged — softness luxury and emotional openness — wind-swept but refined like soft expensive cashmere caught in a breeze.",
   },
   {
     id: "aesthetic_120",
     title: "Unbothered Rich Girl Street Old Money",
-    prompt: "Generate an image embodying an unbothered rich girl aesthetic — late to class with a relaxed expensive unreadable expression — soft old money meets street practicality — not dressing to be seen but her aura commands attention — creamy textures and tonal palette speaking to quiet wealth — clean whites and warm neutrals — inspired by Toteme Filippa K or vintage Joseph — restrained confident effortless.",
+    prompt: "Generate an image embodying an unbothered rich girl aesthetic — late to brunch with a relaxed expensive unreadable expression — soft old money meets street practicality — not dressing to be seen but her aura commands attention — creamy textures and tonal palette speaking to quiet wealth — clean whites and warm neutrals — inspired by Toteme Filippa K or vintage Joseph — restrained confident effortless.",
   },
   {
     id: "aesthetic_121",
@@ -736,7 +736,7 @@ export const Aesthetic = [
   {
     id: "aesthetic_142",
     title: "Pink Beaded Top Eyelet Shorts Soft Luxury",
-    prompt: "Delicate soft luxury featuring an intricate beaded and embroidered pink top glistening with golden and pearl-like accents — white ruffled eyelet shorts contrasting softness with crispness — golden accessories including necklace bracelet and rings amplifying understated luxury — camera slightly above with a subtle downward tilt adding lightness — focus on intricate beading and embroidery — soft lighting evoking a sunlit vibe with gentle warmth — balancing innocence with sophisticated craftsmanship — casual poise exuding soft elegance and carefree joy.",
+    prompt: "Delicate soft luxury featuring an intricate beaded and embroidered pink top glistening with golden and pearl-like accents — white ruffled eyelet shorts contrasting softness with crispness — golden accessories including necklace bracelet and rings amplifying understated luxury — camera slightly above with a subtle downward tilt adding lightness — focus on intricate beading and embroidery — soft lighting evoking a sunlit vibe with gentle warmth — balancing softness with sophisticated craftsmanship — casual poise exuding soft elegance and carefree joy.",
   },
   {
     id: "aesthetic_143",
@@ -751,7 +751,7 @@ export const Aesthetic = [
   {
     id: "aesthetic_145",
     title: "Sporty-Chic Casual Luxury",
-    prompt: "Sporty-chic energy blending athletic refinement with casual elegance — the essence of country club or tennis-inspired sophistication. A balance between relaxed outdoor luxury and youthful, confident poise. The look strikes an effortless cool, embodying understated luxury with a touch of sportiness — the simplicity elevated by restraint and confident posture.",
+    prompt: "Sporty-chic energy blending athletic refinement with casual elegance — the essence of country club or tennis-inspired sophistication. A balance between relaxed outdoor luxury and fresh, confident poise. The look strikes an effortless cool, embodying understated luxury with a touch of sportiness — the simplicity elevated by restraint and confident posture.",
   },
   {
     id: "aesthetic_146",
@@ -770,8 +770,8 @@ export const Aesthetic = [
   },
   {
     id: "aesthetic_149",
-    title: "Vintage Innocence Understated Sophistication",
-    prompt: "The essence of innocence and understated sophistication — vintage-inspired charm with a timeless, polished sensibility. A nostalgic yet classic aesthetic where crispness of tailored details contrasts with softness of movement, inviting a calm, introspective mood. Refined yet quiet luxury, combining a playful touch with elegant simplicity — the feeling of a timeless, serene moment captured in fabric and form.",
+    title: "Vintage Softness Understated Sophistication",
+    prompt: "The essence of softness and understated sophistication — vintage-inspired charm with a timeless, polished sensibility. A nostalgic yet classic aesthetic where crispness of tailored details contrasts with softness of movement, inviting a calm, introspective mood. Refined yet quiet luxury, combining a playful touch with elegant simplicity — the feeling of a timeless, serene moment captured in fabric and form.",
   },
   {
     id: "aesthetic_150",
@@ -786,7 +786,7 @@ export const Aesthetic = [
   {
     id: "aesthetic_152",
     title: "Ethereal Dreamy Reclining Repose",
-    prompt: "Ethereal and dreamlike — the quality of a subject slowly melting into softness, surrounded by comfort and escape. An opalescent glow captures the light in a way that makes the scene surreal, with hair flowing in a gentle, untouched halo of movement. Hypnotic and enchanting, blending luxury with innocence, making even the most delicate moments feel rooted in something more expansive. A romantic, intimate scene where relaxed body language and flowing fabric evoke fluidity and subtle sophistication.",
+    prompt: "Ethereal and dreamlike — the quality of a subject slowly melting into softness, surrounded by comfort and escape. An opalescent glow captures the light in a way that makes the scene surreal, with hair flowing in a gentle, untouched halo of movement. Hypnotic and enchanting, blending luxury with softness, making even the most delicate moments feel rooted in something more expansive. A romantic, intimate scene where relaxed body language and flowing fabric evoke fluidity and subtle sophistication.",
   },
   {
     id: "aesthetic_153",
@@ -806,17 +806,17 @@ export const Aesthetic = [
   {
     id: "aesthetic_156",
     title: "Athletic Elegance Grand Interior",
-    prompt: "A striking juxtaposition of modern athletic minimalism against grand classical architecture — the subject's youthful sportswear feels subversive against ornate walls and decorative moulding. The monochrome treatment strips away color to reveal pure texture and structure, transforming a casual polo-and-shorts silhouette into something timeless and editorial. There is an undercurrent of quiet power — relaxed confidence that refuses to perform, the kind of understated sophistication that belongs equally in a luxury fashion magazine and a cinematic black-and-white portrait series. The image oscillates between contemporary cool and vintage gravitas, making the ordinary feel regal.",
+    prompt: "A striking juxtaposition of modern athletic minimalism against grand classical architecture — the subject's fresh sportswear feels subversive against ornate walls and decorative moulding. The monochrome treatment strips away color to reveal pure texture and structure, transforming a casual polo-and-shorts silhouette into something timeless and editorial. There is an undercurrent of quiet power — relaxed confidence that refuses to perform, the kind of understated sophistication that belongs equally in a luxury fashion magazine and a cinematic black-and-white portrait series. The image oscillates between contemporary cool and vintage gravitas, making the ordinary feel regal.",
   },
   {
     id: "aesthetic_157",
-    title: "Pastoral Embroidered Innocence",
+    title: "Pastoral Embroidered Softness",
     prompt: "An intimate return to nature where vintage-inspired femininity meets the quiet poetry of reclining on soft grass — the subject embodies a nostalgic pastoral ideal, an unhurried moment of beauty that balances editorial precision with candid warmth. There is a sense of old-world romance revived through modern simplicity, as though time has slowed to honor the delicate interplay of handcrafted detail against the raw organic world. The mood drifts between wistful remembrance and present-moment serenity, where every wind-swept strand of hair and gentle tilt of the head tells a story of effortless, understated grace.",
   },
   {
     id: "aesthetic_158",
     title: "Tropical Retreat Effortless Grace",
-    prompt: "A lifestyle portrait that captures the laid-back luxury of a tropical retreat — the subject exists in a liminal space between posed and candid, as though the camera simply witnessed a private moment of personal elegance. There is an unmistakable sense of vacation ease, where femininity and innocence intertwine with quiet confidence. The scene feels both ethereal and personal, offering a glimpse into a relaxed intimate world where sophistication is worn as naturally as the warm breeze — an aspirational yet approachable vision of effortless island living.",
+    prompt: "A lifestyle portrait that captures the laid-back luxury of a tropical retreat — the subject exists in a liminal space between posed and candid, as though the camera simply witnessed a private moment of personal elegance. There is an unmistakable sense of vacation ease, where femininity and softness intertwine with quiet confidence. The scene feels both ethereal and personal, offering a glimpse into a relaxed intimate world where sophistication is worn as naturally as the warm breeze — an aspirational yet approachable vision of effortless island living.",
   },
   {
     id: "aesthetic_159",
@@ -826,7 +826,7 @@ export const Aesthetic = [
   {
     id: "aesthetic_160",
     title: "Fleeting Grace Modern Minimalism",
-    prompt: "A captured-in-motion portrait where the subject walks through a minimalist space, her movement transforming the room into a stage for a fleeting moment of grace — the image balances innocence and sophistication, timelessness and contemporaneity. There is a sense of quiet narrative, as though the viewer has stumbled upon a private passage through an elegant space. The overall feeling is one of luxurious ease amplified by architectural restraint, where every surface and texture serves to elevate a single graceful gesture into something cinematic and memorable.",
+    prompt: "A captured-in-motion portrait where the subject walks through a minimalist space, her movement transforming the room into a stage for a fleeting moment of grace — the image balances softness and sophistication, timelessness and contemporaneity. There is a sense of quiet narrative, as though the viewer has stumbled upon a private passage through an elegant space. The overall feeling is one of luxurious ease amplified by architectural restraint, where every surface and texture serves to elevate a single graceful gesture into something cinematic and memorable.",
   },
   {
     id: "aesthetic_161",
@@ -836,7 +836,7 @@ export const Aesthetic = [
   {
     id: "aesthetic_162",
     title: "Cinematic Editorial Confidence",
-    prompt: "A high-fashion editorial moment that balances youthful playfulness with assured sensuality — the subject commands attention through posture and presence rather than spectacle. The image speaks to an aspirational yet grounded aesthetic where sophistication and subtle power coexist with approachability. There is a polished minimalism at work, a deliberate restraint that allows texture and silhouette to carry the visual weight. The mood evokes the quiet confidence of someone entirely comfortable in their own world, captured at the intersection of luxury brand campaign and intimate personal portrait.",
+    prompt: "A high-fashion editorial moment that balances fresh playfulness with assured sensuality — the subject commands attention through posture and presence rather than spectacle. The image speaks to an aspirational yet grounded aesthetic where sophistication and subtle power coexist with approachability. There is a polished minimalism at work, a deliberate restraint that allows texture and silhouette to carry the visual weight. The mood evokes the quiet confidence of someone entirely comfortable in their own world, captured at the intersection of luxury brand campaign and intimate personal portrait.",
   },
   {
     id: "aesthetic_163",
@@ -866,12 +866,12 @@ export const Aesthetic = [
   {
     id: "aesthetic_168",
     title: "Sunlit Street Feminine Breeze",
-    prompt: "A candid street-style capture that radiates youthful, sun-kissed energy — the subject walks forward with effortless confidence, her movement creating a sense of breezy spontaneity that elevates casual elegance into something aspirational. The scene embodies the golden-hour magic of a perfect city day, where feminine softness and modern high-fashion structure exist in easy harmony. There is a carefree luminosity to the entire composition, as though the sunlight itself conspires to create a halo of warmth and movement around the subject, turning an ordinary sidewalk into a runway of natural grace.",
+    prompt: "A candid street-style capture that radiates fresh, sun-kissed energy — the subject walks forward with effortless confidence, her movement creating a sense of breezy spontaneity that elevates casual elegance into something aspirational. The scene embodies the golden-hour magic of a perfect city day, where feminine softness and modern high-fashion structure exist in easy harmony. There is a carefree luminosity to the entire composition, as though the sunlight itself conspires to create a halo of warmth and movement around the subject, turning an ordinary sidewalk into a runway of natural grace.",
   },
   {
     id: "aesthetic_169",
     title: "Playful Cozy Duo Intimacy",
-    prompt: "Two young women share a playful yet elegant afternoon lounging together on a vintage rug — their candid energy and easy camaraderie radiating warmth and youthful spirit. The scene embodies the intersection of high-fashion sensibility and everyday joy — sequins meeting cozy knits, laughter meeting poise — capturing that effortless balance between luxury and grounded intimacy that feels like a secret world shared between close friends.",
+    prompt: "Two young women share a playful yet elegant afternoon lounging together on a vintage rug — their candid energy and easy camaraderie radiating warmth and fresh spirit. The scene embodies the intersection of high-fashion sensibility and everyday joy — sequins meeting cozy knits, laughter meeting poise — capturing that effortless balance between luxury and grounded intimacy that feels like a secret world shared between close friends.",
   },
   {
     id: "aesthetic_170",
@@ -895,13 +895,13 @@ export const Aesthetic = [
   },
   {
     id: "aesthetic_174",
-    title: "Bohemian Garden Sweet Innocence",
-    prompt: "A sunlit garden moment radiating sweet, bohemian femininity — the subject embodies a nice-girl, gentle energy as she moves through lush greenery with effortless charm. Loose natural waves, a small bouquet of wildflowers, and a romantic vintage sensibility create a dreamy tableau of personal tranquility. The aesthetic blends grounded innocence with quiet sophistication — evoking timeless simplicity and the kind of ethereal presence that feels both approachable and aspirational.",
+    title: "Bohemian Garden Sweet Softness",
+    prompt: "A sunlit garden moment radiating sweet, bohemian femininity — the subject embodies a nice-girl, gentle energy as she moves through lush greenery with effortless charm. Loose natural waves, a small bouquet of wildflowers, and a romantic vintage sensibility create a dreamy tableau of personal tranquility. The aesthetic blends grounded softness with quiet sophistication — evoking timeless simplicity and the kind of ethereal presence that feels both approachable and aspirational.",
   },
   {
     id: "aesthetic_175",
     title: "Pastel Streetwear Hypebeast Charm",
-    prompt: "A spontaneous yet perfectly curated street-style moment blending modern femininity with hypebeast cool — oversized silhouettes and designer details meet a relaxed, carefree attitude. The aesthetic balances sweet, approachable charm with street-savvy confidence — capturing that youthful energy where high fashion dissolves into urban ease. It is the intersection of playful self-expression and laid-back luxury — effortlessly cool without ever trying too hard.",
+    prompt: "A spontaneous yet perfectly curated street-style moment blending modern femininity with hypebeast cool — oversized silhouettes and designer details meet a relaxed, carefree attitude. The aesthetic balances sweet, approachable charm with street-savvy confidence — capturing that fresh energy where high fashion dissolves into urban ease. It is the intersection of playful self-expression and laid-back luxury — effortlessly cool without ever trying too hard.",
   },
   {
     id: "aesthetic_176",
@@ -926,17 +926,17 @@ export const Aesthetic = [
   {
     id: "aesthetic_180",
     title: "Active Parisian Free Spirit",
-    prompt: "A candid moment of active urban life infused with Parisian-style free-spirited elegance — the subject balances health-consciousness with effortlessly chic sensibility. The aesthetic captures the joy of simple moments elevated by style and independence — a blend of fitness, freedom, and quiet rebellion against convention. There is a youthful, adventurous energy that feels both grounded and aspirational — finding beauty in movement and the spontaneity of city living.",
+    prompt: "A candid moment of active urban life infused with Parisian-style free-spirited elegance — the subject balances health-consciousness with effortlessly chic sensibility. The aesthetic captures the joy of simple moments elevated by style and independence — a blend of fitness, freedom, and quiet rebellion against convention. There is a fresh, adventurous energy that feels both grounded and aspirational — finding beauty in movement and the spontaneity of city living.",
   },
   {
     id: "aesthetic_181",
     title: "Dreamy Motion Flowy Fragments",
-    prompt: "Dynamic, motion-filled moments where flowing fabrics and wind-blown hair create a sense of freedom and spontaneous beauty — the subject appears lost in the feeling of the moment, caught between stillness and movement. The aesthetic blends carefree whimsy with intimate glamour — soft motion creating an almost musical quality to each frame. There is a dreamy innocence reminiscent of early Taylor Swift mixed with contemporary sophistication — capturing those fleeting seconds where grace becomes kinetic energy.",
+    prompt: "Dynamic, motion-filled moments where flowing fabrics and wind-blown hair create a sense of freedom and spontaneous beauty — the subject appears lost in the feeling of the moment, caught between stillness and movement. The aesthetic blends carefree whimsy with intimate glamour — soft motion creating an almost musical quality to each frame. There is a dreamy softness reminiscent of early Taylor Swift mixed with contemporary sophistication — capturing those fleeting seconds where grace becomes kinetic energy.",
   },
   {
     id: "aesthetic_182",
     title: "Polished Event Night-Out Glamour",
-    prompt: "A polished, fashion-forward presence moving through high-profile settings — from runway to elegant evening events — with confident poise and refined allure. The aesthetic balances youthful spontaneity with sophisticated curation — classic glamour receiving a contemporary twist through playful details and unexpected combinations. Each moment carries an air of exclusivity and cinematic tension, as if the subject exists within their own narrative of high-fashion elegance and grounded celebrity charm.",
+    prompt: "A polished, fashion-forward presence moving through high-profile settings — from runway to elegant evening events — with confident poise and refined allure. The aesthetic balances fresh spontaneity with sophisticated curation — classic glamour receiving a contemporary twist through playful details and unexpected combinations. Each moment carries an air of exclusivity and cinematic tension, as if the subject exists within their own narrative of high-fashion elegance and grounded celebrity charm.",
   },
 ];
 
@@ -974,7 +974,7 @@ export const Lighting = [
   {
     id: "lighting_007",
     title: "Three-Dimensional Sculpted",
-    prompt: "Soft Diffused Natural Light with Three-Dimensional Fall-Off: Utilize soft diffused natural light mimicking open shade on bright day or gentle overcast lighting. Light sculpts features with exquisite gradual light fall-off creating profound sense of three-dimensionality and form making face appear almost sculpted. Gentle yet distinct specular highlights on eyes tip of nose and subtle sheen of hair with soft natural pop reflecting light with subtle healthy glow conveying youthfulness and vitality. Deep rich yet open shadows that retain significant color and textural information particularly in hair and folds of dress without being crushed to pure black.",
+    prompt: "Soft Diffused Natural Light with Three-Dimensional Fall-Off: Utilize soft diffused natural light mimicking open shade on bright day or gentle overcast lighting. Light sculpts features with exquisite gradual light fall-off creating profound sense of three-dimensionality and form making face appear almost sculpted. Gentle yet distinct specular highlights on eyes tip of nose and subtle sheen of hair with soft natural pop reflecting light with subtle healthy glow conveying freshness and vitality. Deep rich yet open shadows that retain significant color and textural information particularly in hair and folds of dress without being crushed to pure black.",
   },
   {
     id: "lighting_008",
@@ -1029,7 +1029,7 @@ export const Lighting = [
   {
     id: "lighting_018",
     title: "Angelic Softbox Ethereal Glow",
-    prompt: "Soft diffused and highly controlled studio lighting mimicking a large softbox or parabolic reflector placed slightly off-axis. Light is luminous and exceptionally even across subject's face creating a subtle almost internal glow that softens features and eliminates harsh shadows — this gentle enveloping illumination contributes heavily to an ethereal and innocent quality making subject appear almost angelic. Despite the evenness there should be subtle light fall-off that gently sculpts facial features creating a delicate sense of three-dimensionality without any harshness — this precise control of light and shadow is a hallmark of high-end studio photography allowing for a refined portrayal of form that enhances the subject's delicate presence. Soft yet distinct catchlights in the eyes giving them a lifelike sparkle that draws the viewer in and adds an element of sentience to the gaze even in such a stylized scene.",
+    prompt: "Soft diffused and highly controlled studio lighting mimicking a large softbox or parabolic reflector placed slightly off-axis. Light is luminous and exceptionally even across subject's face creating a subtle almost internal glow that softens features and eliminates harsh shadows — this gentle enveloping illumination contributes heavily to an ethereal and gentle quality making subject appear almost angelic. Despite the evenness there should be subtle light fall-off that gently sculpts facial features creating a delicate sense of three-dimensionality without any harshness — this precise control of light and shadow is a hallmark of high-end studio photography allowing for a refined portrayal of form that enhances the subject's delicate presence. Soft yet distinct catchlights in the eyes giving them a lifelike sparkle that draws the viewer in and adds an element of sentience to the gaze even in such a stylized scene.",
   },
   {
     id: "lighting_019",
@@ -1149,7 +1149,7 @@ export const Lighting = [
   {
     id: "lighting_042",
     title: "Bright Dappled Backlit Summer Meadow",
-    prompt: "Bright natural midday or late afternoon sunlight positioned to create both direct illumination and subtle backlighting effects. Radiant frontal light illuminating face and hair with luminous highlights and sun-kissed youthful vitality. Subtle rim lighting where light catches edges of hair or shoulders — ethereal separation adding depth. Vibrant shadow detail with clean yet vibrant shadows retaining excellent color and textural information — preventing crush in dark fabrics. High dynamic range handling bright highlights without blowing them out.",
+    prompt: "Bright natural midday or late afternoon sunlight positioned to create both direct illumination and subtle backlighting effects. Radiant frontal light illuminating face and hair with luminous highlights and sun-kissed fresh vitality. Subtle rim lighting where light catches edges of hair or shoulders — ethereal separation adding depth. Vibrant shadow detail with clean yet vibrant shadows retaining excellent color and textural information — preventing crush in dark fabrics. High dynamic range handling bright highlights without blowing them out.",
   },
   {
     id: "lighting_043",
@@ -1514,7 +1514,7 @@ export const Lighting = [
   {
     id: "lighting_115",
     title: "Bright Sun Halo Street Light",
-    prompt: "Bright, direct sunlight creating a soft halo effect around the subject's hair and the edges of the figure — the high-key illumination floods the scene with warmth and energy, making fabrics glow and skin appear radiant. The light is strong enough to create movement-catching highlights on flowing materials while the slight overexposure at the edges produces a luminous, ethereal quality. The overall effect is youthful and energetic, turning a casual walking moment into something almost angelic.",
+    prompt: "Bright, direct sunlight creating a soft halo effect around the subject's hair and the edges of the figure — the high-key illumination floods the scene with warmth and energy, making fabrics glow and skin appear radiant. The light is strong enough to create movement-catching highlights on flowing materials while the slight overexposure at the edges produces a luminous, ethereal quality. The overall effect is fresh and energetic, turning a casual walking moment into something almost angelic.",
   },
   {
     id: "lighting_116",
@@ -1617,7 +1617,7 @@ export const ColorPalette = [
   {
     id: "colorpalette_009",
     title: "Porcelain Figurine Melancholy",
-    prompt: "The color palette is poetic and restrained: cloud white, pale butter, faint ash pink, milk blue, and cherry red. The flash exaggerates the cool tones, making them glow like a porcelain figurine, but there's a soft melancholy in their gaze, a wistful innocence in the slouch of their shoulders.",
+    prompt: "The color palette is poetic and restrained: cloud white, pale butter, faint ash pink, milk blue, and cherry red. The flash exaggerates the cool tones, making them glow like a porcelain figurine, but there's a soft melancholy in their gaze, a wistful softness in the slouch of their shoulders.",
   },
   {
     id: "colorpalette_010",
@@ -1667,7 +1667,7 @@ export const ColorPalette = [
   {
     id: "colorpalette_019",
     title: "Vibrant Saturated Pastels Dreamy Pop",
-    prompt: "Apply a vibrant high-saturation color grade leaning towards a bright pastel-infused palette reminiscent of Japanese aesthetic trends while maintaining a sense of dreamy warmth. Saturated pastels lively innocence - reds and pinks in the environment should be intensely saturated but maintain a pastel-like softness creating a vibrant backdrop that feels both energetic and whimsical - light clothing should remain clean and bright with subtle texture acting as a luminous canvas for the colorful light - the camera's color processing ensures these hues are rendered with an almost painterly intensity that is beyond natural observation. Luminous skin tones enhanced youthfulness - her skin tones must be rendered with a natural luminous quality with a healthy subtle flush avoiding any overly desaturated or artificial appearance - this fidelity to natural skin while subtly enhanced contributes to her youthful and alluring innocence. Overall warmth with pop dreamy vibrancy - the overall image should possess a subtle warmth making it inviting while the vibrant background elements retain their pop - this balance creates a dreamy soft aesthetic with a lively energetic undertone.",
+    prompt: "Apply a vibrant high-saturation color grade leaning towards a bright pastel-infused palette reminiscent of Japanese aesthetic trends while maintaining a sense of dreamy warmth. Saturated pastels lively softness - reds and pinks in the environment should be intensely saturated but maintain a pastel-like softness creating a vibrant backdrop that feels both energetic and whimsical - light clothing should remain clean and bright with subtle texture acting as a luminous canvas for the colorful light - the camera's color processing ensures these hues are rendered with an almost painterly intensity that is beyond natural observation. Luminous skin tones enhanced freshness - her skin tones must be rendered with a natural luminous quality with a healthy subtle flush avoiding any overly desaturated or artificial appearance - this fidelity to natural skin while subtly enhanced contributes to her fresh and alluring softness. Overall warmth with pop dreamy vibrancy - the overall image should possess a subtle warmth making it inviting while the vibrant background elements retain their pop - this balance creates a dreamy soft aesthetic with a lively energetic undertone.",
   },
   {
     id: "colorpalette_020",
@@ -1697,7 +1697,7 @@ export const ColorPalette = [
   {
     id: "colorpalette_025",
     title: "Nostalgic Warmth Soft Pastels",
-    prompt: "Warm slightly desaturated and luminous color grade reminiscent of vintage film stock Portra 800 or Fuji Superia 400 emulation. Overall color palette leans towards soft pastels — pinks creams muted greens and golden browns. These colors gently desaturated and warmed by the camera's processing evoke a sense of sweet nostalgia and innocent beauty making the scene feel like a cherished memory.",
+    prompt: "Warm slightly desaturated and luminous color grade reminiscent of vintage film stock Portra 800 or Fuji Superia 400 emulation. Overall color palette leans towards soft pastels — pinks creams muted greens and golden browns. These colors gently desaturated and warmed by the camera's processing evoke a sense of sweet nostalgia and gentle beauty making the scene feel like a cherished memory.",
   },
   {
     id: "colorpalette_026",
@@ -1827,7 +1827,7 @@ export const ColorPalette = [
   {
     id: "colorpalette_051",
     title: "Vivid Warm Instagram Selfie",
-    prompt: "High-contrast slightly warm-toned color grade reminiscent of early Instagram filters emphasizing vibrancy. Vivid saturated yet natural tones in hair skin and clothing — youthful energetic feel with colors that pop. Rich deep blacks in hair and dark clothing providing strong dramatic frame. Luminous slightly bronzed skin quality avoiding pale or washed-out appearance. Overall palette projects youthful magnetic confidence.",
+    prompt: "High-contrast slightly warm-toned color grade reminiscent of early Instagram filters emphasizing vibrancy. Vivid saturated yet natural tones in hair skin and clothing — fresh energetic feel with colors that pop. Rich deep blacks in hair and dark clothing providing strong dramatic frame. Luminous slightly bronzed skin quality avoiding pale or washed-out appearance. Overall palette projects fresh magnetic confidence.",
   },
   {
     id: "colorpalette_052",
@@ -1887,7 +1887,7 @@ export const ColorPalette = [
   {
     id: "colorpalette_063",
     title: "Kawaii Hyper-Vibrant Electric Winter",
-    prompt: "Aggressively vibrant high-key color grade characteristic of popular Asian photo-editing apps or filters. Electric almost artificial blues in sky. Dazzling almost glowing whites of snow with just enough subtle texture. Hot vibrant pinks of outfit intensely saturated. Luminous slightly porcelain-like skin tones often a bit lighter than natural enhancing youthful radiance. Overall palette pushes past natural saturation into almost anime-like fantastical dreamlike quality — hyper-sweet and energetic.",
+    prompt: "Aggressively vibrant high-key color grade characteristic of popular Asian photo-editing apps or filters. Electric almost artificial blues in sky. Dazzling almost glowing whites of snow with just enough subtle texture. Hot vibrant pinks of outfit intensely saturated. Luminous slightly porcelain-like skin tones often a bit lighter than natural enhancing fresh radiance. Overall palette pushes past natural saturation into almost anime-like fantastical dreamlike quality — hyper-sweet and energetic.",
   },
   {
     id: "colorpalette_064",
@@ -1897,7 +1897,7 @@ export const ColorPalette = [
   {
     id: "colorpalette_065",
     title: "Kawaii Bright Pastel Fantasy",
-    prompt: "Bright high-saturation color grade with strong emphasis on pastels and vibrant cool tones reminiscent of sugary fantastical world. Intensely saturated vibrant blues of sky and distant mountains creating stark almost fantastical contrast with overwhelming white snow — backdrop feeling like painted fantasy landscape. Luminous skin tones retaining subtle warmth beneath heavy smoothing appearing luminous and perfectly flawless enhancing doll-like appeal. Exaggerated blues with crisp fantasy feeling overall.",
+    prompt: "Bright high-saturation color grade with strong emphasis on pastels and vibrant cool tones reminiscent of sugary fantastical world. Intensely saturated vibrant blues of sky and distant mountains creating stark almost fantastical contrast with overwhelming white snow — backdrop feeling like painted fantasy landscape. Luminous skin tones retaining subtle warmth beneath heavy smoothing appearing luminous and perfectly flawless enhancing porcelain appeal. Exaggerated blues with crisp fantasy feeling overall.",
   },
   {
     id: "colorpalette_066",
@@ -2051,8 +2051,8 @@ export const ColorPalette = [
   },
   {
     id: "colorpalette_096",
-    title: "Cool Desaturated Pastel Synthetic Baby-Girl",
-    prompt: "Cool desaturated realism around 4600K — pastel shades with synthetic shine — muted peach or soft baby pink tones — glossy finish contrasted with soft vulnerable textures — blown-out whites with minimal color variation in the background — cool cast creating an eerie doll-like palette.",
+    title: "Cool Desaturated Pastel Synthetic Soft Glam",
+    prompt: "Cool desaturated realism around 4600K — pastel shades with synthetic shine — muted peach or soft baby pink tones — glossy finish contrasted with soft vulnerable textures — blown-out whites with minimal color variation in the background — cool cast creating an eerie porcelain palette.",
   },
   {
     id: "colorpalette_097",
@@ -2157,7 +2157,7 @@ export const ColorPalette = [
   {
     id: "colorpalette_117",
     title: "Crisp White Green Sporty Clean",
-    prompt: "A clean, sporty palette built on crisp whites paired with lush greens and subtle blue accents. The color grade is fresh and natural, with the brightness of white athletic-inspired garments set against the rich verdant tones of an outdoor backdrop. The overall feel is bright, youthful, and energetic — a minimalist palette that communicates casual luxury through restraint and the refreshing contrast between pristine fabric and natural green tones.",
+    prompt: "A clean, sporty palette built on crisp whites paired with lush greens and subtle blue accents. The color grade is fresh and natural, with the brightness of white athletic-inspired garments set against the rich verdant tones of an outdoor backdrop. The overall feel is bright, fresh, and energetic — a minimalist palette that communicates casual luxury through restraint and the refreshing contrast between pristine fabric and natural green tones.",
   },
   {
     id: "colorpalette_118",
@@ -2257,7 +2257,7 @@ export const ColorPalette = [
   {
     id: "colorpalette_137",
     title: "Sunlit Pastel Golden Breeze",
-    prompt: "A sun-drenched palette of soft pastels bathed in golden light — whites and creams dominate the composition, with the bright sunlight adding a warm, amber-tinged glow to every surface. The subject's golden hair harmonizes with the warm light, creating a unified field of luminous, youthful color. The overall palette is high-key and airy, with the subtle warmth preventing the whites from feeling clinical and instead producing an atmosphere of carefree, sunny elegance.",
+    prompt: "A sun-drenched palette of soft pastels bathed in golden light — whites and creams dominate the composition, with the bright sunlight adding a warm, amber-tinged glow to every surface. The subject's golden hair harmonizes with the warm light, creating a unified field of luminous, fresh color. The overall palette is high-key and airy, with the subtle warmth preventing the whites from feeling clinical and instead producing an atmosphere of carefree, sunny elegance.",
   },
   {
     id: "colorpalette_138",
@@ -2292,7 +2292,7 @@ export const ColorPalette = [
   {
     id: "colorpalette_144",
     title: "Pastel Urban Soft Washed",
-    prompt: "A soft, washed palette of pastel tones — blush pinks, pale yellows, and soft whites against cool urban grays and faded denim blues. The color grade is light and slightly desaturated — creating an elevated, editorial quality where street textures are softened into an almost painterly register. The overall palette balances youthful freshness with refined restraint — hypebeast aesthetics rendered in watercolor tones.",
+    prompt: "A soft, washed palette of pastel tones — blush pinks, pale yellows, and soft whites against cool urban grays and faded denim blues. The color grade is light and slightly desaturated — creating an elevated, editorial quality where street textures are softened into an almost painterly register. The overall palette balances clean freshness with refined restraint — hypebeast aesthetics rendered in watercolor tones.",
   },
   {
     id: "colorpalette_145",
@@ -2322,7 +2322,7 @@ export const ColorPalette = [
   {
     id: "colorpalette_150",
     title: "Blush Motion Warm Ethereal",
-    prompt: "A dreamy palette of soft blush tones, warm whites, and gentle sunlit highlights — the color grade slightly warm and softly desaturated to create an ethereal, motion-filled quality. Colors seem to blend at their edges — the effect of movement creating a watercolor quality where tones flow into one another. The overall palette is romantic and carefree — evoking innocence and freedom through gentle, luminous warmth.",
+    prompt: "A dreamy palette of soft blush tones, warm whites, and gentle sunlit highlights — the color grade slightly warm and softly desaturated to create an ethereal, motion-filled quality. Colors seem to blend at their edges — the effect of movement creating a watercolor quality where tones flow into one another. The overall palette is romantic and carefree — evoking softness and freedom through gentle, luminous warmth.",
   },
   {
     id: "colorpalette_151",
@@ -2709,13 +2709,13 @@ export const Texture = [
   },
   {
     id: "texture_076",
-    title: "Glossy Hair Synthetic Lace Plush Childhood",
-    prompt: "Glossy hair finish with movement and a hint of chaos — synthetic shine meets baby-girl softness — lace trim and bloomers with visible garters — plush toy or charm details adding childhood nostalgia — layers of visual contrast between hard shine and delicate fabric — satin fringe hair that swings with exaggerated expensive movement under flash.",
+    title: "Glossy Hair Synthetic Lace Charm Nostalgia",
+    prompt: "Glossy hair finish with movement and a hint of chaos — synthetic shine meets satin softness — lace trim and satin shorts — charm details adding a touch of nineties nostalgia — layers of visual contrast between hard shine and delicate fabric — satin fringe hair that swings with exaggerated expensive movement under flash.",
   },
   {
     id: "texture_077",
     title: "Oversized Tee Plush Socks Throw Blanket Rumpled",
-    prompt: "Oversized tee maybe vintage or college-logo worn like a dress — plush socks and soft throw blanket barely in frame — hair slightly rumpled like just woke up — babydoll dress or ruffled thermal — satin pillow and plush toy nearby — terry or lace socks one slightly falling down — worn-in softness throughout with every textile inviting touch.",
+    prompt: "Oversized tee maybe vintage or college-logo worn like a dress — plush socks and soft throw blanket barely in frame — hair slightly rumpled like just woke up — babydoll dress or ruffled thermal — satin pillow nearby — terry or lace socks one slightly falling down — worn-in softness throughout with every textile inviting touch.",
   },
   {
     id: "texture_078",
@@ -2765,7 +2765,7 @@ export const Texture = [
   {
     id: "texture_087",
     title: "Beaded Embroidered Pearl-Like Intricate Crafted",
-    prompt: "Intricate beading and embroidery glistening with golden and pearl-like accents — fabric softness contrasting with the crispness of eyelet shorts — delicate handcrafted surface detail that rewards close inspection — the overall feel of sophisticated craftsmanship where each bead and stitch contributes to a luxurious tactile tapestry of innocence and allure.",
+    prompt: "Intricate beading and embroidery glistening with golden and pearl-like accents — fabric softness contrasting with the crispness of eyelet shorts — delicate handcrafted surface detail that rewards close inspection — the overall feel of sophisticated craftsmanship where each bead and stitch contributes to a luxurious tactile tapestry of softness and allure.",
   },
   {
     id: "texture_088",
@@ -2865,7 +2865,7 @@ export const Texture = [
   {
     id: "texture_107",
     title: "Shimmering Sheer Lacework Opulent",
-    prompt: "A shimmering, semi-sheer surface with detailed lacework overlay — the base fabric has a metallic luminosity that catches stark light and creates subtle gleams across the surface, while the lacework pattern adds intricate dimensional detail on top. The contrast between the smooth sheen of skin visible through the sheer areas and the structured opacity of the lace creates a push-pull of revelation and concealment. The overall effect is opulent yet youthful, with the sleek interplay of fabric layers producing a visually striking, tactile richness.",
+    prompt: "A shimmering, semi-sheer surface with detailed lacework overlay — the base fabric has a metallic luminosity that catches stark light and creates subtle gleams across the surface, while the lacework pattern adds intricate dimensional detail on top. The contrast between the smooth sheen of skin visible through the sheer areas and the structured opacity of the lace creates a push-pull of revelation and concealment. The overall effect is opulent yet fresh, with the sleek interplay of fabric layers producing a visually striking, tactile richness.",
   },
   {
     id: "texture_108",
@@ -3012,8 +3012,8 @@ export const Mood = [
   },
   {
     id: "mood_010",
-    title: "Kawaii Culture Alluring Innocence Youthful",
-    prompt: "This image is perfectly suited for a fashion-forward social media feed a niche lifestyle blog focused on Japanese street style or Kawaii culture or a brand campaign targeting a youthful playful demographic designed to project an image of alluring innocence and vibrant stylized charm all meticulously crafted and enhanced by the sophisticated eye of a professional camera and artistic color grading.",
+    title: "Kawaii Culture Alluring Softness Fresh",
+    prompt: "This image is perfectly suited for a fashion-forward social media feed a niche lifestyle blog focused on Japanese street style or Kawaii culture or a brand campaign targeting a fresh playful demographic designed to project an image of alluring softness and vibrant stylized charm all meticulously crafted and enhanced by the sophisticated eye of a professional camera and artistic color grading.",
   },
   {
     id: "mood_011",
@@ -3193,7 +3193,7 @@ export const Mood = [
   {
     id: "mood_046",
     title: "Kawaii Cute Social Winter Joy",
-    prompt: "Perfectly suited for a personal social media feed a fashion blog specializing in cute or Kawaii styles or promotional material for winter tourism. Designed to evoke pure joy innocent playfulness and a magical idealized winter experience — all heightened and stylized through the camera's transformative lens and post-processing creating a sugary fantastical world beyond natural reality.",
+    prompt: "Perfectly suited for a personal social media feed a fashion blog specializing in cute or Kawaii styles or promotional material for winter tourism. Designed to evoke pure joy gentle playfulness and a magical idealized winter experience — all heightened and stylized through the camera's transformative lens and post-processing creating a sugary fantastical world beyond natural reality.",
   },
   {
     id: "mood_047",
@@ -3202,8 +3202,8 @@ export const Mood = [
   },
   {
     id: "mood_048",
-    title: "Dreamy Mountain Adventure Youthful Freedom",
-    prompt: "Perfectly suited for a personal travel blog an adventure lifestyle social media feed or a brand evoking youthful freedom. Designed to capture genuine moment of uninhibited joy and exploration all elevated with profound sense of nostalgia and ethereal beauty through unique transformative characteristics of analog film photography. The dreamy faded quality makes the moment feel less like reality and more like a cherished slightly hazy recollection of the perfect adventure.",
+    title: "Dreamy Mountain Adventure Fresh Freedom",
+    prompt: "Perfectly suited for a personal travel blog an adventure lifestyle social media feed or a brand evoking fresh freedom. Designed to capture genuine moment of uninhibited joy and exploration all elevated with profound sense of nostalgia and ethereal beauty through unique transformative characteristics of analog film photography. The dreamy faded quality makes the moment feel less like reality and more like a cherished slightly hazy recollection of the perfect adventure.",
   },
   {
     id: "mood_049",
@@ -3283,7 +3283,7 @@ export const Mood = [
   {
     id: "mood_064",
     title: "Cool Effortlessly Stylish Authentically Rebellious",
-    prompt: "The overall mood is cool effortlessly stylish and authentically rebellious — embodying candid uncurated personal snapshot or street style photography. A sense of rebellious artistic detachment and spontaneous fun. The aesthetic is confident and unposed — playful without being performative. Designed to capture genuine moments of youthful self-expression with undeniable retro cool — suited for personal blogs alternative fashion feeds or archival social media posts.",
+    prompt: "The overall mood is cool effortlessly stylish and authentically rebellious — embodying candid uncurated personal snapshot or street style photography. A sense of rebellious artistic detachment and spontaneous fun. The aesthetic is confident and unposed — playful without being performative. Designed to capture genuine moments of fresh self-expression with undeniable retro cool — suited for personal blogs alternative fashion feeds or archival social media posts.",
   },
   {
     id: "mood_065",
@@ -3293,7 +3293,7 @@ export const Mood = [
   {
     id: "mood_066",
     title: "Calm Intensity Introspective Beauty Timeless Elegance",
-    prompt: "The overall mood is one of calm intensity introspective beauty and timeless elegance — serene yet captivating with a hint of quiet strength. The aesthetic radiates natural purity and gentle grace — a serene approachable elegance that feels both fresh and profoundly timeless. Designed for sophisticated artistic portfolios luxury brand campaigns or high-end minimalist editorials — engineered to convey trustworthiness approachability and youthful grace.",
+    prompt: "The overall mood is one of calm intensity introspective beauty and timeless elegance — serene yet captivating with a hint of quiet strength. The aesthetic radiates natural purity and gentle grace — a serene approachable elegance that feels both fresh and profoundly timeless. Designed for sophisticated artistic portfolios luxury brand campaigns or high-end minimalist editorials — engineered to convey trustworthiness approachability and fresh grace.",
   },
   {
     id: "mood_067",
@@ -3303,7 +3303,7 @@ export const Mood = [
   {
     id: "mood_068",
     title: "Nostalgic Romantically Melancholic Cinematic Wanderlust",
-    prompt: "The overall mood is nostalgic serene and romantically melancholic — embodying curated lifestyle or cinematic photography. A sense of quiet introspection and youthful freedom — gracefully immersed in the moment. The dramatic natural light elevates ordinary scenes into idyllic ethereal settings. Designed to evoke wanderlust quiet beauty and cinematic introspection — suited for lifestyle blogs travel journals or high-end social media feeds.",
+    prompt: "The overall mood is nostalgic serene and romantically melancholic — embodying curated lifestyle or cinematic photography. A sense of quiet introspection and fresh freedom — gracefully immersed in the moment. The dramatic natural light elevates ordinary scenes into idyllic ethereal settings. Designed to evoke wanderlust quiet beauty and cinematic introspection — suited for lifestyle blogs travel journals or high-end social media feeds.",
   },
   {
     id: "mood_069",
@@ -3322,13 +3322,13 @@ export const Mood = [
   },
   {
     id: "mood_072",
-    title: "Innocent Adventure Lighthearted Genuine Unpretentious",
-    prompt: "The overall mood is one of innocent adventure lighthearted awkwardness and genuine unpretentious fun — embodying a candid personal snapshot style — evoking quirky charm relatable amateurism and a genuine moment of self-discovery.",
+    title: "Gentle Adventure Lighthearted Genuine Unpretentious",
+    prompt: "The overall mood is one of gentle adventure lighthearted awkwardness and genuine unpretentious fun — embodying a candid personal snapshot style — evoking quirky charm relatable amateurism and a genuine moment of self-discovery.",
   },
   {
     id: "mood_073",
     title: "Cool Energetic Authentically Rebellious Indie",
-    prompt: "The overall mood is cool energetic and authentically rebellious — embodying a curated indie fashion editorial or street style photography — evoking rebellious spirit artistic vision and electrifying youthful energy suited for alternative fashion or youth culture.",
+    prompt: "The overall mood is cool energetic and authentically rebellious — embodying a curated indie fashion editorial or street style photography — evoking rebellious spirit artistic vision and electrifying fresh energy suited for alternative fashion or youth culture.",
   },
   {
     id: "mood_074",
@@ -3477,8 +3477,8 @@ export const Mood = [
   },
   {
     id: "mood_103",
-    title: "Soft Playful Casual Innocent Sophisticated Joy",
-    prompt: "The overall mood is soft playful and casually poised — balancing innocence with sophisticated craftsmanship — carefree joy wrapped in delicate luxury — an Instagram-ready quality that exudes soft elegance without effort — the atmosphere gentle and sunlit inviting the viewer into a world of refined simplicity.",
+    title: "Soft Playful Casual Gentle Sophisticated Joy",
+    prompt: "The overall mood is soft playful and casually poised — balancing softness with sophisticated craftsmanship — carefree joy wrapped in delicate luxury — an Instagram-ready quality that exudes soft elegance without effort — the atmosphere gentle and sunlit inviting the viewer into a world of refined simplicity.",
   },
   {
     id: "mood_104",
@@ -3493,7 +3493,7 @@ export const Mood = [
   {
     id: "mood_106",
     title: "Confident Relaxed Sporty Ease",
-    prompt: "Relaxed yet elevated confidence — a youthful, effortless energy that communicates ease without sacrificing poise. The mood is sporty and fresh, with a contemplative touch that adds depth to the otherwise casual atmosphere. An air of effortless cool pervades, suggesting someone entirely comfortable in their element — understated yet powerful, the kind of quiet confidence that makes minimalism feel intentional and luxurious.",
+    prompt: "Relaxed yet elevated confidence — a fresh, effortless energy that communicates ease without sacrificing poise. The mood is sporty and fresh, with a contemplative touch that adds depth to the otherwise casual atmosphere. An air of effortless cool pervades, suggesting someone entirely comfortable in their element — understated yet powerful, the kind of quiet confidence that makes minimalism feel intentional and luxurious.",
   },
   {
     id: "mood_107",
@@ -3512,8 +3512,8 @@ export const Mood = [
   },
   {
     id: "mood_110",
-    title: "Calm Introspective Vintage Innocence",
-    prompt: "A calm, introspective mood evoking vintage innocence and understated sophistication — the feeling of a timeless, serene moment. The emotional register is gentle and personal, combining quiet elegance with a nostalgic warmth. There is an intimacy to the mood that suggests private moments of self-possessed grace, where simplicity reveals its own quiet luxury and the subject exists in a world of soft, assured composure.",
+    title: "Calm Introspective Vintage Softness",
+    prompt: "A calm, introspective mood evoking vintage softness and understated sophistication — the feeling of a timeless, serene moment. The emotional register is gentle and personal, combining quiet elegance with a nostalgic warmth. There is an intimacy to the mood that suggests private moments of self-possessed grace, where simplicity reveals its own quiet luxury and the subject exists in a world of soft, assured composure.",
   },
   {
     id: "mood_111",
@@ -3523,7 +3523,7 @@ export const Mood = [
   {
     id: "mood_112",
     title: "Enchanted Dreamlike Comfort Escape",
-    prompt: "Hypnotic and enchanting — the mood of melting into dreamlike comfort where luxury and innocence merge. An emotional quality that is both expansive and intimate, making even the most delicate moments feel rooted in something profound. The feeling is one of romantic escape and gentle dissolution — a moment where the subject becomes part of the softness surrounding them, creating an atmosphere of total, surrendered serenity.",
+    prompt: "Hypnotic and enchanting — the mood of melting into dreamlike comfort where luxury and softness merge. An emotional quality that is both expansive and intimate, making even the most delicate moments feel rooted in something profound. The feeling is one of romantic escape and gentle dissolution — a moment where the subject becomes part of the softness surrounding them, creating an atmosphere of total, surrendered serenity.",
   },
   {
     id: "mood_113",
@@ -3587,13 +3587,13 @@ export const Mood = [
   },
   {
     id: "mood_125",
-    title: "Youthful Breezy Carefree Energy",
-    prompt: "A mood of youthful, breezy energy and sun-kissed confidence — the atmosphere captures the specific feeling of a perfect, carefree day in the city where everything aligns in effortless harmony. There is a luminous, forward-moving quality to the mood, as though the subject is walking into the best part of her day with a slight smile and a completely unbothered grace. The overall feeling is aspirational yet relatable, balancing influencer polish with genuine, infectious warmth.",
+    title: "Fresh Breezy Carefree Energy",
+    prompt: "A mood of fresh, breezy energy and sun-kissed confidence — the atmosphere captures the specific feeling of a perfect, carefree day in the city where everything aligns in effortless harmony. There is a luminous, forward-moving quality to the mood, as though the subject is walking into the best part of her day with a slight smile and a completely unbothered grace. The overall feeling is aspirational yet relatable, balancing influencer polish with genuine, infectious warmth.",
   },
   {
     id: "mood_126",
     title: "Playful Intimate Camaraderie",
-    prompt: "The emotional tone is one of genuine warmth and playful intimacy — laughter shared between close friends, easy camaraderie that needs no performance. There is a youthful exuberance grounded by comfort and trust — the kind of energy that makes viewers feel they are witnessing a real, unguarded moment of connection and joy.",
+    prompt: "The emotional tone is one of genuine warmth and playful intimacy — laughter shared between close friends, easy camaraderie that needs no performance. There is a fresh exuberance grounded by comfort and trust — the kind of energy that makes viewers feel they are witnessing a real, unguarded moment of connection and joy.",
   },
   {
     id: "mood_127",
@@ -3618,12 +3618,12 @@ export const Mood = [
   {
     id: "mood_131",
     title: "Sweet Bohemian Natural Charm",
-    prompt: "A sweet, approachable emotional tone — gentle femininity grounded in natural beauty and bohemian ease. The mood is one of personal tranquility with a hint of romantic whimsy — the subject embodying a nice-girl energy that feels genuine rather than performed. There is an innocence and simplicity to the feeling — timeless, warmhearted, and quietly captivating.",
+    prompt: "A sweet, approachable emotional tone — gentle femininity grounded in natural beauty and bohemian ease. The mood is one of personal tranquility with a hint of romantic whimsy — the subject embodying a nice-girl energy that feels genuine rather than performed. There is an softness and simplicity to the feeling — timeless, warmhearted, and quietly captivating.",
   },
   {
     id: "mood_132",
     title: "Cool Laid-Back Urban Energy",
-    prompt: "An effortlessly cool emotional tone — relaxed, modern, and street-savvy with a sweet undercurrent of approachable charm. The mood balances bold confidence with laid-back ease — the kind of energy that makes everyday moments feel like curated editorial content. There is a youthful freshness and playful self-awareness — the subject clearly enjoying both the fashion and the freedom of the moment.",
+    prompt: "An effortlessly cool emotional tone — relaxed, modern, and street-savvy with a sweet undercurrent of approachable charm. The mood balances bold confidence with laid-back ease — the kind of energy that makes everyday moments feel like curated editorial content. There is a clean freshness and playful self-awareness — the subject clearly enjoying both the fashion and the freedom of the moment.",
   },
   {
     id: "mood_133",
@@ -3648,17 +3648,17 @@ export const Mood = [
   {
     id: "mood_137",
     title: "Free-Spirited Active Independence",
-    prompt: "A joyful, free-spirited emotional tone — the feeling of independence, movement, and active engagement with the world. The mood balances health-conscious vitality with a nonchalant, rebellious edge — the kind of youthful energy that finds beauty in spontaneity and freedom in movement. There is an underlying warmth and authenticity — the feeling of someone fully alive in their moment.",
+    prompt: "A joyful, free-spirited emotional tone — the feeling of independence, movement, and active engagement with the world. The mood balances health-conscious vitality with a nonchalant, rebellious edge — the kind of fresh energy that finds beauty in spontaneity and freedom in movement. There is an underlying warmth and authenticity — the feeling of someone fully alive in their moment.",
   },
   {
     id: "mood_138",
-    title: "Carefree Whimsical Innocence",
-    prompt: "A dreamy, carefree emotional tone — whimsical innocence meeting spontaneous glamour. The mood captures the feeling of being lost in a beautiful moment — wind-blown, sun-touched, and completely free. There is a quality of youthful abandon tempered by natural grace — the emotional equivalent of a song that makes you want to dance without thinking. It is both intimate and expansive, playful and surprisingly poignant.",
+    title: "Carefree Whimsical Softness",
+    prompt: "A dreamy, carefree emotional tone — whimsical softness meeting spontaneous glamour. The mood captures the feeling of being lost in a beautiful moment — wind-blown, sun-touched, and completely free. There is a quality of fresh abandon tempered by natural grace — the emotional equivalent of a song that makes you want to dance without thinking. It is both intimate and expansive, playful and surprisingly poignant.",
   },
   {
     id: "mood_139",
     title: "Polished Confident Night Allure",
-    prompt: "A polished, confident emotional tone with an undercurrent of allure and exclusivity — the feeling of stepping into a world of high fashion and elevated social settings with natural poise. The mood balances youthful spontaneity with sophisticated composure — playful yet aware, charming yet commanding. There is a cinematic tension to the feeling — as if each moment carries both the thrill of being seen and the power of self-possession.",
+    prompt: "A polished, confident emotional tone with an undercurrent of allure and exclusivity — the feeling of stepping into a world of high fashion and elevated social settings with natural poise. The mood balances fresh spontaneity with sophisticated composure — playful yet aware, charming yet commanding. There is a cinematic tension to the feeling — as if each moment carries both the thrill of being seen and the power of self-possession.",
   },
 ];
 
@@ -3666,7 +3666,7 @@ export const PhotoStyle = [
   {
     id: "photostyle_001",
     title: "Lana Del Rey Americana Bittersweet",
-    prompt: "Vintage Americana Lifestyle with Overexposed Film Aesthetic: Photography style deliberately emulates disposable camera or consumer-grade 35mm film from 1970s-90s captured on vintage 35mm film camera Yashica T4 or disposable Kodak camera with Fuji Superia 400 or Kodak Gold 200 film stock creating signature overexposed sun-bleached aesthetic with pronounced organic grain soft focus dreamy light flares and characteristic filmic dynamic range with blown-out highlights that evoke nostalgic summer memories and carefree coastal Americana perfection - characteristic overexposure blown highlights visible grain and soft focus creating nostalgic dreamy quality - composition appears candid and unstaged as if capturing genuine moment during summer vacation but is actually carefully constructed - lighting utilizes late afternoon sun positioned 10-15 degrees above horizon creating warm golden directional light with intentional overexposure that blows out highlights and creates dreamy sun-bleached aesthetic - natural lens flares and light leaks adding to nostalgic film quality - sun backlighting subject creating ethereal glow around hair and edges while still illuminating face with reflected light from water or sand - color palette features dominant overexposed whites and creams creating dreamy washed-out base - soft powder blues and faded navy suggesting ocean and sky - warm peachy skin tones with rosy blush appearing luminous and healthy - accents of weathered wood grey aged brass gold and faded red from American flags - pops of hydrangea blue soft pink and sage green from natural elements - colors are sun-bleached and faded with warm peachy skin tones and washed-out backgrounds - overall palette evokes vintage summer photographs from 1970s Cape Cod with romantic nostalgic quality that feels both privileged and accessible - colors are never saturated but rather gently faded as if bleached by endless summer sun creating happy melancholic timeless Americana aesthetic - occasional lens flares and light leaks adding to authentic film feeling - overall style references vintage Ralph Lauren campaigns classic Americana photography and contemporary Lana Del Rey aesthetics - overall effect is impossibly romantic and nostalgic evoking vintage summer photographs from American coastal vacations with that perfect Lana Del Rey music video quality where everything feels like beautiful fading memory - images feel simultaneously documentary and aspirational like personal photographs from someone's perfect privileged summer that viewer wishes they had experienced - emotional register evokes perfect endless summer with feeling of being young beautiful and privileged during magical coastal vacation where every moment feels suspended in amber - subject appears genuinely happy with authentic smile but there's underlying wistfulness as if she knows this perfection is fleeting - mood is simultaneously joyful and nostalgic present and remembered - it's the bittersweet beauty of summer love and youthful freedom captured before it fades - evokes Lana Del Rey's romantic melancholy mixed with Ralph Lauren's aspirational Americana - viewer feels both happiness and longing - desire to be there and recognition that such moments exist primarily in memory and imagination - fundamentally optimistic but tinged with beautiful sadness",
+    prompt: "Vintage Americana Lifestyle with Overexposed Film Aesthetic: Photography style deliberately emulates disposable camera or consumer-grade 35mm film from 1970s-90s captured on vintage 35mm film camera Yashica T4 or disposable Kodak camera with Fuji Superia 400 or Kodak Gold 200 film stock creating signature overexposed sun-bleached aesthetic with pronounced organic grain soft focus dreamy light flares and characteristic filmic dynamic range with blown-out highlights that evoke nostalgic summer memories and carefree coastal Americana perfection - characteristic overexposure blown highlights visible grain and soft focus creating nostalgic dreamy quality - composition appears candid and unstaged as if capturing genuine moment during summer vacation but is actually carefully constructed - lighting utilizes late afternoon sun positioned 10-15 degrees above horizon creating warm golden directional light with intentional overexposure that blows out highlights and creates dreamy sun-bleached aesthetic - natural lens flares and light leaks adding to nostalgic film quality - sun backlighting subject creating ethereal glow around hair and edges while still illuminating face with reflected light from water or sand - color palette features dominant overexposed whites and creams creating dreamy washed-out base - soft powder blues and faded navy suggesting ocean and sky - warm peachy skin tones with rosy blush appearing luminous and healthy - accents of weathered wood grey aged brass gold and faded red from American flags - pops of hydrangea blue soft pink and sage green from natural elements - colors are sun-bleached and faded with warm peachy skin tones and washed-out backgrounds - overall palette evokes vintage summer photographs from 1970s Cape Cod with romantic nostalgic quality that feels both privileged and accessible - colors are never saturated but rather gently faded as if bleached by endless summer sun creating happy melancholic timeless Americana aesthetic - occasional lens flares and light leaks adding to authentic film feeling - overall style references vintage Ralph Lauren campaigns classic Americana photography and contemporary Lana Del Rey aesthetics - overall effect is impossibly romantic and nostalgic evoking vintage summer photographs from American coastal vacations with that perfect Lana Del Rey music video quality where everything feels like beautiful fading memory - images feel simultaneously documentary and aspirational like personal photographs from someone's perfect privileged summer that viewer wishes they had experienced - emotional register evokes perfect endless summer with feeling of being young beautiful and privileged during magical coastal vacation where every moment feels suspended in amber - subject appears genuinely happy with authentic smile but there's underlying wistfulness as if she knows this perfection is fleeting - mood is simultaneously joyful and nostalgic present and remembered - it's the bittersweet beauty of summer love and fresh freedom captured before it fades - evokes Lana Del Rey's romantic melancholy mixed with Ralph Lauren's aspirational Americana - viewer feels both happiness and longing - desire to be there and recognition that such moments exist primarily in memory and imagination - fundamentally optimistic but tinged with beautiful sadness",
   },
   {
     id: "photostyle_002",

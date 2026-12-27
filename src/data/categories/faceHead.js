@@ -407,7 +407,7 @@ export const Hair = [
   {
     id: "hair_013",
     title: "Butterfly Hush Cut Mini Pigtails",
-    prompt: "Short hair: Butterfly or hush cut, softly layered and blown out. Front pieces face-framing and wispy, left loose near temples. The rest pulled into two low, small pigtails at the nape or slightly higher. Held with velvet ribbon bows, matte pastel claw clips, or thin clear elastics. One tiny plastic clip or childlike charm as a visual wink",
+    prompt: "Short hair: Butterfly or hush cut, softly layered and blown out. Front pieces face-framing and wispy, left loose near temples. The rest pulled into two low, small pigtails at the nape or slightly higher. Held with velvet ribbon bows, matte pastel claw clips, or thin clear elastics. One tiny plastic clip or playful charm as a visual wink",
   },
   {
     id: "hair_014",

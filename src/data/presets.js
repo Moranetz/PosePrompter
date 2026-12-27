@@ -29,7 +29,7 @@ const presets = [
   },
   {
     id: "preset_comp_004",
-    title: "Y2K Doll-Like Hyper-Feminine",
+    title: "Y2K Porcelain Hyper-Feminine",
     entries: { Aesthetic: "aesthetic_004" },
   },
   {
@@ -145,7 +145,7 @@ const presets = [
   },
   {
     id: "preset_pre_005",
-    title: "Whimsical Ethereal Innocence",
+    title: "Whimsical Ethereal Softness",
     entries: {
       Aesthetic: "aesthetic_017",
       CameraType: "cameratype_018",
@@ -249,7 +249,7 @@ const presets = [
   },
   {
     id: "preset_pre_014",
-    title: "Ethereal Doll-Like Vulnerability",
+    title: "Ethereal Porcelain Vulnerability",
     entries: {
       Aesthetic: "aesthetic_031",
       CameraType: "cameratype_006",
@@ -369,7 +369,7 @@ const presets = [
   },
   {
     id: "preset_b1_008",
-    title: "Ethereal Naturalism Dreamy Innocence",
+    title: "Ethereal Naturalism Dreamy Softness",
     entries: {
       Aesthetic: "aesthetic_041",
       CameraType: "cameratype_044",
@@ -1177,7 +1177,7 @@ const presets = [
   },
   {
     id: "preset_b5_005",
-    title: "Alt-Teen Angst Underground Rock",
+    title: "Alt-Rock Angst Underground Rock",
     entries: {
       Aesthetic: "aesthetic_105",
       CameraType: "cameratype_104",
@@ -1312,7 +1312,7 @@ const presets = [
   // ---- Batch 7 presets (6 sets from 11 raw prompt groups) ----
   {
     id: "preset_b7_001",
-    title: "Manga Doll Vulnerability Flash",
+    title: "Manga Glam Vulnerability Flash",
     entries: {
       Aesthetic: "aesthetic_117",
       CameraType: "cameratype_110",
@@ -1338,7 +1338,7 @@ const presets = [
   },
   {
     id: "preset_b7_003",
-    title: "Rebellious Luxury Doll Bathroom Mirror",
+    title: "Rebellious Luxury Muse Bathroom Mirror",
     entries: {
       Aesthetic: "aesthetic_119",
       Texture: "texture_078",

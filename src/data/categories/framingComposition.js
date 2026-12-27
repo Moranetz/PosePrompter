@@ -230,7 +230,7 @@ export const Framing = [
   {
     id: "framing_046",
     title: "Medium-Full Runway Slight Upward",
-    prompt: "Medium-full shot slightly angled upward placing the viewer in the audience — observing graceful stride on a dimly lit runway. Natural flowing pose with hair subtly moving conveying effortless movement and youthful energy. The upward angle and runway context create a sense of elevated fashion presentation.",
+    prompt: "Medium-full shot slightly angled upward placing the viewer in the audience — observing graceful stride on a dimly lit runway. Natural flowing pose with hair subtly moving conveying effortless movement and fresh energy. The upward angle and runway context create a sense of elevated fashion presentation.",
   },
   {
     id: "framing_047",
@@ -425,7 +425,7 @@ export const Framing = [
   {
     id: "framing_085",
     title: "Bedroom Doorframe Vulnerable Pigeon-Toed Vertical",
-    prompt: "Slightly hunched or pigeon-toed stance for vulnerable energy — framed in a doorframe or intimate interior threshold — torso twisted unnaturally cute puppet-like — one hand tugging at hair or sleeve — eyes wide gazing directly at viewer or slightly off with lips parted — vertical portrait format emphasizing vulnerability and performative innocence.",
+    prompt: "Slightly hunched or pigeon-toed stance for vulnerable energy — framed in a doorframe or intimate interior threshold — torso twisted unnaturally cute puppet-like — one hand tugging at hair or sleeve — eyes wide gazing directly at viewer or slightly off with lips parted — vertical portrait format emphasizing vulnerability and performative softness.",
   },
   {
     id: "framing_086",
@@ -959,7 +959,7 @@ export const CameraType = [
   {
     id: "cameratype_029",
     title: "Sony A7R V Kawaii Selective Focus",
-    prompt: "This image must simulate being captured on a high-end full-frame mirrorless camera Sony Alpha A7R V or Canon EOS R3 paired with a fast prime lens 35mm f/1.4 or 50mm f/1.2. Selective depth of field enchanted focus - the depth of field should be moderately shallow creating a creamy yet subtly textured bokeh that gently blurs the background of numerous gashapon machines - this effect more pronounced and aesthetically pleasing than natural human vision strategically isolates the subject making her the undeniable focal point while still allowing the vibrant background to contribute to the Kawaii-core theme without distraction - the background blur should exhibit soft pleasing out-of-focus highlights from the internal lights of the machines creating a subtle shimmering halo effect that enhances the dreamy atmosphere. Micro-contrast and skin tone fidelity luminous innocence - the subject's face should exhibit excellent micro-contrast and resolution rendering her skin with a natural luminous quality rich in subtle undertones peachy warmth rosy blush avoiding any plastic or overly smoothed appearance - this high fidelity to natural yet subtly enhanced skin texture contributes to her alluring innocence making her complexion glow with an almost ethereal quality that transcends typical real-life observation. Lens character subtle whimsy - the lens should offer minimal distortion ensuring the gashapon machines maintain their geometric integrity - a very subtle vignetting might be present gently darkening the corners to draw focus further inward enhancing intimacy and visual concentration on her.",
+    prompt: "This image must simulate being captured on a high-end full-frame mirrorless camera Sony Alpha A7R V or Canon EOS R3 paired with a fast prime lens 35mm f/1.4 or 50mm f/1.2. Selective depth of field enchanted focus - the depth of field should be moderately shallow creating a creamy yet subtly textured bokeh that gently blurs the background of numerous gashapon machines - this effect more pronounced and aesthetically pleasing than natural human vision strategically isolates the subject making her the undeniable focal point while still allowing the vibrant background to contribute to the Kawaii-core theme without distraction - the background blur should exhibit soft pleasing out-of-focus highlights from the internal lights of the machines creating a subtle shimmering halo effect that enhances the dreamy atmosphere. Micro-contrast and skin tone fidelity luminous softness - the subject's face should exhibit excellent micro-contrast and resolution rendering her skin with a natural luminous quality rich in subtle undertones peachy warmth rosy blush avoiding any plastic or overly smoothed appearance - this high fidelity to natural yet subtly enhanced skin texture contributes to her alluring softness making her complexion glow with an almost ethereal quality that transcends typical real-life observation. Lens character subtle whimsy - the lens should offer minimal distortion ensuring the gashapon machines maintain their geometric integrity - a very subtle vignetting might be present gently darkening the corners to draw focus further inward enhancing intimacy and visual concentration on her.",
   },
   {
     id: "cameratype_030",
@@ -1339,7 +1339,7 @@ export const CameraType = [
   {
     id: "cameratype_105",
     title: "Smartphone Bright Overexposed Beauty Filter Computational",
-    prompt: "Simulated capture on a high-quality smartphone utilizing a bright slightly overexposed filter that intentionally blows out some highlights — softening details and enhancing luminosity beyond what the human eye perceives — creating an almost airbrushed flawless quality to skin eliminating minor imperfections and emphasizing a youthful glow — high almost artificial light sensitivity flattens harsh shadows and amplifies subtle contours — very shallow depth of field keeping subject sharply in focus with exquisite detail while the background is aggressively softened and blurred into creamy bokeh — powerful computational flash or advanced low-light processing engineering a luminous halo around hair and edges.",
+    prompt: "Simulated capture on a high-quality smartphone utilizing a bright slightly overexposed filter that intentionally blows out some highlights — softening details and enhancing luminosity beyond what the human eye perceives — creating an almost airbrushed flawless quality to skin eliminating minor imperfections and emphasizing a fresh glow — high almost artificial light sensitivity flattens harsh shadows and amplifies subtle contours — very shallow depth of field keeping subject sharply in focus with exquisite detail while the background is aggressively softened and blurred into creamy bokeh — powerful computational flash or advanced low-light processing engineering a luminous halo around hair and edges.",
   },
   {
     id: "cameratype_106",

@@ -32,6 +32,10 @@ struct CategoryPickerView: View {
 
                 ScrollView {
                     LazyVStack(spacing: 8) {
+                        if filteredOptions.isEmpty {
+                            ContentUnavailableView.search(text: searchText)
+                                .padding(.top, 60)
+                        }
                         ForEach(Array(filteredOptions.enumerated()), id: \.element.id) { (_, option) in
                             optionCard(option)
                         }
@@ -62,6 +66,7 @@ struct CategoryPickerView: View {
                             Image(systemName: "xmark.circle")
                                 .foregroundStyle(.white.opacity(0.5))
                         }
+                        .accessibilityLabel("Clear choice")
 
                         Button {
                             withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
@@ -71,6 +76,7 @@ struct CategoryPickerView: View {
                             Image(systemName: "dice.fill")
                                 .foregroundStyle(category.groupColor)
                         }
+                        .accessibilityLabel("Pick one at random")
                     }
                 }
             }

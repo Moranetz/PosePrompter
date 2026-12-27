@@ -64,8 +64,8 @@ export const BodyPose = [
   },
   {
     id: "bodypose_013",
-    title: "Innocent",
-    prompt: "The paw gesture creates an innocent/vicious contradiction, a trope lifted from alt-Japanese fashion subcultures.",
+    title: "Gentle",
+    prompt: "The paw gesture creates a gentle/vicious contradiction, a trope lifted from alt-Japanese fashion subcultures.",
   },
   {
     id: "bodypose_014",
@@ -80,7 +80,7 @@ export const BodyPose = [
   {
     id: "bodypose_016",
     title: "Playful Over-Shoulder Coquettish",
-    prompt: "Her pose should be engaging and slightly coquettish looking directly at the viewer over her shoulder with an alluring yet innocent expression one hand playfully interacting with a nearby element.",
+    prompt: "Her pose should be engaging and slightly coquettish looking directly at the viewer over her shoulder with an alluring yet gentle expression one hand playfully interacting with a nearby element.",
   },
   {
     id: "bodypose_017",
