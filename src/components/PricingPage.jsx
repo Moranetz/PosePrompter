@@ -270,7 +270,7 @@ const PricingPage = ({ onClose }) => {
                   color: 'rgba(255, 255, 255, 0.7)',
                   fontWeight: '500'
                 }}>
-                  Most Popular
+                  Suggested
                 </div>
               )}
 
@@ -323,7 +323,7 @@ const PricingPage = ({ onClose }) => {
                     margin: '4px 0 0 0',
                     fontStyle: 'italic'
                   }}>
-                    Most creators choose this
+                    Room for a few projects
                   </p>
                 )}
                 {pkg.gems === 420 && (

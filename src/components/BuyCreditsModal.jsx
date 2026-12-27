@@ -28,7 +28,7 @@ const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY || 
 const CREDIT_PACKAGES = [
   { id: '50', credits: 50, price: 6, label: 'Perfect for trying it out' },
   { id: '100', credits: 100, price: 12, label: 'Build your first gallery' },
-  { id: '200', credits: 200, price: 24, label: 'Most creators choose this', popular: true },
+  { id: '200', credits: 200, price: 24, label: 'Room for a few projects', popular: true },
   { id: '420', credits: 420, price: 48, label: 'Never run out mid-project', bonus: { total: 400, bonus: 20 } },
   { id: '1100', credits: 1100, price: 120, label: 'Stop counting credits, start creating', bonus: { total: 1000, bonus: 100 } },
   { id: '2300', credits: 2300, price: 240, label: 'For serious creators', bonus: { total: 2000, bonus: 300 } },
@@ -819,7 +819,7 @@ const BuyCreditsModal = ({ isOpen, onClose, onSuccess }) => {
                             letterSpacing: '0.06em'
                           }}
                         >
-                          Most Popular
+                          Suggested
                         </span>
                       )}
                       <div

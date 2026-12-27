@@ -203,7 +203,7 @@ const LandingPage = ({ onAuthSuccess }) => {
                 textTransform: 'uppercase',
                 letterSpacing: '0.05em'
               }}>
-                Trusted by 10,000+ Creators
+                Build a prompt by clicking
               </span>
             </motion.div>
 
@@ -223,7 +223,7 @@ const LandingPage = ({ onAuthSuccess }) => {
                 textAlign: 'left'
               }}
             >
-              Get AI prompts that actually work—without typing a single word
+              Build an AI image prompt without typing a word
             </motion.h1>
 
             {/* 3. DESCRIPTION - Problem + Solution Detail - Optical Guide: Medium line */}
@@ -240,7 +240,7 @@ const LandingPage = ({ onAuthSuccess }) => {
                 textAlign: 'left'
               }}
             >
-              Click what you see in your head. Get prompts that generate usable results every time. No more wasted credits or prompt engineering.
+              Click what you see in your head. It writes the prompt, and you can change any part of it.
             </motion.p>
 
             {/* 4. CTA BUTTON(S) - Primary Action - Optical Guide: Shortest line (creates diagonal funnel) */}
@@ -285,7 +285,7 @@ const LandingPage = ({ onAuthSuccess }) => {
                   e.target.style.boxShadow = '0 4px 12px rgba(245, 158, 11, 0.3)';
                 }}
               >
-                Start Free Trial
+                Start free
                 <ArrowRight size={18} />
               </button>
           <button
@@ -368,10 +368,10 @@ const LandingPage = ({ onAuthSuccess }) => {
               }}>
                 <Sparkles size={64} color={COLORS.BRAND.PRIMARY} style={{ marginBottom: SPACE[3] }} />
                 <p style={{ fontSize: TYPE.base, marginTop: SPACE[2] }}>
-                  Key Visual Placeholder
+                  Pose, light, mood
                 </p>
                 <p style={{ fontSize: TYPE.sm, color: COLORS.neutralSubtle, marginTop: SPACE[1] }}>
-                  Add person/product image here
+                  Each one is a click
                 </p>
               </div>
             </div>
@@ -904,7 +904,6 @@ const LandingPage = ({ onAuthSuccess }) => {
           {[
             { value: '30+', label: 'Visual categories' },
             { value: '0', label: 'Prompts to type' },
-            { value: '100%', label: 'Usable outputs' },
           ].map((stat, i) => (
             <div key={i} style={{ textAlign: 'center' }}>
               <p style={{
