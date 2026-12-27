@@ -107,12 +107,18 @@ struct CreateView: View {
             }
             .photosPicker(isPresented: $showPhotosPicker, selection: $selectedPhotoItem, matching: .images)
             .onChange(of: selectedPhotoItem) { _, item in
+                guard let item else { return }
                 Task {
-                    if let data = try? await item?.loadTransferable(type: Data.self),
+                    if let data = try? await item.loadTransferable(type: Data.self),
                        let image = UIImage(data: data) {
                         referencePhoto = image
+                        errorMessage = nil
                         HapticManager.success()
+                    } else {
+                        errorMessage = "That photo didn't load. If it's stored in iCloud, check your connection and try again."
                     }
+                    // Cleared so the same photo can be picked again after it's removed.
+                    selectedPhotoItem = nil
                 }
             }
             .onAppear {
