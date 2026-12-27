@@ -53,10 +53,10 @@ try {
         credential: admin.credential.cert(serviceAccount),
       });
     } catch (parseError) {
-      console.error('Error parsing FIREBASE_SERVICE_ACCOUNT JSON:', parseError.message);
+      // Never print any of the value, or the parser's message, which can quote it: it holds a private key.
+      console.error('FIREBASE_SERVICE_ACCOUNT is not valid JSON. Check that the whole file was pasted in.');
       console.error('JSON string length:', process.env.FIREBASE_SERVICE_ACCOUNT?.length || 0);
-      console.error('First 200 chars:', process.env.FIREBASE_SERVICE_ACCOUNT?.substring(0, 200) || 'undefined');
-      throw parseError;
+      throw new Error('FIREBASE_SERVICE_ACCOUNT is not valid JSON');
     }
   } else if (process.env.FIREBASE_PROJECT_ID) {
     // If using individual environment variables

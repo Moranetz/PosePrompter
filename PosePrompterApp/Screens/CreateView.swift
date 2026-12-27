@@ -233,7 +233,7 @@ struct CreateView: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.white.opacity(0.8))
                 Spacer()
-                Text("\(promptText.count)/1000")
+                Text("\(promptText.split(whereSeparator: \.isWhitespace).count) words")
                     .font(.caption2)
                     .foregroundStyle(.white.opacity(0.3))
             }
