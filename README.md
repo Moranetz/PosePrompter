@@ -15,7 +15,7 @@ The web app is at [pose-prompter.web.app](https://pose-prompter.web.app).
 ## What you can do
 
 - Add your own options to a category.
-- Save prompts, and share a set of them with other people as a package.
+- Save prompts, and install packages of options. The app has no screen for making a package yet.
 - Generate images with credits, which are sold through Stripe.
 
 ## Run it
