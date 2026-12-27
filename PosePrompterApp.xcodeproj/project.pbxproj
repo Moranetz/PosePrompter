@@ -7,36 +7,61 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		AA000001 /* PosePrompterApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000001; };
-		AA000002 /* PromptCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000002; };
-		AA000003 /* PromptState.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000003; };
-		AA000004 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000004; };
-		AA000005 /* CategoryPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000005; };
-		AA000006 /* PromptPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000006; };
-		AA000007 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000007; };
-		AA000008 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000008; };
-		AA000009 /* DiscoverPost.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000009; };
-		AA000010 /* DiscoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000010; };
-		AA000011 /* HapticManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000011; };
-		AA000012 /* ImageCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000012; };
-		AA000013 /* PromptHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000013; };
-		AA000014 /* SavedTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000014; };
-		AA000015 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000015; };
-		AA000016 /* SavedTemplatesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000016; };
-		AA000017 /* ShareCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000017; };
-		AA000018 /* CreateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000018; };
-		AA000019 /* AuthManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000019; };
-		AA000020 /* APIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000020; };
-		AA000021 /* StoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000021; };
-		AA000022 /* GeneratedImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000022; };
-		AA000023 /* GalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000023; };
-		AA000024 /* ReviewManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000024; };
-		AA000030 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AB000030; };
-		AA100001 /* PosePrompterWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB100001; };
-		AA100002 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AB100010; };
-		AA100003 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AB100011; };
-		AA100004 /* PosePrompterWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AC100001; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A3483DBF644F9E058FA72820 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DB793D59023B6FA918AF7E5B /* PrivacyInfo.xcprivacy */; };
+		AA000001 /* PosePrompterApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000001 /* PosePrompterApp.swift */; };
+		AA000002 /* PromptCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000002 /* PromptCategory.swift */; };
+		AA000003 /* PromptState.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000003 /* PromptState.swift */; };
+		AA000004 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000004 /* MainView.swift */; };
+		AA000005 /* CategoryPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000005 /* CategoryPickerView.swift */; };
+		AA000006 /* PromptPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000006 /* PromptPreviewView.swift */; };
+		AA000007 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000007 /* Theme.swift */; };
+		AA000008 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000008 /* SettingsView.swift */; };
+		AA000009 /* DiscoverPost.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000009 /* DiscoverPost.swift */; };
+		AA000010 /* DiscoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000010 /* DiscoverView.swift */; };
+		AA000011 /* HapticManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000011 /* HapticManager.swift */; };
+		AA000012 /* ImageCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000012 /* ImageCache.swift */; };
+		AA000013 /* PromptHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000013 /* PromptHistory.swift */; };
+		AA000014 /* SavedTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000014 /* SavedTemplate.swift */; };
+		AA000015 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000015 /* HistoryView.swift */; };
+		AA000016 /* SavedTemplatesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000016 /* SavedTemplatesView.swift */; };
+		AA000017 /* ShareCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000017 /* ShareCardView.swift */; };
+		AA000018 /* CreateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000018 /* CreateView.swift */; };
+		AA000019 /* AuthManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000019 /* AuthManager.swift */; };
+		AA000020 /* APIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000020 /* APIService.swift */; };
+		AA000021 /* StoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000021 /* StoreManager.swift */; };
+		AA000022 /* GeneratedImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000022 /* GeneratedImage.swift */; };
+		AA000023 /* GalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000023 /* GalleryView.swift */; };
+		AA000024 /* ReviewManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000024 /* ReviewManager.swift */; };
+		AA000030 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AB000030 /* Assets.xcassets */; };
+		AA100001 /* PosePrompterWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB100001 /* PosePrompterWidget.swift */; };
+		AA100002 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AB100010 /* WidgetKit.framework */; };
+		AA100003 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AB100011 /* SwiftUI.framework */; };
+		AA100004 /* PosePrompterWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AC100001 /* PosePrompterWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		CP100001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B2000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AF100001;
+			remoteInfo = PosePrompterWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B0100001 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				AA100004 /* PosePrompterWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		AB000001 /* PosePrompterApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PosePrompterApp.swift; sourceTree = "<group>"; };
@@ -64,11 +89,12 @@
 		AB000023 /* GalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryView.swift; sourceTree = "<group>"; };
 		AB000024 /* ReviewManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewManager.swift; sourceTree = "<group>"; };
 		AB000030 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		AC000001 /* PosePrompterApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PosePrompterApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AB100001 /* PosePrompterWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PosePrompterWidget.swift; sourceTree = "<group>"; };
 		AB100010 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		AB100011 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		AC000001 /* PosePrompterApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PosePrompterApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AC100001 /* PosePrompterWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PosePrompterWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		DB793D59023B6FA918AF7E5B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = PosePrompterApp/App/PrivacyInfo.xcprivacy; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -76,6 +102,15 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AD100001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA100002 /* WidgetKit.framework in Frameworks */,
+				AA100003 /* SwiftUI.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -89,24 +124,8 @@
 				AE100001 /* PosePrompterWidget */,
 				AE100002 /* Frameworks */,
 				AE000006 /* Products */,
+				DB793D59023B6FA918AF7E5B /* PrivacyInfo.xcprivacy */,
 			);
-			sourceTree = "<group>";
-		};
-		AE100001 /* PosePrompterWidget */ = {
-			isa = PBXGroup;
-			children = (
-				AB100001 /* PosePrompterWidget.swift */,
-			);
-			path = PosePrompterWidget;
-			sourceTree = "<group>";
-		};
-		AE100002 /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				AB100010 /* WidgetKit.framework */,
-				AB100011 /* SwiftUI.framework */,
-			);
-			name = Frameworks;
 			sourceTree = "<group>";
 		};
 		AE000002 /* PosePrompterApp */ = {
@@ -162,7 +181,7 @@
 		AE000006 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-		AC000001 /* PosePrompterApp.app */,
+				AC000001 /* PosePrompterApp.app */,
 				AC100001 /* PosePrompterWidgetExtension.appex */,
 			);
 			name = Products;
@@ -180,6 +199,23 @@
 				AB000024 /* ReviewManager.swift */,
 			);
 			path = Shared;
+			sourceTree = "<group>";
+		};
+		AE100001 /* PosePrompterWidget */ = {
+			isa = PBXGroup;
+			children = (
+				AB100001 /* PosePrompterWidget.swift */,
+			);
+			path = PosePrompterWidget;
+			sourceTree = "<group>";
+		};
+		AE100002 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				AB100010 /* WidgetKit.framework */,
+				AB100011 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -223,39 +259,6 @@
 		};
 /* End PBXNativeTarget section */
 
-
-/* Begin PBXCopyFilesBuildPhase section */
-		B0100001 /* Embed Foundation Extensions */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 13;
-			files = (
-				AA100004 /* PosePrompterWidgetExtension.appex in Embed Foundation Extensions */,
-			);
-			name = "Embed Foundation Extensions";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXCopyFilesBuildPhase section */
-
-/* Begin PBXContainerItemProxy section */
-		CP100001 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = B2000001 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = AF100001;
-			remoteInfo = PosePrompterWidgetExtension;
-		};
-/* End PBXContainerItemProxy section */
-
-/* Begin PBXTargetDependency section */
-		DE100001 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = AF100001 /* PosePrompterWidgetExtension */;
-			targetProxy = CP100001 /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
-
 /* Begin PBXProject section */
 		B2000001 /* Project object */ = {
 			isa = PBXProject;
@@ -294,6 +297,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				AA000030 /* Assets.xcassets in Resources */,
+				A3483DBF644F9E058FA72820 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0100011 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -331,7 +342,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-/* End PBXSourcesBuildPhase section */
 		B0100010 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -340,23 +350,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		AD100001 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				AA100002 /* WidgetKit.framework in Frameworks */,
-				AA100003 /* SwiftUI.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		B0100011 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
+/* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		DE100001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AF100001 /* PosePrompterWidgetExtension */;
+			targetProxy = CP100001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		B3000001 /* Debug */ = {
@@ -478,9 +480,9 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -506,9 +508,9 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -608,7 +610,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
 	};
 	rootObject = B2000001 /* Project object */;
 }
