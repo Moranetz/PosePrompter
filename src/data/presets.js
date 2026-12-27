@@ -282,7 +282,7 @@ const presets = [
     },
   },
 
-  // ─── Batch 1: ~38 prompts decomposed in previous session ───────────
+  // ─── Batch 1: about 38 prompts ───────────
   {
     id: "preset_b1_001",
     title: "Whiteboard Biomechanical Engagement",
