@@ -578,7 +578,7 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
       console.log('[InstalledPackagesModal] Package uninstalled successfully');
       
       // Remove from local state
-      setInstalledPackages(installedPackages.filter(pkg => (pkg.packageId || pkg.id) !== packageId));
+      setInstalledPackages(prev => prev.filter(pkg => (pkg.packageId || pkg.id) !== packageId));
       setInstalledPackageIds(prev => prev.filter(id => id !== packageId));
       setConfirmUninstall(null);
       

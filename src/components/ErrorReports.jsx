@@ -49,7 +49,7 @@ const ErrorReports = () => {
   const handleResolve = async (reportId) => {
     try {
       await markErrorReportResolved(reportId);
-      setReports(reports.map(r => 
+      setReports(prev => prev.map(r => 
         r.id === reportId ? { ...r, resolved: true } : r
       ));
     } catch (err) {
