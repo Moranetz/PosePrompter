@@ -530,11 +530,7 @@ struct CreateView: View {
         generationProgress = 0
         HapticManager.medium()
 
-        let entry = PromptHistory(
-            promptText: promptText,
-            selectionsSnapshot: state.selectionsSnapshot
-        )
-        modelContext.insert(entry)
+        PromptHistory.add(promptText, snapshot: state.selectionsSnapshot, to: modelContext)
 
         Task {
             do {

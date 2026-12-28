@@ -15,3 +15,16 @@ final class PromptHistory {
         self.isFavorited = isFavorited
     }
 }
+
+extension PromptHistory {
+    /// Adds a copied prompt, unless it is the one copied last.
+    static func add(_ text: String, snapshot: [String: Int], to context: ModelContext) {
+        var newest = FetchDescriptor<PromptHistory>(sortBy: [SortDescriptor(\.timestamp, order: .reverse)])
+        newest.fetchLimit = 1
+        if let last = try? context.fetch(newest).first, last.promptText == text {
+            last.timestamp = .now
+            return
+        }
+        context.insert(PromptHistory(promptText: text, selectionsSnapshot: snapshot))
+    }
+}

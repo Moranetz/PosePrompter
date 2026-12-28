@@ -99,7 +99,8 @@ struct HistoryView: View {
                     UIPasteboard.general.string = entry.promptText
                     copiedId = entry.id.hashValue.description
                     HapticManager.success()
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { copiedId = nil }
+                    let mine = copiedId
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { if copiedId == mine { copiedId = nil } }
                 } label: {
                     Label(
                         copiedId == entry.id.hashValue.description ? "Copied!" : "Copy",

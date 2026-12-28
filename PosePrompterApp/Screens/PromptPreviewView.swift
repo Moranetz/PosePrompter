@@ -159,11 +159,7 @@ struct PromptPreviewView: View {
         copiedFeedback = true
         HapticManager.success()
 
-        let entry = PromptHistory(
-            promptText: state.generatedPrompt,
-            selectionsSnapshot: state.selectionsSnapshot
-        )
-        modelContext.insert(entry)
+        PromptHistory.add(state.generatedPrompt, snapshot: state.selectionsSnapshot, to: modelContext)
 
         // Review managed by play-time tracker
 

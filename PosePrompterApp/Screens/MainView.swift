@@ -367,11 +367,7 @@ struct MainView: View {
         HapticManager.success()
 
         // Save to history
-        let entry = PromptHistory(
-            promptText: state.generatedPrompt,
-            selectionsSnapshot: state.selectionsSnapshot
-        )
-        modelContext.insert(entry)
+        PromptHistory.add(state.generatedPrompt, snapshot: state.selectionsSnapshot, to: modelContext)
 
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
             copiedFeedback = false

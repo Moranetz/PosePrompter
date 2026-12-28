@@ -258,11 +258,7 @@ struct DiscoverView: View {
         copiedPostId = post.id
         HapticManager.success()
 
-        let entry = PromptHistory(
-            promptText: post.prompt,
-            selectionsSnapshot: [:]
-        )
-        modelContext.insert(entry)
+        PromptHistory.add(post.prompt, snapshot: [:], to: modelContext)
 
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
             if copiedPostId == post.id { copiedPostId = nil }
@@ -554,8 +550,7 @@ struct DiscoverDetailSheet: View {
         copiedFeedback = true
         HapticManager.success()
 
-        let entry = PromptHistory(promptText: post.prompt, selectionsSnapshot: [:])
-        modelContext.insert(entry)
+        PromptHistory.add(post.prompt, snapshot: [:], to: modelContext)
 
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
             copiedFeedback = false
