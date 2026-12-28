@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { X, Package, Trash2, Loader2, AlertCircle, RefreshCw, Star, Download, TrendingUp, Settings, CheckCircle2, RotateCcw } from 'lucide-react';
+import { X, Package, Trash2, Loader2, AlertCircle, RefreshCw, Star, TrendingUp, Settings, CheckCircle2, RotateCcw } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../contexts/UserContext';
 import { getUserProfile, uninstallPackage } from '../firestoreService';
-import { getPackage, getTopStarredPackages, starPackage, unstarPackage, getUserStarredPackages, installPackage } from '../packageService';
+import { getPackage, getTopStarredPackages, starPackage, unstarPackage, getUserStarredPackages } from '../packageService';
 import { getErrorMessage } from '../utils/errorHandler';
 import { 
   getEnabledClothingCategories,
@@ -155,7 +155,6 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
   const [confirmUninstall, setConfirmUninstall] = useState(null);
   const [packageVersions, setPackageVersions] = useState({});
   const [starringPackage, setStarringPackage] = useState(null);
-  const [installingPackage, setInstallingPackage] = useState(null);
   const [clothingCategoriesModalOpen, setClothingCategoriesModalOpen] = useState(false);
   const [enabledClothingCategoriesCount, setEnabledClothingCategoriesCount] = useState(0);
   const [enabledFaceHeadCategoriesCount, setEnabledFaceHeadCategoriesCount] = useState(0);
@@ -536,30 +535,6 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
     }
   };
 
-  // Handle install from top packages
-  const handleInstall = async (pkg) => {
-    if (!user) {
-      setError('Please sign in to install packages');
-      return;
-    }
-
-    const packageId = pkg.packageId || pkg.id;
-    if (installingPackage) return;
-    setInstallingPackage(packageId);
-    setError('');
-
-    try {
-      await installPackage(user.uid, packageId);
-      setInstalledPackageIds(prev => [...prev, packageId]);
-      console.log('[InstalledPackagesModal] Package installed:', packageId);
-    } catch (err) {
-      console.error('[InstalledPackagesModal] Error installing package:', err);
-      setError(getErrorMessage(err));
-    } finally {
-      setInstallingPackage(null);
-    }
-  };
-
   // Handle uninstall
   const handleUninstall = async (packageId) => {
     if (!user) {
@@ -863,52 +838,6 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
 
         {/* Content */}
         <div style={{ padding: '0 32px 32px', overflow: 'auto', flex: 1 }}>
-          {/* Creator Benefits Info - Only on Top Packages tab */}
-          {activeTab === 'top' && (
-            <div style={{
-              marginBottom: '20px',
-              padding: '16px',
-              background: 'rgba(139, 92, 246, 0.1)',
-              border: '1px solid rgba(139, 92, 246, 0.3)',
-              borderRadius: '12px',
-              display: 'flex',
-              alignItems: 'flex-start',
-              gap: '12px'
-            }}>
-              <div style={{
-                minWidth: '20px',
-                height: '20px',
-                borderRadius: '50%',
-                background: 'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0,
-                marginTop: '2px'
-              }}>
-                <span style={{ color: '#ffffff', fontSize: '12px', fontWeight: '600' }}>💎</span>
-              </div>
-              <div style={{ flex: 1 }}>
-                <h4 style={{
-                  margin: '0 0 8px 0',
-                  fontSize: '15px',
-                  fontWeight: '600',
-                  color: '#ffffff'
-                }}>
-                  Become a Creator
-                </h4>
-                <p style={{
-                  margin: 0,
-                  fontSize: '13px',
-                  color: 'rgba(255, 255, 255, 0.7)',
-                  lineHeight: '1.5'
-                }}>
-                  Create and publish your own packages! When users who install your package purchase gems, you automatically earn <strong style={{ color: '#fbbf24' }}>5% of their purchase</strong> as complimentary gems. View your earnings in your profile.
-                </p>
-              </div>
-            </div>
-          )}
-
           {/* Community Packages Section Header - Only on Top Packages tab */}
           {activeTab === 'top' && (
             <div style={{ marginBottom: '16px' }}>
@@ -1139,7 +1068,6 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
                   const isStarred = starredPackageIds.includes(packageId);
                   const isStarring = starringPackage === packageId;
                   const isInstalled = installedPackageIds.includes(packageId) || isOfficial;
-                  const isInstalling = installingPackage === packageId;
                   const stars = pkg.stats?.stars || 0;
                   const downloads = pkg.stats?.downloads || 0;
                   // Get enabled count based on package type
@@ -1442,50 +1370,8 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
                               </button>
                             )
                           ) : (
-                            !isOfficial && (
-                              <motion.button
-                                onClick={() => handleInstall(pkg)}
-                                disabled={isInstalled || isInstalling}
-                                whileHover={!isInstalled ? { scale: 1.05 } : {}}
-                                whileTap={!isInstalled ? { scale: 0.95 } : {}}
-                                style={{
-                                  padding: '10px 16px',
-                                  background: isInstalled 
-                                    ? 'rgba(34, 197, 94, 0.2)' 
-                                    : 'linear-gradient(135deg, #ec4899 0%, #f472b6 100%)',
-                                  border: isInstalled 
-                                    ? '1px solid rgba(34, 197, 94, 0.4)' 
-                                    : 'none',
-                                  borderRadius: '8px',
-                                  color: '#ffffff',
-                                  fontSize: '14px',
-                                  fontWeight: '600',
-                                  cursor: isInstalled || isInstalling ? 'not-allowed' : 'pointer',
-                                  transition: 'all 0.2s ease',
-                                  display: 'flex',
-                                  alignItems: 'center',
-                                  gap: '6px',
-                                  opacity: isInstalling ? 0.5 : 1,
-                                }}
-                              >
-                                {isInstalling ? (
-                                  <>
-                                    <Loader2 size={16} style={{ animation: 'spin 1s linear infinite' }} />
-                                    Installing...
-                                  </>
-                                ) : isInstalled ? (
-                                  <>
-                                    <Package size={16} />
-                                    Installed
-                                  </>
-                                ) : (
-                                  <>
-                                    <Download size={16} />
-                                    Install
-                                  </>
-                                )}
-                              </motion.button>
-                            )
+                            // Installing one doesn't add its options yet, so there's no button for it.
+                            null
                           )}
                         </div>
                       </div>

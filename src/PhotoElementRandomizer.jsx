@@ -39,6 +39,7 @@ import {
   getUserEngagementStats
 } from './utils/engagementService';
 import { triggerFeedback, FEEDBACK_TYPES } from './utils/visualFeedbackService';
+import { positionInFullList } from './utils/optionPosition';
 import { 
   trackCategoryUsage, 
   getUserPreferences, 
@@ -705,29 +706,9 @@ const PhotoElementRandomizer = () => {
     }
   }, [activeCategory, lockedCategories, mergedCategories]);
 
-  // Select option directly (for word buttons)
-  // The active category ALWAYS displays in UNSORTED order (getCategoryOptions returns mergedCategories)
-  // So the index from clicking is ALREADY the original index - no conversion needed!
-  const selectOption = useCallback((category, index) => {
-    // For active category: index is already correct for mergedCategories[category]
-    // For inactive categories: we need to map from sorted view index to original index
-    let originalIndex = index;
-    
-    if (category !== activeCategory) {
-      // This is an inactive category - convert from sorted view index to original index
-      const sortedOptions = sortedCategoryOptions?.[category];
-      const unsortedOptions = mergedCategories?.[category] || [];
-      if (sortedOptions && sortedOptions[index]) {
-        const clickedOption = sortedOptions[index];
-        const optionIdentifier = clickedOption?.title || clickedOption?.prompt || clickedOption;
-        originalIndex = unsortedOptions.findIndex(opt => 
-          (opt?.title || opt?.prompt || opt) === optionIdentifier
-        );
-        // Fallback to clicked index if lookup fails
-        if (originalIndex === -1) originalIndex = index;
-      }
-    }
-    
+  // Select an option by its position in the full list (mergedCategories).
+  // The option bar shows its own order, so it converts with positionInFullList first.
+  const selectOption = useCallback((category, originalIndex) => {
     // Validate bounds before storing
     const maxIndex = (mergedCategories?.[category]?.length || 1) - 1;
     const safeIndex = Math.min(Math.max(0, originalIndex), maxIndex);
@@ -749,7 +730,7 @@ const PhotoElementRandomizer = () => {
       category: categoryColors[category],
       intensity: 'medium',
     });
-  }, [activeCategory, mergedCategories, sortedCategoryOptions, showFavoritesOnly, userFavorites, user, categoryDisplayNames, categoryColors]);
+  }, [mergedCategories, user, categoryDisplayNames, categoryColors]);
 
   // Handle category selection
   const handleCategorySelect = useCallback((category) => {
@@ -4497,7 +4478,10 @@ const PhotoElementRandomizer = () => {
           currentIndex={currentCategoryIndex}
           categoryColor={categoryColors[activeCategory] || '#b39ddb'}
           isIncluded={includedCategories[activeCategory] !== false}
-          onSelect={(index) => selectOption(activeCategory, index)}
+          onSelect={(index) => {
+            const position = positionInFullList(mergedCategories[activeCategory], currentCategoryOptions, index);
+            if (position !== -1) selectOption(activeCategory, position);
+          }}
           categoryDisplayName={categoryDisplayNames[activeCategory]}
           favorites={userFavorites}
           onToggleFavorite={toggleFavorite}
