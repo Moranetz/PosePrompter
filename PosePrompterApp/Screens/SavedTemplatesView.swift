@@ -150,7 +150,7 @@ struct SavedTemplatesView: View {
         for cat in AllCategories.allCategories {
             if let idx = template.selectionsSnapshot[cat.id],
                idx < cat.options.count {
-                parts.append(cat.options[idx].prompt)
+                parts.append(cat.options[idx].prompt.endingSentence)
             }
         }
         return parts.joined(separator: " ")

@@ -7,6 +7,7 @@ import { doc, getDoc, setDoc, updateDoc, collection, query, where, getDocs, dele
 import { db } from './firebase-config';
 import { useAuth } from './contexts/UserContext';
 import { logger } from './utils/logger.js';
+import { joinPrompt } from './utils/joinPrompt';
 import { trackEvent } from './posthog.js';
 import CategoryTabs from './components/CategoryTabs';
 import CategoryChips from './components/CategoryChips';
@@ -632,7 +633,7 @@ const PhotoElementRandomizer = () => {
         return typeof item === 'string' ? item : item.prompt;
       })
       .filter(part => part && part.trim()); // Filter out empty parts
-    return parts.length > 0 ? parts.join(' ') : '';
+    return joinPrompt(parts);
   }, [selections, includedCategories, mergedCategories, autoExcludedCategories]);
 
   // Save prompt to localStorage for Pose Studio (only if prompt is not empty)

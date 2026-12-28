@@ -26,7 +26,7 @@ final class PromptState {
         for cat in allCats {
             if let selectedIndex = selections[cat.id] as? Int,
                selectedIndex < cat.options.count {
-                parts.append(cat.options[selectedIndex].prompt)
+                parts.append(cat.options[selectedIndex].prompt.endingSentence)
             }
         }
         return parts.joined(separator: " ")
@@ -42,7 +42,7 @@ final class PromptState {
                 if !isFirst {
                     result.append(AttributedString(" "))
                 }
-                var segment = AttributedString(cat.options[selectedIndex].prompt)
+                var segment = AttributedString(cat.options[selectedIndex].prompt.endingSentence)
                 segment.foregroundColor = cat.groupColor
                 result.append(segment)
                 isFirst = false
@@ -192,5 +192,15 @@ final class PromptState {
         if let storedLocks = UserDefaults.standard.stringArray(forKey: locksKey) {
             locks = Set(storedLocks)
         }
+    }
+}
+
+extension String {
+    /// Phrases are joined into one prompt. One that has no closing mark ran
+    /// straight into the next, so it gets a full stop.
+    var endingSentence: String {
+        let t = trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let last = t.last, !".,;:!?".contains(last) else { return t }
+        return t + "."
     }
 }

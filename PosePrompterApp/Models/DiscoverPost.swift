@@ -19,7 +19,7 @@ struct DiscoverPost: Identifiable {
     }
 
     static func assemble(_ ids: [String]) -> String {
-        ids.map { p($0) }.filter { !$0.isEmpty }.joined(separator: " ")
+        ids.map { p($0) }.filter { !$0.isEmpty }.map(\.endingSentence).joined(separator: " ")
     }
 
     static let samples: [DiscoverPost] = [
