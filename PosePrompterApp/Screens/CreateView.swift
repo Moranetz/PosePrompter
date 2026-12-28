@@ -11,7 +11,7 @@ struct CreateView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(AuthManager.self) private var authManager
     @Environment(StoreManager.self) private var storeManager
-    @State private var promptText = ""
+    @AppStorage("createPromptText") private var promptText = ""   // an edited prompt outlives the app closing
     @State private var selectedModel: AIModel = .fluxPro
     @State private var isGenerating = false
     @State private var generatedImage: UIImage?
@@ -233,7 +233,8 @@ struct CreateView: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.white.opacity(0.8))
                 Spacer()
-                Text("\(promptText.split(whereSeparator: \.isWhitespace).count) words")
+                let words = promptText.split(whereSeparator: \.isWhitespace).count
+                Text(words == 1 ? "1 word" : "\(words) words")
                     .font(.caption2)
                     .foregroundStyle(.white.opacity(0.3))
             }
