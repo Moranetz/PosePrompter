@@ -201,7 +201,7 @@ enum AllCategories {
     )
 
     static let feet = PromptCategory(
-        id: "Feet", name: "Feet", icon: "shoeprint.fill",
+        id: "Feet", name: "Feet", icon: "shoe.2.fill",
         options: [
             PromptOption(id: "feet_001", title: "Both Feet Flat Ground", prompt: "Both feet flat on ground"),
             PromptOption(id: "feet_002", title: "Feet Positioned Naturally Leaning", prompt: "Feet positioned naturally while leaning"),
