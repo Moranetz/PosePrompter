@@ -7,7 +7,6 @@ import {
   RefreshCw,
   Share2,
   ChevronDown,
-  ChevronUp,
   Zap,
   Image as ImageIcon,
   AlertCircle,
@@ -20,60 +19,28 @@ import { generateImage, PROVIDERS, checkCredits, isProviderAvailable } from '../
 import { getErrorMessage } from '../utils/errorHandler';
 import { logger } from '../utils/logger';
 import Header from './Header';
-import { ref, getDownloadURL, listAll, uploadBytes } from 'firebase/storage';
-import { storage } from '../firebase-config';
-import { generateAIImage } from '../utils/aiImageService';
 import RateAppModal from './RateAppModal';
 import { TOUCH_TARGETS, PROGRESS, getProgressPercent, SPACING, TYPOGRAPHY, PATTERNS } from '../config/uxDesignSystem';
 
 // Model configurations
+// Photos of yourself aren't used here. The face models this was written for don't allow commercial
+// use, and this app sells credits. The try-on version of PosePrompter handles photos instead.
 const MODELS = [
   {
     id: PROVIDERS.FLUX,
     name: 'Flux Pro',
     icon: Zap,
-    description: 'Highest quality, photorealistic results. Auto-uses InstantID when face photo is selected.',
+    description: 'Highest quality, photorealistic results',
     quality: 5,
     recommended: true,
-    supportsFacePhoto: true,
-  },
-  {
-    id: PROVIDERS.INSTANTID,
-    name: 'InstantID',
-    icon: Sparkles,
-    description: 'Face-preserving generation — keeps your face identity in any pose or style',
-    quality: 5,
-    recommended: false,
-    requiresFacePhoto: true,
-    supportsFacePhoto: true,
   },
   {
     id: PROVIDERS.SDXL,
     name: 'SDXL',
     icon: ImageIcon,
-    description: 'Fast and reliable. Uses IP-Adapter FaceID when face photo is selected.',
+    description: 'Fast and reliable',
     quality: 4,
     recommended: false,
-    supportsFacePhoto: true,
-  },
-  {
-    id: PROVIDERS.TRYON,
-    name: 'Outfit Change',
-    icon: RefreshCw,
-    description: 'Change your outfit — upload your photo and describe the new clothes, or upload a garment image',
-    quality: 5,
-    recommended: false,
-    requiresFacePhoto: true,
-    supportsFacePhoto: true,
-  },
-  {
-    id: PROVIDERS.DALLE3,
-    name: 'DALL-E 3',
-    icon: ImageIcon,
-    description: 'OpenAI\'s advanced image model (text-to-image only, no face photo support)',
-    quality: 5,
-    recommended: false,
-    supportsFacePhoto: false,
   },
 ];
 
@@ -104,26 +71,12 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
   const [retryCountdown, setRetryCountdown] = useState(0);
   const retryTimerRef = useRef(null);
   const [successMessage, setSuccessMessage] = useState('');
-  const [showAdvanced, setShowAdvanced] = useState(false);
-  const [advancedOptions, setAdvancedOptions] = useState({
-    size: '1024x1024',
-    quality: 'hd',
-    numOutputs: 1,
-  });
   const [generationHistory, setGenerationHistory] = useState([]);
   const [modelDropdownOpen, setModelDropdownOpen] = useState(false);
   const [numVariations, setNumVariations] = useState(1);
   const [generatedImages, setGeneratedImages] = useState([]);
   const [generatingCount, setGeneratingCount] = useState(0);
-  const [facePhotos, setFacePhotos] = useState([]);
-  const [selectedFacePhoto, setSelectedFacePhoto] = useState(null);
-  const [loadingFacePhotos, setLoadingFacePhotos] = useState(false);
-  const [showFaceSelector, setShowFaceSelector] = useState(false);
   const [showRateAppModal, setShowRateAppModal] = useState(false);
-  const [uploading, setUploading] = useState(false);
-  const fileInputRef = useRef(null);
-  const garmentInputRef = useRef(null);
-  const [garmentImage, setGarmentImage] = useState(null); // { url, preview } for try-on mode
   const progressPercent = numVariations > 0
     ? Math.round((generatingCount / numVariations) * 100)
     : 0;
@@ -192,105 +145,6 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
     };
   }, [prompt, externalPrompt]);
 
-  // Fetch face photos
-  const fetchFacePhotos = useCallback(async () => {
-    if (!user || !storage) {
-      setLoadingFacePhotos(false);
-      return;
-    }
-
-    try {
-      setLoadingFacePhotos(true);
-      const folderRef = ref(storage, `face-photos/${user.uid}`);
-      const result = await listAll(folderRef);
-      
-      const photoPromises = result.items.map(async (itemRef) => {
-        const url = await getDownloadURL(itemRef);
-        return {
-          url,
-          name: itemRef.name,
-          fullPath: itemRef.fullPath
-        };
-      });
-      
-      const photos = await Promise.all(photoPromises);
-      setFacePhotos(photos);
-    } catch (err) {
-      logger.error('Error fetching face photos:', err);
-      if (err.code !== 'storage/object-not-found') {
-        setError('Failed to load face photos. Please try again.');
-      }
-      setFacePhotos([]);
-    } finally {
-      setLoadingFacePhotos(false);
-    }
-  }, [user]);
-
-  useEffect(() => {
-    fetchFacePhotos();
-  }, [fetchFacePhotos]);
-
-  // Inline face photo upload — no page navigation needed
-  const handleFacePhotoUpload = useCallback(async (e) => {
-    const file = e.target.files?.[0];
-    if (!file || !user || !storage) return;
-
-    const maxSize = 10 * 1024 * 1024; // 10MB
-    if (file.size > maxSize) {
-      setError('Photo must be under 10MB');
-      return;
-    }
-    if (!file.type.startsWith('image/')) {
-      setError('Please upload an image file');
-      return;
-    }
-
-    setUploading(true);
-    setError('');
-    try {
-      const fileName = `${Date.now()}_${file.name}`;
-      const storageRef = ref(storage, `face-photos/${user.uid}/${fileName}`);
-      await uploadBytes(storageRef, file, { contentType: file.type });
-      const url = await getDownloadURL(storageRef);
-
-      const newPhoto = { url, name: fileName, fullPath: storageRef.fullPath };
-      setFacePhotos(prev => [...prev, newPhoto]);
-      setSelectedFacePhoto(newPhoto);
-      setShowFaceSelector(true);
-    } catch (err) {
-      logger.error('Error uploading face photo:', err);
-      setError('Failed to upload photo. Please try again.');
-    } finally {
-      setUploading(false);
-      if (fileInputRef.current) fileInputRef.current.value = '';
-    }
-  }, [user]);
-
-  // Garment image upload for try-on mode
-  const handleGarmentUpload = useCallback(async (e) => {
-    const file = e.target.files?.[0];
-    if (!file || !user || !storage) return;
-
-    if (file.size > 10 * 1024 * 1024) { setError('Image must be under 10MB'); return; }
-    if (!file.type.startsWith('image/')) { setError('Please upload an image file'); return; }
-
-    setUploading(true);
-    setError('');
-    try {
-      const fileName = `garment_${Date.now()}_${file.name}`;
-      const storageRef = ref(storage, `garments/${user.uid}/${fileName}`);
-      await uploadBytes(storageRef, file, { contentType: file.type });
-      const url = await getDownloadURL(storageRef);
-      setGarmentImage({ url, preview: URL.createObjectURL(file) });
-    } catch (err) {
-      logger.error('Error uploading garment image:', err);
-      setError('Failed to upload garment image.');
-    } finally {
-      setUploading(false);
-      if (garmentInputRef.current) garmentInputRef.current.value = '';
-    }
-  }, [user]);
-
   // Save prompt to localStorage
   useEffect(() => {
     if (prompt && onPromptChange) {
@@ -327,10 +181,9 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
     }
 
     // Check credits for all variations
-    const totalCost = numVariations * (advancedOptions.numOutputs || 1);
     try {
       const creditCheck = await checkCredits(user.uid, selectedModel);
-      const requiredCredits = creditCheck.requiredCredits * totalCost;
+      const requiredCredits = creditCheck.requiredCredits * numVariations;
       if (creditCheck.remainingCredits < requiredCredits) {
         setError(`Insufficient credits. Required: ${requiredCredits}, Available: ${creditCheck.remainingCredits}`);
         return;
@@ -353,75 +206,13 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
     const errors = [];
 
     try {
-      // If face photo is selected, use face-aware generation
-      if (selectedFacePhoto) {
-        const generationPromises = Array.from({ length: numVariations }, async (_, index) => {
-          try {
-            // Use the selected model's provider for generation
-            const result = await generateImage(
-              selectedModel,
-              prompt.trim(),
-              {
-                ...(garmentImage ? { garment_url: garmentImage.url } : {}),
-                category: advancedOptions.garmentCategory || 'upper_body',
-              },
-              user.uid
-            );
-            const imageUrl = result.imageUrl || result;
-
-            if (imageUrl) {
-              setGeneratingCount(prev => prev + 1);
-              return {
-                id: Date.now() + index,
-                imageUrl,
-                prompt: prompt.trim(),
-                model: selectedModel,
-                timestamp: new Date(),
-                variation: index + 1
-              };
-            } else {
-              throw new Error('Generation failed — no image returned');
-            }
-          } catch (err) {
-            logger.error(`Generation error for variation ${index + 1}:`, err);
-            errors.push(`Variation ${index + 1}: ${getErrorMessage(err)}`);
-            setGeneratingCount(prev => prev + 1);
-            return null;
-          }
-        });
-
-        const results = await Promise.all(generationPromises);
-        const successfulImages = results.filter(img => img !== null);
-        
-        newImages.push(...successfulImages);
-        setGeneratedImages(newImages);
-
-        if (successfulImages.length > 0) {
-          setGeneratedImage(successfulImages[0].imageUrl);
-          setSuccessMessage(`Generated ${successfulImages.length} of ${numVariations} variations successfully!`);
-          setGenerationHistory(prev => [...successfulImages, ...prev].slice(0, 20));
-          setTimeout(() => setSuccessMessage(''), 3000);
-        }
-
-        if (errors.length > 0) {
-          setError(errors.join('; '));
-        }
-      } else {
         // Regular AI image generation (no face photo)
         const generationPromises = Array.from({ length: numVariations }, async (_, index) => {
           try {
-            const options = {
-              ...advancedOptions,
-              // Backend limits num_outputs to max 4, enforce same limit in frontend
-              num_outputs: selectedModel === PROVIDERS.FLUX || selectedModel === PROVIDERS.SDXL 
-                ? Math.min(Math.max(1, advancedOptions.numOutputs || 1), 4) // Clamp between 1-4
-                : 1
-            };
-
             const result = await generateImage(
               selectedModel,
               prompt.trim(),
-              options,
+              {},
               user.uid,
               false
             );
@@ -453,7 +244,7 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
 
         if (successfulImages.length > 0) {
           setGeneratedImage(successfulImages[0].imageUrl);
-          setSuccessMessage(`Generated ${successfulImages.length} of ${numVariations} variations successfully!`);
+          setSuccessMessage(numVariations === 1 ? 'Your picture is ready.' : `${successfulImages.length} of ${numVariations} pictures are ready.`);
           setGenerationHistory(prev => [...successfulImages, ...prev].slice(0, 20));
           setTimeout(() => setSuccessMessage(''), 3000);
         }
@@ -461,7 +252,6 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
         if (errors.length > 0) {
           setError(errors.join('; '));
         }
-      }
     } catch (err) {
       logger.error('Generation error:', err);
       const errorMsg = getErrorMessage(err);
@@ -506,7 +296,7 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
       setGenerating(false);
       setGeneratingCount(0);
     }
-  }, [user, prompt, selectedModel, advancedOptions, numVariations]);
+  }, [user, prompt, selectedModel, numVariations]);
 
   // Handle download (downloads all generated images)
   const handleDownload = useCallback(async () => {
@@ -563,74 +353,6 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
       setError('Failed to download images');
     }
   }, [generatedImages, user]);
-
-  // Handle regenerate
-  const handleRegenerate = useCallback(async () => {
-    setGeneratedImage(null);
-    // Call handleGenerate directly with current state
-    if (!user || !prompt || prompt.trim() === '' || !selectedModel) {
-      return;
-    }
-
-    // Check credits silently
-    try {
-      const creditCheck = await checkCredits(user.uid, selectedModel);
-      if (!creditCheck.hasCredits) {
-        setError('Insufficient credits. Please purchase more credits to continue.');
-        return;
-      }
-    } catch (creditError) {
-      console.error('Credit check error:', creditError);
-    }
-
-    setGenerating(true);
-    setError('');
-    setSuccessMessage('');
-
-    try {
-      const result = await generateImage(
-        selectedModel,
-        prompt.trim(),
-        advancedOptions,
-        user.uid,
-        false
-      );
-
-      if (result.imageUrl) {
-        setGeneratedImage(result.imageUrl);
-        setSuccessMessage('Image regenerated successfully!');
-        setGenerationHistory(prev => [{
-          id: Date.now(),
-          imageUrl: result.imageUrl,
-          prompt: prompt.trim(),
-          model: selectedModel,
-          timestamp: new Date(),
-        }, ...prev].slice(0, 10));
-        setTimeout(() => setSuccessMessage(''), 3000);
-      }
-    } catch (err) {
-      logger.error('Regeneration error:', err);
-      const errorMsg = getErrorMessage(err);
-      const type = classifyError(errorMsg);
-      setErrorType(type);
-
-      switch (type) {
-        case 'credits':
-          setError('Insufficient credits. Please purchase more credits to continue.');
-          break;
-        case 'rate_limit':
-          setError('Too many requests. Please wait a moment before trying again.');
-          break;
-        case 'content_policy':
-          setError('Your prompt may violate content policy. Try adjusting the wording.');
-          break;
-        default:
-          setError(errorMsg || 'Failed to regenerate image. Please try again.');
-      }
-    } finally {
-      setGenerating(false);
-    }
-  }, [user, prompt, selectedModel, advancedOptions]);
 
   // Handle share
   const handleShare = useCallback(async () => {
@@ -801,7 +523,7 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
           color: 'rgba(255, 255, 255, 0.6)',
           lineHeight: '1.6'
         }}>
-          Transform your prompts into stunning images with advanced AI models
+          Turn your prompt into a picture. Each one costs credits.
         </p>
       </motion.div>
 
@@ -999,321 +721,6 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
           }}
         />
       </motion.div>
-
-      {/* Face Photo Selector */}
-      <motion.div
-        initial={{ opacity: 0, height: 0 }}
-        animate={{ opacity: 1, height: 'auto' }}
-        style={{ marginBottom: '12px' }}
-      >
-        <button
-          onClick={() => setShowFaceSelector(!showFaceSelector)}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              padding: '10px 14px',
-              minHeight: `${TOUCH_TARGETS.MEDIUM}px`,
-            background: 'rgba(255, 255, 255, 0.05)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
-            borderRadius: '16px',
-            color: '#ffffff',
-            fontSize: '12px',
-            fontWeight: '500',
-            cursor: 'pointer',
-            transition: 'all 0.15s ease'
-          }}
-          onMouseEnter={(e) => {
-            e.target.style.background = 'rgba(255, 255, 255, 0.08)';
-          }}
-          onMouseLeave={(e) => {
-            e.target.style.background = 'rgba(255, 255, 255, 0.05)';
-          }}
-        >
-          <ImageIcon size={14} />
-          <span>{selectedFacePhoto ? 'Change Face Photo' : 'Select Face Photo (Optional)'}</span>
-          {selectedFacePhoto && (
-            <span style={{
-              padding: '2px 6px',
-              background: 'rgba(139, 92, 246, 0.2)',
-              borderRadius: '8px',
-              fontSize: '10px'
-            }}>
-              Selected
-            </span>
-          )}
-          <ChevronDown size={12} style={{
-            transform: showFaceSelector ? 'rotate(180deg)' : 'rotate(0deg)',
-            transition: 'transform 0.15s ease'
-          }} />
-        </button>
-
-        <AnimatePresence>
-          {showFaceSelector && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              style={{
-                marginTop: '12px',
-                padding: '16px',
-                background: 'rgba(255, 255, 255, 0.02)',
-                border: '1px solid rgba(255, 255, 255, 0.06)',
-                borderRadius: '8px',
-                maxHeight: '400px',
-                overflowY: 'auto'
-              }}
-            >
-              {loadingFacePhotos ? (
-                <div style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  padding: '40px',
-                  flexDirection: 'column',
-                  gap: '12px'
-                }}>
-                  <Loader2 size={24} style={{ animation: 'spin 1s linear infinite', color: '#8b5cf6' }} />
-                  <p style={{ color: 'rgba(255, 255, 255, 0.5)', fontSize: '12px' }}>Loading photos...</p>
-                </div>
-              ) : facePhotos.length === 0 ? (
-                <div style={{
-                  padding: '32px 20px',
-                  textAlign: 'center'
-                }}>
-                  <ImageIcon size={32} style={{ color: 'rgba(255, 255, 255, 0.3)', marginBottom: '12px' }} />
-                  <p style={{
-                    fontSize: '12px',
-                    color: 'rgba(255, 255, 255, 0.5)',
-                    marginBottom: '12px'
-                  }}>
-                    Upload a selfie to generate images with your face
-                  </p>
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept="image/*"
-                    onChange={handleFacePhotoUpload}
-                    style={{ display: 'none' }}
-                  />
-                  <button
-                    onClick={() => fileInputRef.current?.click()}
-                    disabled={uploading}
-                    style={{
-                      padding: '10px 16px',
-                      minHeight: '44px',
-                      background: uploading ? 'rgba(139, 92, 246, 0.05)' : 'rgba(139, 92, 246, 0.1)',
-                      border: '1px solid rgba(139, 92, 246, 0.3)',
-                      borderRadius: '8px',
-                      color: '#ffffff',
-                      fontSize: '12px',
-                      fontWeight: '500',
-                      cursor: uploading ? 'wait' : 'pointer',
-                      transition: 'all 0.2s ease'
-                    }}
-                    onMouseEnter={(e) => {
-                      if (!uploading) e.target.style.background = 'rgba(139, 92, 246, 0.15)';
-                    }}
-                    onMouseLeave={(e) => {
-                      e.target.style.background = 'rgba(139, 92, 246, 0.1)';
-                    }}
-                  >
-                    {uploading ? 'Uploading...' : 'Upload Selfie'}
-                  </button>
-                </div>
-              ) : (
-                <div style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))',
-                  gap: '12px'
-                }}>
-                  {/* Upload new photo button inline with existing photos */}
-                  <motion.button
-                    onClick={() => fileInputRef.current?.click()}
-                    disabled={uploading}
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    style={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '8px',
-                      padding: '12px',
-                      minHeight: '120px',
-                      background: 'rgba(139, 92, 246, 0.05)',
-                      border: '2px dashed rgba(139, 92, 246, 0.3)',
-                      borderRadius: '8px',
-                      cursor: uploading ? 'wait' : 'pointer',
-                      color: 'rgba(255, 255, 255, 0.5)',
-                      fontSize: '11px',
-                    }}
-                  >
-                    <Plus size={20} />
-                    {uploading ? 'Uploading...' : 'Add Photo'}
-                  </motion.button>
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept="image/*"
-                    onChange={handleFacePhotoUpload}
-                    style={{ display: 'none' }}
-                  />
-                  <motion.button
-                    onClick={() => setSelectedFacePhoto(null)}
-                    style={{
-                      position: 'relative',
-                      background: !selectedFacePhoto 
-                        ? 'rgba(139, 92, 246, 0.2)' 
-                        : 'rgba(255, 255, 255, 0.03)',
-                      border: !selectedFacePhoto
-                        ? '2px solid rgba(139, 92, 246, 0.6)'
-                        : '1px solid rgba(255, 255, 255, 0.1)',
-                      borderRadius: '8px',
-                      overflow: 'hidden',
-                      cursor: 'pointer',
-                      padding: '20px',
-                      transition: 'all 0.2s ease',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '8px',
-                      minHeight: '120px'
-                    }}
-                    onMouseEnter={(e) => {
-                      if (selectedFacePhoto) {
-                        e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
-                      }
-                    }}
-                    onMouseLeave={(e) => {
-                      if (selectedFacePhoto) {
-                        e.currentTarget.style.background = 'rgba(255, 255, 255, 0.03)';
-                      }
-                    }}
-                  >
-                    <X size={20} style={{ color: 'rgba(255, 255, 255, 0.6)' }} />
-                    <span style={{ fontSize: '11px', color: 'rgba(255, 255, 255, 0.6)' }}>None</span>
-                  </motion.button>
-                  {facePhotos.map((photo) => (
-                    <motion.button
-                      key={photo.fullPath}
-                      onClick={() => setSelectedFacePhoto(photo)}
-                      style={{
-                        position: 'relative',
-                        background: selectedFacePhoto?.fullPath === photo.fullPath 
-                          ? 'rgba(139, 92, 246, 0.2)' 
-                          : 'rgba(255, 255, 255, 0.03)',
-                        border: selectedFacePhoto?.fullPath === photo.fullPath
-                          ? '2px solid rgba(139, 92, 246, 0.6)'
-                          : '1px solid rgba(255, 255, 255, 0.1)',
-                        borderRadius: '8px',
-                        overflow: 'hidden',
-                        cursor: 'pointer',
-                        padding: 0,
-                        transition: 'all 0.2s ease'
-                      }}
-                      onMouseEnter={(e) => {
-                        if (selectedFacePhoto?.fullPath !== photo.fullPath) {
-                          e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
-                          e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.15)';
-                        }
-                      }}
-                      onMouseLeave={(e) => {
-                        if (selectedFacePhoto?.fullPath !== photo.fullPath) {
-                          e.currentTarget.style.background = 'rgba(255, 255, 255, 0.03)';
-                          e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)';
-                        }
-                      }}
-                    >
-                      <img
-                        src={photo.url}
-                        alt="Face photo"
-                        style={{
-                          width: '100%',
-                          height: '120px',
-                          objectFit: 'cover',
-                          display: 'block'
-                        }}
-                      />
-                      {selectedFacePhoto?.fullPath === photo.fullPath && (
-                        <div style={{
-                          position: 'absolute',
-                          top: '6px',
-                          right: '6px',
-                          width: '20px',
-                          height: '20px',
-                          background: 'rgba(139, 92, 246, 0.9)',
-                          borderRadius: '50%',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          color: '#ffffff',
-                          fontSize: '12px',
-                          fontWeight: 'bold'
-                        }}>
-                          ✓
-                        </div>
-                      )}
-                    </motion.button>
-                  ))}
-                </div>
-              )}
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.div>
-
-      {/* Garment Upload — visible only in Try-On mode */}
-      {selectedModel === PROVIDERS.TRYON && selectedFacePhoto && (
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          style={{
-            marginBottom: '16px',
-            padding: '16px',
-            background: 'rgba(255, 255, 255, 0.02)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
-            borderRadius: '12px',
-          }}
-        >
-          <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.7)', marginBottom: '12px', fontWeight: 500 }}>
-            Garment Image <span style={{ color: 'rgba(255,255,255,0.3)', fontWeight: 400 }}>(optional — or just describe the outfit in the prompt)</span>
-          </p>
-          <input ref={garmentInputRef} type="file" accept="image/*" onChange={handleGarmentUpload} style={{ display: 'none' }} />
-          {garmentImage ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <img src={garmentImage.preview || garmentImage.url} alt="Garment" style={{ width: '80px', height: '80px', objectFit: 'cover', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.1)' }} />
-              <div>
-                <p style={{ fontSize: '12px', color: 'rgba(255,255,255,0.5)', marginBottom: '8px' }}>Garment uploaded</p>
-                <button
-                  onClick={() => setGarmentImage(null)}
-                  style={{ fontSize: '11px', color: '#ef4444', background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}
-                >
-                  Remove
-                </button>
-              </div>
-            </div>
-          ) : (
-            <button
-              onClick={() => garmentInputRef.current?.click()}
-              disabled={uploading}
-              style={{
-                padding: '12px 20px',
-                background: 'rgba(255,255,255,0.03)',
-                border: '2px dashed rgba(255,255,255,0.15)',
-                borderRadius: '8px',
-                color: 'rgba(255,255,255,0.5)',
-                fontSize: '12px',
-                cursor: 'pointer',
-                width: '100%',
-              }}
-            >
-              {uploading ? 'Uploading...' : 'Upload a garment photo (shirt, dress, etc.)'}
-            </button>
-          )}
-        </motion.div>
-      )}
 
       {/* Prompt Bar - Cursor Style */}
       <motion.div
@@ -1602,240 +1009,6 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
         )}
       </motion.div>
 
-      {/* Step 3: Advanced Options */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.3 }}
-        style={{ marginBottom: '32px' }}
-      >
-        <button
-          onClick={() => setShowAdvanced(!showAdvanced)}
-          style={{
-            width: '100%',
-            padding: '12px 16px',
-            background: 'rgba(255, 255, 255, 0.03)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
-            borderRadius: '8px',
-            color: '#ffffff',
-            fontSize: '14px',
-            fontWeight: '500',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            transition: 'all 0.2s ease'
-          }}
-          onMouseEnter={(e) => {
-            e.target.style.background = 'rgba(255, 255, 255, 0.05)';
-          }}
-          onMouseLeave={(e) => {
-            e.target.style.background = 'rgba(255, 255, 255, 0.03)';
-          }}
-        >
-          <span>Advanced Options</span>
-          {showAdvanced ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-        </button>
-
-        <AnimatePresence>
-          {showAdvanced && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              style={{
-                overflow: 'hidden',
-                marginTop: '16px',
-                padding: '20px',
-                background: 'rgba(255, 255, 255, 0.03)',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
-                borderRadius: '12px'
-              }}
-            >
-              <div style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-                gap: '16px'
-              }}>
-                <div>
-                  <label style={{
-                    display: 'block',
-                    fontSize: '12px',
-                    fontWeight: '500',
-                    color: 'rgba(255, 255, 255, 0.7)',
-                    marginBottom: '8px'
-                  }}>
-                    Size
-                  </label>
-                  <select
-                    value={advancedOptions.size}
-                    onChange={(e) => setAdvancedOptions(prev => ({ ...prev, size: e.target.value }))}
-                    disabled={generating}
-                    style={{
-                      width: '100%',
-                      padding: '10px 12px',
-                      background: 'rgba(255, 255, 255, 0.03)',
-                      border: '1px solid rgba(255, 255, 255, 0.1)',
-                      borderRadius: '8px',
-                      color: '#ffffff',
-                      fontSize: '14px',
-                      fontFamily: 'inherit',
-                      cursor: generating ? 'not-allowed' : 'pointer',
-                      outline: 'none',
-                      transition: 'all 0.2s ease',
-                      opacity: generating ? 0.6 : 1
-                    }}
-                    onFocus={(e) => {
-                      if (!generating) {
-                        e.target.style.borderColor = 'rgba(139, 92, 246, 0.5)';
-                        e.target.style.background = 'rgba(255, 255, 255, 0.05)';
-                      }
-                    }}
-                    onBlur={(e) => {
-                      e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)';
-                      e.target.style.background = 'rgba(255, 255, 255, 0.03)';
-                    }}
-                    onMouseEnter={(e) => {
-                      if (!generating) {
-                        e.target.style.background = 'rgba(255, 255, 255, 0.05)';
-                        e.target.style.borderColor = 'rgba(255, 255, 255, 0.15)';
-                      }
-                    }}
-                    onMouseLeave={(e) => {
-                      if (!e.target.matches(':focus')) {
-                        e.target.style.background = 'rgba(255, 255, 255, 0.03)';
-                        e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)';
-                      }
-                    }}
-                  >
-                    <option value="1024x1024" style={{ background: 'var(--bg-elevated, #16161b)', color: '#ffffff' }}>1024x1024</option>
-                    <option value="1792x1024" style={{ background: 'var(--bg-elevated, #16161b)', color: '#ffffff' }}>1792x1024</option>
-                    <option value="1024x1792" style={{ background: 'var(--bg-elevated, #16161b)', color: '#ffffff' }}>1024x1792</option>
-                  </select>
-                </div>
-
-                {(selectedModel === PROVIDERS.DALLE3) && (
-                  <div>
-                    <label style={{
-                      display: 'block',
-                      fontSize: '12px',
-                      fontWeight: '500',
-                      color: 'rgba(255, 255, 255, 0.7)',
-                      marginBottom: '8px'
-                    }}>
-                      Quality
-                    </label>
-                    <select
-                      value={advancedOptions.quality}
-                      onChange={(e) => setAdvancedOptions(prev => ({ ...prev, quality: e.target.value }))}
-                      disabled={generating}
-                      style={{
-                        width: '100%',
-                        padding: '10px 12px',
-                        background: 'rgba(255, 255, 255, 0.03)',
-                        border: '1px solid rgba(255, 255, 255, 0.1)',
-                        borderRadius: '8px',
-                        color: '#ffffff',
-                        fontSize: '14px',
-                        fontFamily: 'inherit',
-                        cursor: generating ? 'not-allowed' : 'pointer',
-                        outline: 'none',
-                        transition: 'all 0.2s ease',
-                        opacity: generating ? 0.6 : 1
-                      }}
-                      onFocus={(e) => {
-                        if (!generating) {
-                          e.target.style.borderColor = 'rgba(139, 92, 246, 0.5)';
-                          e.target.style.background = 'rgba(255, 255, 255, 0.05)';
-                        }
-                      }}
-                      onBlur={(e) => {
-                        e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)';
-                        e.target.style.background = 'rgba(255, 255, 255, 0.03)';
-                      }}
-                      onMouseEnter={(e) => {
-                        if (!generating) {
-                          e.target.style.background = 'rgba(255, 255, 255, 0.05)';
-                          e.target.style.borderColor = 'rgba(255, 255, 255, 0.15)';
-                        }
-                      }}
-                      onMouseLeave={(e) => {
-                        if (!e.target.matches(':focus')) {
-                          e.target.style.background = 'rgba(255, 255, 255, 0.03)';
-                          e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)';
-                        }
-                      }}
-                    >
-                      <option value="standard" style={{ background: 'var(--bg-elevated, #16161b)', color: '#ffffff' }}>Standard</option>
-                      <option value="hd" style={{ background: 'var(--bg-elevated, #16161b)', color: '#ffffff' }}>HD</option>
-                    </select>
-                  </div>
-                )}
-
-                {(selectedModel === PROVIDERS.FLUX || selectedModel === PROVIDERS.SDXL) && (
-                  <div>
-                    <label style={{
-                      display: 'block',
-                      fontSize: '12px',
-                      fontWeight: '500',
-                      color: 'rgba(255, 255, 255, 0.7)',
-                      marginBottom: '8px'
-                    }}>
-                      Number of Outputs
-                    </label>
-                    <select
-                      value={advancedOptions.numOutputs}
-                      onChange={(e) => setAdvancedOptions(prev => ({ ...prev, numOutputs: parseInt(e.target.value) }))}
-                      disabled={generating}
-                      style={{
-                        width: '100%',
-                        padding: '10px 12px',
-                        background: 'rgba(255, 255, 255, 0.03)',
-                        border: '1px solid rgba(255, 255, 255, 0.1)',
-                        borderRadius: '8px',
-                        color: '#ffffff',
-                        fontSize: '14px',
-                        fontFamily: 'inherit',
-                        cursor: generating ? 'not-allowed' : 'pointer',
-                        outline: 'none',
-                        transition: 'all 0.2s ease',
-                        opacity: generating ? 0.6 : 1
-                      }}
-                      onFocus={(e) => {
-                        if (!generating) {
-                          e.target.style.borderColor = 'rgba(139, 92, 246, 0.5)';
-                          e.target.style.background = 'rgba(255, 255, 255, 0.05)';
-                        }
-                      }}
-                      onBlur={(e) => {
-                        e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)';
-                        e.target.style.background = 'rgba(255, 255, 255, 0.03)';
-                      }}
-                      onMouseEnter={(e) => {
-                        if (!generating) {
-                          e.target.style.background = 'rgba(255, 255, 255, 0.05)';
-                          e.target.style.borderColor = 'rgba(255, 255, 255, 0.15)';
-                        }
-                      }}
-                      onMouseLeave={(e) => {
-                        if (!e.target.matches(':focus')) {
-                          e.target.style.background = 'rgba(255, 255, 255, 0.03)';
-                          e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)';
-                        }
-                      }}
-                    >
-                      <option value={1} style={{ background: 'var(--bg-elevated, #16161b)', color: '#ffffff' }}>1</option>
-                      <option value={2} style={{ background: 'var(--bg-elevated, #16161b)', color: '#ffffff' }}>2</option>
-                      <option value={3} style={{ background: 'var(--bg-elevated, #16161b)', color: '#ffffff' }}>3</option>
-                      <option value={4} style={{ background: 'var(--bg-elevated, #16161b)', color: '#ffffff' }}>4</option>
-                    </select>
-                  </div>
-                )}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.div>
 
 
       {/* Generation Progress / Result */}
@@ -1958,7 +1131,7 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
                   Download
                 </button>
                 <button
-                  onClick={handleRegenerate}
+                  onClick={handleGenerate}
                   disabled={generating}
                   style={{
                     padding: '10px 16px',

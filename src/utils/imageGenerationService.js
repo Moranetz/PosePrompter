@@ -3,7 +3,6 @@
  * 
  * This service provides a unified interface for generating images using multiple AI providers:
  * - Replicate (Flux Pro, SDXL)
- * - OpenAI (DALL-E 3)
  * 
  * Features:
  * - Credit checking and deduction
@@ -76,18 +75,12 @@ const sanitizeErrorMessage = (error) => {
 export const PROVIDERS = {
   FLUX: 'flux',
   SDXL: 'sdxl',
-  DALLE3: 'dalle3',
-  INSTANTID: 'instantid',
-  TRYON: 'tryon',
 };
 
 // Credit costs per provider (in gems)
 const CREDIT_COSTS = {
   [PROVIDERS.FLUX]: 10,
   [PROVIDERS.SDXL]: 8,
-  [PROVIDERS.DALLE3]: 12,
-  [PROVIDERS.INSTANTID]: 12,
-  [PROVIDERS.TRYON]: 10,
 };
 
 // Collection names
@@ -102,7 +95,7 @@ const GENERATION_QUEUE_COLLECTION = 'generationQueue';
  * Check if user has enough credits for a generation
  * 
  * @param {string} userId - User ID
- * @param {string} provider - Provider name (flux, sdxl, dalle3)
+ * @param {string} provider - Provider name (flux, sdxl)
  * @returns {Promise<{hasCredits: boolean, remainingCredits: number, requiredCredits: number}>}
  */
 export const checkCredits = async (userId, provider) => {
@@ -310,33 +303,9 @@ const generateWithSDXL = async (prompt, options = {}, userId = null) => {
 };
 
 /**
- * Generate image with DALL-E 3 via backend API
- * 
- * @param {string} prompt - Full prompt text
- * @param {Object} options - Generation options
- * @param {string} userId - User ID
- * @returns {Promise<string>} Image URL
- */
-const generateWithDALLE3 = async (prompt, options = {}, userId = null) => {
-  return generateViaBackend('dalle3', prompt, options, userId);
-};
-
-/**
- * Generate image with Nano Banana Pro (Gemini) via backend API
- * 
- * @param {string} prompt - Full prompt text
- * @param {Object} options - Generation options
- * @param {string} userId - User ID
- * @returns {Promise<string>} Image URL
- */
-const generateWithNanoBanana = async (prompt, options = {}, userId = null) => {
-  return generateViaBackend('nanobanana', prompt, options, userId);
-};
-
-/**
  * Unified backend API call for all image generation providers
  * 
- * @param {string} provider - Provider name (flux, sdxl, dalle3, nanobanana)
+ * @param {string} provider - Provider name (flux, sdxl)
  * @param {string} prompt - Full prompt text
  * @param {Object} options - Generation options
  * @param {string} userId - User ID
@@ -507,7 +476,7 @@ export const getQueuePosition = async (userId) => {
 /**
  * Main image generation function
  * 
- * @param {string} provider - Provider name (flux, sdxl, dalle3)
+ * @param {string} provider - Provider name (flux, sdxl)
  * @param {string} prompt - Full prompt text
  * @param {Object} options - Generation options
  * @param {string} userId - User ID (required for credit deduction)
@@ -565,13 +534,6 @@ export const generateImage = async (provider, prompt, options = {}, userId = nul
         break;
       case PROVIDERS.SDXL:
         backendResponse = await generateWithSDXL(prompt, options, userId);
-        break;
-      case PROVIDERS.DALLE3:
-        backendResponse = await generateWithDALLE3(prompt, options, userId);
-        break;
-      case PROVIDERS.NANOBANANA:
-        // Nano Banana Pro uses backend API
-        backendResponse = await generateWithNanoBanana(prompt, options, userId);
         break;
       default:
         throw new Error(`Unsupported provider: ${provider}`);
@@ -720,9 +682,6 @@ export const checkProviderAvailability = async (provider) => {
       availabilityCache = {
         [PROVIDERS.FLUX]: health.replicate === true,
         [PROVIDERS.SDXL]: health.replicate === true,
-        [PROVIDERS.DALLE3]: health.openai === true,
-        [PROVIDERS.INSTANTID]: health.replicate === true,
-        [PROVIDERS.TRYON]: health.replicate === true,
       };
       availabilityCacheTime = now;
       return availabilityCache[provider] || false;

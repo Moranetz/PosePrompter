@@ -35,7 +35,6 @@ The backend API server (`server/` directory) requires additional environment var
 | `STRIPE_SECRET_KEY` | Stripe secret key | `sk_test_xxxxxxxxxxxxx` | Yes (for payments) |
 | `STRIPE_WEBHOOK_SECRET` | Stripe webhook signing secret | `whsec_xxxxxxxxxxxxx` | Yes (for webhooks) |
 | `REPLICATE_API_TOKEN` | Replicate API token | `r8_xxxxxxxxxxxxx` | Yes (for image generation) |
-| `OPENAI_API_KEY` | OpenAI API key | `sk-xxxxxxxxxxxxx` | Yes (for DALL-E 3) |
 | `FIREBASE_SERVICE_ACCOUNT` | Firebase Admin service account JSON (stringified) | `{"type":"service_account",...}` | Yes (or use individual vars below) |
 | `FIREBASE_PROJECT_ID` | Firebase project ID | `your-project-id` | Yes (if not using FIREBASE_SERVICE_ACCOUNT) |
 | `FIREBASE_CLIENT_EMAIL` | Firebase service account email | `firebase-adminsdk@...` | Yes (if not using FIREBASE_SERVICE_ACCOUNT) |
@@ -204,7 +203,6 @@ STRIPE_WEBHOOK_SECRET=whsec_xxxxxxxxxxxxx
 
 # AI Image Generation APIs
 REPLICATE_API_TOKEN=r8_xxxxxxxxxxxxx
-OPENAI_API_KEY=sk-xxxxxxxxxxxxx
 
 # Firebase Admin (choose one method)
 # Method 1: Service account JSON (stringified)

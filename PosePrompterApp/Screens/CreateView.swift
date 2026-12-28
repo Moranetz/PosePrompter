@@ -585,7 +585,6 @@ enum AIModel: String, CaseIterable, Identifiable {
     case fluxPro = "flux_pro"
     case nanoBanana = "nano_banana"
     case sdxl = "sdxl"
-    case dalle3 = "dalle3"
 
     var id: String { rawValue }
 
@@ -594,7 +593,6 @@ enum AIModel: String, CaseIterable, Identifiable {
         case .fluxPro: return "Flux Pro"
         case .nanoBanana: return "Nano Banana"
         case .sdxl: return "SDXL"
-        case .dalle3: return "DALL-E 3"
         }
     }
 
@@ -603,7 +601,6 @@ enum AIModel: String, CaseIterable, Identifiable {
         case .fluxPro: return "bolt.fill"
         case .nanoBanana: return "sparkles"
         case .sdxl: return "photo"
-        case .dalle3: return "wand.and.rays"
         }
     }
 
@@ -612,7 +609,6 @@ enum AIModel: String, CaseIterable, Identifiable {
         case .fluxPro: return 5
         case .nanoBanana: return 5
         case .sdxl: return 4
-        case .dalle3: return 5
         }
     }
 
@@ -621,7 +617,6 @@ enum AIModel: String, CaseIterable, Identifiable {
         case .fluxPro: return 1
         case .nanoBanana: return 1
         case .sdxl: return 1
-        case .dalle3: return 2
         }
     }
 

@@ -82,8 +82,7 @@ export const getErrorMessage = (error) => {
       errorMessage.includes('API not configured') ||
       errorMessage.includes('not configured') ||
       errorMessage.includes('API key') ||
-      errorMessage.includes('REPLICATE_API_TOKEN') ||
-      errorMessage.includes('OPENAI_API_KEY')
+      errorMessage.includes('REPLICATE_API_TOKEN')
     ) {
       return errorMessage || 'AI service API is not configured. Please configure the API keys in the server settings.';
     }

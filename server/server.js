@@ -20,7 +20,6 @@ import Stripe from 'stripe';
 import admin from 'firebase-admin';
 import rateLimit from 'express-rate-limit';
 import Replicate from 'replicate';
-import OpenAI from 'openai';
 
 // Load environment variables
 dotenv.config();
@@ -88,7 +87,6 @@ try {
 
 // Initialize AI clients
 let replicateClient = null;
-let openaiClient = null;
 
 const getReplicateClient = () => {
   if (!replicateClient && process.env.REPLICATE_API_TOKEN) {
@@ -97,15 +95,6 @@ const getReplicateClient = () => {
     });
   }
   return replicateClient;
-};
-
-const getOpenAIClient = () => {
-  if (!openaiClient && process.env.OPENAI_API_KEY) {
-    openaiClient = new OpenAI({
-      apiKey: process.env.OPENAI_API_KEY,
-    });
-  }
-  return openaiClient;
 };
 
 
@@ -248,8 +237,6 @@ const authenticateUser = async (req, res, next) => {
 const CREDIT_COSTS = {
   flux: 10,
   sdxl: 8,
-  dalle3: 12,
-  instantid: 12, // InstantID — face-preserving generation
 };
 
 // Credit packages configuration
@@ -849,10 +836,9 @@ app.post('/api/generate-image', authenticateUser, perUserGenerationLimiter, asyn
       });
     }
 
-    // Calculate total cost based on num_outputs
-    // CRITICAL: Charge per image generated, not per request
+    // One request makes one picture, whatever num_outputs says, so charge for one.
     const baseCost = CREDIT_COSTS[provider];
-    const numOutputs = Math.max(1, Math.min(parseInt(options.num_outputs) || 1, 4)); // Limit to max 4 outputs
+    const numOutputs = 1;
     const totalCost = baseCost * numOutputs;
     
     // Check credits using atomic transaction (prevents race conditions)
@@ -915,10 +901,11 @@ app.post('/api/generate-image', authenticateUser, perUserGenerationLimiter, asyn
       });
     }
     
-    // Validate facePhotoUrl if provided
-    if (facePhotoUrl && (typeof facePhotoUrl !== 'string' || !facePhotoUrl.startsWith('http'))) {
+    // The face models this used to call don't allow commercial use, and credits are sold.
+    // Refuse before charging, so nobody pays for a picture that ignores their photo.
+    if (facePhotoUrl) {
       return res.status(400).json({
-        error: 'Invalid face photo URL',
+        error: "Photos of yourself can't be used here. Remove the photo and try again.",
       });
     }
 
@@ -937,71 +924,20 @@ app.post('/api/generate-image', authenticateUser, perUserGenerationLimiter, asyn
             throw new Error('Replicate API not configured');
           }
 
-          if (facePhotoUrl) {
-            // Face-preserving generation via InstantID
-            console.log('[generate-image] Face photo detected on Flux, using InstantID for face preservation');
-            const instantIdOutput = await replicate.run(
-              'zsxkib/instant-id',
-              {
-                input: {
-                  image: facePhotoUrl,
-                  prompt: `professional photo, ${finalPrompt}, high quality, detailed, sharp focus`,
-                  negative_prompt: NOT_MINORS + ', blurry, low quality, distorted face, deformed, ugly, bad anatomy, bad proportions, extra limbs, disfigured',
-                  ip_adapter_scale: 0.8,
-                  controlnet_conditioning_scale: 0.8,
-                  num_inference_steps: 30,
-                  guidance_scale: 5,
-                  seed: options.seed || Math.floor(Math.random() * 2147483647),
-                }
-              }
-            );
-            imageUrl = Array.isArray(instantIdOutput) ? instantIdOutput[0] : instantIdOutput;
-          } else {
-            // Regular Flux 1.1 Pro generation (latest)
-            const fluxOutput = await replicate.run(
-              'black-forest-labs/flux-1.1-pro',
-              {
-                input: {
-                  prompt: finalPrompt,
-                  width: options.width || 1024,
-                  height: options.height || 1024,
-                  prompt_upsampling: true,
-                }
-              }
-            );
-            // Flux 1.1 Pro returns a single URL string
-            imageUrl = typeof fluxOutput === 'string' ? fluxOutput : (Array.isArray(fluxOutput) ? fluxOutput[0] : fluxOutput);
-          }
-          break;
-        }
-
-        case 'instantid': {
-          // Dedicated InstantID provider — face-preserving generation
-          const replicateInstant = getReplicateClient();
-          if (!replicateInstant) {
-            throw new Error('Replicate API not configured');
-          }
-          if (!facePhotoUrl) {
-            throw new Error('InstantID requires a face photo. Please upload a face photo first.');
-          }
-
-          console.log('[generate-image] InstantID generation with face preservation');
-          const instantOutput = await replicateInstant.run(
-            'zsxkib/instant-id',
+          // Regular Flux 1.1 Pro generation (latest)
+          const fluxOutput = await replicate.run(
+            'black-forest-labs/flux-1.1-pro',
             {
               input: {
-                image: facePhotoUrl,
-                prompt: `professional photo, ${finalPrompt}, high quality, detailed, sharp focus`,
-                negative_prompt: NOT_MINORS + ', blurry, low quality, distorted face, deformed, ugly, bad anatomy, bad proportions, extra limbs, disfigured',
-                ip_adapter_scale: options.face_strength || 0.8,
-                controlnet_conditioning_scale: options.pose_strength || 0.8,
-                num_inference_steps: options.steps || 30,
-                guidance_scale: options.guidance || 5,
-                seed: options.seed || Math.floor(Math.random() * 2147483647),
+                prompt: finalPrompt,
+                width: options.width || 1024,
+                height: options.height || 1024,
+                prompt_upsampling: true,
               }
             }
           );
-          imageUrl = Array.isArray(instantOutput) ? instantOutput[0] : instantOutput;
+          // Flux 1.1 Pro returns a single URL string
+          imageUrl = typeof fluxOutput === 'string' ? fluxOutput : (Array.isArray(fluxOutput) ? fluxOutput[0] : fluxOutput);
           break;
         }
 
@@ -1011,58 +947,19 @@ app.post('/api/generate-image', authenticateUser, perUserGenerationLimiter, asyn
             throw new Error('Replicate API not configured');
           }
 
-          if (facePhotoUrl) {
-            // SDXL with face photo: use IP-Adapter FaceID
-            console.log('[generate-image] SDXL with face photo, using IP-Adapter FaceID');
-            const faceIdOutput = await replicateSDXL.run(
-              'lucataco/ip-adapter-faceid',
-              {
-                input: {
-                  image: facePhotoUrl,
-                  prompt: finalPrompt,
-                  negative_prompt: NOT_MINORS + ', blurry, low quality, distorted face, deformed, ugly, bad anatomy',
-                  num_inference_steps: 30,
-                  guidance_scale: 7.5,
-                }
+          const sdxlOutput = await replicateSDXL.run(
+            'stability-ai/sdxl:39ed52f2a78e934b3ba6e2a89f5b1c712de7dfea535525255b1aa35c5565e08b',
+            {
+              input: {
+                prompt: finalPrompt,
+                negative_prompt: NOT_MINORS + ', blurry, low quality, distorted, deformed',
+                width: options.width || 1024,
+                height: options.height || 1024,
+                num_outputs: 1,
               }
-            );
-            imageUrl = Array.isArray(faceIdOutput) ? faceIdOutput[0] : faceIdOutput;
-          } else {
-            const sdxlOutput = await replicateSDXL.run(
-              'stability-ai/sdxl:39ed52f2a78e934b3ba6e2a89f5b1c712de7dfea535525255b1aa35c5565e08b',
-              {
-                input: {
-                  prompt: finalPrompt,
-                  negative_prompt: NOT_MINORS + ', blurry, low quality, distorted, deformed',
-                  width: options.width || 1024,
-                  height: options.height || 1024,
-                  num_outputs: 1,
-                }
-              }
-            );
-            imageUrl = Array.isArray(sdxlOutput) ? sdxlOutput[0] : sdxlOutput;
-          }
-          break;
-        }
-
-        case 'dalle3': {
-          const openai = getOpenAIClient();
-          if (!openai) {
-            throw new Error('OpenAI API not configured');
-          }
-
-          if (facePhotoUrl) {
-            console.log('[generate-image] DALL-E 3 does not support face photos, generating from prompt only');
-          }
-
-          const dalleResponse = await openai.images.generate({
-            model: 'dall-e-3',
-            prompt: finalPrompt,
-            size: options.size || '1024x1024',
-            quality: options.quality || 'hd',
-            n: 1,
-          });
-          imageUrl = dalleResponse.data[0]?.url;
+            }
+          );
+          imageUrl = Array.isArray(sdxlOutput) ? sdxlOutput[0] : sdxlOutput;
           break;
         }
 
@@ -1531,7 +1428,6 @@ app.get('/api/health', (req, res) => {
     stripe: !!stripe,
     firebase: !!db,
     replicate: !!getReplicateClient(),
-    openai: !!getOpenAIClient(),
   });
 });
 

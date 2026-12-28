@@ -46,14 +46,10 @@ async function checkHealth() {
       log(`Stripe: ${checkmark(health.stripe)}`);
       log(`Firebase: ${checkmark(health.firebase)}`);
       log(`Replicate: ${checkmark(health.replicate)}`);
-      log(`OpenAI: ${checkmark(health.openai)}`);
       log(`Gemini: ${checkmark(health.gemini)}`);
       
       if (!health.replicate) {
         log('  ⚠ Replicate API not configured - Flux and SDXL will not work', 'yellow');
-      }
-      if (!health.openai) {
-        log('  ⚠ OpenAI API not configured - DALL-E 3 will not work', 'yellow');
       }
       if (!health.gemini) {
         log('  ⚠ Gemini API not configured - NanoBanana will not work', 'yellow');
@@ -77,7 +73,6 @@ function checkEnvironmentVariables() {
   
   const required = {
     'REPLICATE_API_TOKEN': 'Required for Flux and SDXL',
-    'OPENAI_API_KEY': 'Required for DALL-E 3',
     'GOOGLE_GEMINI_API_KEY': 'Required for NanoBanana',
     'STRIPE_SECRET_KEY': 'Required for payments',
     'FIREBASE_SERVICE_ACCOUNT': 'Required for Firebase Admin (or use individual vars)',
@@ -127,12 +122,6 @@ function checkApiKeyFormats() {
       pattern: /^r8_/,
       name: 'Replicate',
       example: 'r8_xxxxxxxxxxxxx',
-    },
-    {
-      key: 'OPENAI_API_KEY',
-      pattern: /^sk-/,
-      name: 'OpenAI',
-      example: 'sk-xxxxxxxxxxxxx',
     },
     {
       key: 'GOOGLE_GEMINI_API_KEY',
@@ -221,7 +210,6 @@ function generateReport(health, envVars, apiKeys, firebase) {
     issues.push('Backend server is not accessible');
   } else {
     if (!health.replicate) warnings.push('Replicate API not configured (Flux, SDXL unavailable)');
-    if (!health.openai) warnings.push('OpenAI API not configured (DALL-E 3 unavailable)');
     if (!health.gemini) warnings.push('Gemini API not configured (NanoBanana unavailable)');
     if (!health.firebase) issues.push('Firebase Admin not initialized');
   }

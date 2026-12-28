@@ -2242,7 +2242,7 @@ const PhotoElementRandomizer = () => {
                   }}
                 >
                   <span className="app-sidebar-item-dot" />
-                  <span className="app-sidebar-item-label">Upload Face Photo</span>
+                  <span className="app-sidebar-item-label">Your Photos</span>
                 </button>
               </nav>
             )}

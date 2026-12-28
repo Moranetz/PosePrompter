@@ -26,7 +26,6 @@ Backend API server for handling Stripe payments, credit balance updates, and AI 
 
 5. **Get AI API Keys:**
    - **Replicate:** Go to https://replicate.com/account/api-tokens
-   - **OpenAI:** Go to https://platform.openai.com/api-keys
 
 6. **Configure Firebase Admin:**
    - Go to Firebase Console → Project Settings → Service Accounts
@@ -46,7 +45,6 @@ STRIPE_WEBHOOK_SECRET=whsec_xxxxxxxxxxxxx
 
 # AI Image Generation APIs
 REPLICATE_API_TOKEN=r8_xxxxxxxxxxxxx
-OPENAI_API_KEY=sk-xxxxxxxxxxxxx
 
 # Firebase Admin (choose one method)
 # Method 1: Service account JSON (stringified)
@@ -141,8 +139,7 @@ Generates an image using the specified AI provider.
   "prompt": "A beautiful sunset over mountains",
   "options": {
     "width": 1024,
-    "height": 1024,
-    "num_outputs": 1
+    "height": 1024
   }
 }
 ```
@@ -150,7 +147,6 @@ Generates an image using the specified AI provider.
 **Providers:**
 - `flux` - Flux Pro (10 credits)
 - `sdxl` - Stable Diffusion XL (8 credits)
-- `dalle3` - DALL-E 3 (12 credits)
 
 **Response (Success):**
 ```json
@@ -255,8 +251,7 @@ Health check endpoint.
   "timestamp": "2024-01-01T00:00:00.000Z",
   "stripe": true,
   "firebase": true,
-  "replicate": true,
-  "openai": true
+  "replicate": true
 }
 ```
 
@@ -295,7 +290,6 @@ Health check endpoint.
 |----------|-------------|
 | Flux Pro | 10 |
 | SDXL | 8 |
-| DALL-E 3 | 12 |
 
 ## Credit Packages
 
@@ -336,7 +330,7 @@ Deploy this server to:
 - Check Firebase project ID matches
 
 ### Image Generation Fails
-- Verify API keys are set correctly (`REPLICATE_API_TOKEN`, `OPENAI_API_KEY`)
+- Verify API keys are set correctly (`REPLICATE_API_TOKEN`)
 - Check API quotas and billing
 - Review error logs for specific error messages
 
