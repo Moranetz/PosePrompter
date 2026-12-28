@@ -10,6 +10,8 @@
  */
 
 import { paymentKey } from './paymentKey.js';
+import { randomUUID } from 'node:crypto';
+import { deleteAccount, closedAccountId } from './deleteAccount.js';
 import { ADULTS_ONLY, NOT_MINORS, mixesMinorsWithSexual } from './adultsOnly.js';
 import express from 'express';
 import cors from 'cors';
@@ -37,6 +39,9 @@ if (process.env.STRIPE_SECRET_KEY) {
   console.warn('STRIPE_SECRET_KEY not set — payment endpoints disabled');
 }
 
+// Without a bucket name, every save of a generated image fails.
+const STORAGE_BUCKET = process.env.FIREBASE_STORAGE_BUCKET || 'pose-prompter.firebasestorage.app';
+
 // Initialize Firebase Admin
 let db;
 let auth;
@@ -50,6 +55,7 @@ try {
       jsonString = jsonString.replace(/\\"/g, '"').replace(/\\n/g, '\n').replace(/\\\\/g, '\\');
       const serviceAccount = JSON.parse(jsonString);
       admin.initializeApp({
+        storageBucket: STORAGE_BUCKET,
         credential: admin.credential.cert(serviceAccount),
       });
     } catch (parseError) {
@@ -61,6 +67,7 @@ try {
   } else if (process.env.FIREBASE_PROJECT_ID) {
     // If using individual environment variables
     admin.initializeApp({
+      storageBucket: STORAGE_BUCKET,
       credential: admin.credential.cert({
         projectId: process.env.FIREBASE_PROJECT_ID,
         clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
@@ -69,7 +76,7 @@ try {
     });
   } else {
     console.warn('Firebase Admin not initialized - using default credentials or service account file');
-    admin.initializeApp();
+    admin.initializeApp({ storageBucket: STORAGE_BUCKET });
   }
   db = admin.firestore();
   auth = admin.auth();
@@ -500,6 +507,10 @@ const sanitizeErrorMessage = (error) => {
   return sanitized;
 };
 
+// A link that works only for someone who has it. The file itself stays private.
+const tokenDownloadURL = (bucket, fileName, token) =>
+  `https://firebasestorage.googleapis.com/v0/b/${bucket.name}/o/${encodeURIComponent(fileName)}?alt=media&token=${token}`;
+
 // Helper function to upload image to Firebase Storage
 const uploadImageToStorage = async (userId, imageUrl, imageId) => {
   if (!db) throw new Error('Firebase Admin not initialized');
@@ -532,33 +543,14 @@ const uploadImageToStorage = async (userId, imageUrl, imageId) => {
       const mimeMatch = imageUrl.match(/data:image\/([^;]+)/);
       const contentType = mimeMatch ? `image/${mimeMatch[1]}` : 'image/png';
       
+      const token = randomUUID();
       await file.save(buffer, {
         metadata: {
           contentType: contentType,
+          metadata: { firebaseStorageDownloadTokens: token },
         },
       });
-      
-      // Make file public with error handling
-      try {
-        await file.makePublic();
-      } catch (publicError) {
-        console.error('[uploadImageToStorage] Failed to make public:', publicError);
-        // Try alternative: set metadata directly
-        try {
-          await file.setMetadata({ metadata: { public: 'true' } });
-        } catch (metaError) {
-          console.error('[uploadImageToStorage] Failed to set public metadata:', metaError);
-          throw new Error('Failed to make image publicly accessible');
-        }
-      }
-      
-      // Verify file exists
-      const [exists] = await file.exists();
-      if (!exists) {
-        throw new Error('File upload verification failed - file does not exist');
-      }
-      
-      return `https://storage.googleapis.com/${bucket.name}/${fileName}`;
+      return tokenDownloadURL(bucket, fileName, token);
     }
     
     // Validate URL format for HTTP/HTTPS URLs
@@ -607,33 +599,14 @@ const uploadImageToStorage = async (userId, imageUrl, imageId) => {
       const fileName = `users/${userId}/generations/${imageId}.png`;
       const file = bucket.file(fileName);
       
+      const token = randomUUID();
       await file.save(Buffer.from(buffer), {
         metadata: {
           contentType: contentType || 'image/png',
+          metadata: { firebaseStorageDownloadTokens: token },
         },
       });
-      
-      // Make file public with error handling
-      try {
-        await file.makePublic();
-      } catch (publicError) {
-        console.error('[uploadImageToStorage] Failed to make public:', publicError);
-        // Try alternative: set metadata directly
-        try {
-          await file.setMetadata({ metadata: { public: 'true' } });
-        } catch (metaError) {
-          console.error('[uploadImageToStorage] Failed to set public metadata:', metaError);
-          throw new Error('Failed to make image publicly accessible');
-        }
-      }
-      
-      // Verify file exists
-      const [exists] = await file.exists();
-      if (!exists) {
-        throw new Error('File upload verification failed - file does not exist');
-      }
-      
-      return `https://storage.googleapis.com/${bucket.name}/${fileName}`;
+      return tokenDownloadURL(bucket, fileName, token);
     } catch (fetchError) {
       clearTimeout(timeoutId);
       if (fetchError.name === 'AbortError') {
@@ -1462,9 +1435,11 @@ app.post('/api/reward-rating', authenticateUser, async (req, res) => {
       const userDoc = await transaction.get(userRef);
       // Kept apart from the profile so deleting an account and starting again can't earn it twice.
       const rewardDoc = await transaction.get(rewardRef);
+      // Someone who deleted their account and came back has had this already.
+      const closed = req.user.email && (await transaction.get(db.collection('closedAccounts').doc(closedAccountId(req.user.email)))).exists;
       const userData = userDoc.exists ? userDoc.data() : {};
       const current = Math.floor(Math.max(0, Number(userData.gems ?? userData.credits ?? 0) || 0));
-      if (rewardDoc.exists || userData.hasRatedApp === true) return { rewarded: false, newBalance: current };
+      if (rewardDoc.exists || closed || userData.hasRatedApp === true) return { rewarded: false, newBalance: current };
 
       const now = admin.firestore.FieldValue.serverTimestamp();
       transaction.set(userRef, {
@@ -1513,6 +1488,28 @@ app.post('/api/reward-rating', authenticateUser, async (req, res) => {
       error: 'Failed to reward credits for rating',
       message: sanitizeErrorMessage(error),
     });
+  }
+});
+
+/**
+ * POST /api/delete-account
+ * Deletes the signed-in person's account. The ID comes from their sign-in, never from the request.
+ */
+app.post('/api/delete-account', authenticateUser, async (req, res) => {
+  if (req.body?.confirm !== 'DELETE') return res.status(400).json({ error: 'Type DELETE to confirm' });
+  try {
+    await deleteAccount({
+      db,
+      bucket: admin.storage().bucket(),
+      auth,
+      uid: req.user.uid,
+      email: req.user.email,
+      now: admin.firestore.FieldValue.serverTimestamp(),
+    });
+    res.json({ success: true });
+  } catch (error) {
+    console.error('[delete-account] Error:', error);
+    res.status(500).json({ error: 'The account was not fully deleted. Try again.' });
   }
 });
 

@@ -4,6 +4,7 @@ import { useAuth } from '../contexts/UserContext';
 import { resetUserAccountData, getUserProfile } from '../firestoreService';
 import AuthModal from './AuthModal';
 import CreditBalance from './CreditBalance';
+import DeleteAccount from './DeleteAccount';
 
 const Header = ({ onOpenVisibilitySettings, onCyclePreset, activePresetIndex, presetCount, activePresetTitle, activePresetSetsLabel }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -645,6 +646,7 @@ const Header = ({ onOpenVisibilitySettings, onCyclePreset, activePresetIndex, pr
                     >
                       {isRestarting ? 'Restarting…' : 'Restart account'}
                     </button>
+                    <DeleteAccount />
                   </div>
                 </div>
               )}
@@ -912,6 +914,7 @@ const Header = ({ onOpenVisibilitySettings, onCyclePreset, activePresetIndex, pr
                 >
                   {isRestarting ? 'Restarting…' : 'Restart account'}
                 </button>
+                <DeleteAccount />
               </div>
             )}
           </div>

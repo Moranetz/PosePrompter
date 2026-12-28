@@ -14,6 +14,8 @@ services:
         value: 3001
       - key: CLIENT_URL
         value: https://pose-prompter.web.app
+      - key: FIREBASE_STORAGE_BUCKET
+        value: pose-prompter.firebasestorage.app
       - key: STRIPE_SECRET_KEY
         sync: false
       - key: FIREBASE_SERVICE_ACCOUNT

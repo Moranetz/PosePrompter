@@ -143,7 +143,7 @@ const PrivacyPolicy = () => {
             <li>Opt-out of certain data collection (where applicable)</li>
           </ul>
           <p style={{ marginBottom: '12px' }}>
-            To exercise these rights, please contact us through the Service.
+            You can delete your account from the account menu. That removes your photos, generated images, saved setups, packages and profile. We keep payment records, and a scrambled version of your email address so the same free credits can&apos;t be claimed twice. For anything else, please contact us through the Service.
           </p>
         </section>
 
