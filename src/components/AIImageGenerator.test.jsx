@@ -6,6 +6,7 @@ const generateImage = vi.hoisted(() => vi.fn());
 vi.mock('../utils/imageGenerationService', () => ({
   generateImage,
   PROVIDERS: { FLUX: 'flux', SDXL: 'sdxl' },
+  CREDIT_COSTS: { flux: 10, sdxl: 8 },
   checkCredits: async () => ({ hasCredits: true, requiredCredits: 10, remainingCredits: 100 }),
   isProviderAvailable: () => true,
 }));
