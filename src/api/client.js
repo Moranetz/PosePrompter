@@ -20,6 +20,10 @@ const API_BASE_URL = getApiUrl();
 // Default timeout for requests (30 seconds)
 const DEFAULT_TIMEOUT = 30000;
 
+// Pictures can take longer than that. Asking again would charge for a second one, so callers
+// send this with retry off.
+export const IMAGE_TIMEOUT = 120000;
+
 // Retry configuration
 const RETRY_CONFIG = {
   maxRetries: 3,

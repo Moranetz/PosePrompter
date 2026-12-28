@@ -316,14 +316,14 @@ const generateViaBackend = async (provider, prompt, options = {}, userId = null)
     logger.log(`[imageGenerationService] Generating with ${provider} via backend...`);
     
     // Use centralized API client
-    const apiClient = (await import('../api/client.js')).default;
+    const { default: apiClient, IMAGE_TIMEOUT } = await import('../api/client.js');
     
     // Call backend API using centralized client
     const response = await apiClient.post('/generate-image', {
       provider: provider,
       prompt: prompt,
       options: options,
-    });
+    }, { timeout: IMAGE_TIMEOUT, retry: false });
 
     const data = response.data;
     

@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { X, Share2, Edit2, Trash2, Loader2, Download, Plus, Star, Heart } from 'lucide-react';
 import useUndoRedo from './hooks/useUndoRedo';
+import { readWorkingPrompt, saveWorkingPrompt } from './utils/workingPrompt';
 import usePromptHistory from './hooks/usePromptHistory';
 import PromptHistory from './components/PromptHistory';
 import { doc, getDoc, setDoc, updateDoc, collection, query, where, getDocs, deleteDoc, Timestamp } from 'firebase/firestore';
@@ -183,7 +184,8 @@ const PhotoElementRandomizer = () => {
     return defaults;
   };
 
-  const [selections, setSelections, { undo: undoSelection, redo: redoSelection, canUndo, canRedo }] = useUndoRedo({});
+  const [workingPrompt] = useState(readWorkingPrompt);
+  const [selections, setSelections, { undo: undoSelection, redo: redoSelection, canUndo, canRedo }] = useUndoRedo(workingPrompt.selections || {});
   const promptHistory = usePromptHistory();
   const [historyPanelOpen, setHistoryPanelOpen] = useState(false);
   const [activePresetIndex, setActivePresetIndex] = useState(-1);
@@ -193,14 +195,19 @@ const PhotoElementRandomizer = () => {
     localStorage.removeItem('currentPrompt');
   }, []);
 
-  const [lockedCategories, setLockedCategories] = useState({});
+  const [lockedCategories, setLockedCategories] = useState(workingPrompt.lockedCategories || {});
   const [includedCategories, setIncludedCategories] = useState(() => {
     const initial = {};
     Object.keys(categories).forEach(key => {
       initial[key] = true;
     });
-    return initial;
+    return { ...initial, ...workingPrompt.includedCategories };
   });
+
+  useEffect(() => {
+    saveWorkingPrompt({ selections, lockedCategories, includedCategories });
+  }, [selections, lockedCategories, includedCategories]);
+
   const [copied, setCopied] = useState(false);
   const [activeCategory, setActiveCategory] = useState('Aesthetic');
   const [expandedGroup, setExpandedGroup] = useState(2); // Start with "Aesthetic & Style"
@@ -481,8 +488,7 @@ const PhotoElementRandomizer = () => {
           setUserHiddenOptions({});
           setUserFavorites({});
           
-          // Start with empty selections for new account - no default prompt
-          setSelections({});
+          // A prompt built before signing up stays on screen.
         }
       } catch (error) {
         console.error('Error loading user data:', error);
@@ -1676,9 +1682,10 @@ const PhotoElementRandomizer = () => {
         description: saveFormData.description.trim() || '',
         tags: saveFormData.tags.split(',').map(t => t.trim()).filter(t => t),
         isPublic: saveFormData.isPublic,
-        selections: { ...selections },
-        lockedCategories: { ...lockedCategories },
-        includedCategories: { ...includedCategories },
+        // Editing changes a saved set's name and details. What is on screen may be another prompt.
+        selections: { ...(editingSet?.selections ?? selections) },
+        lockedCategories: { ...(editingSet?.lockedCategories ?? lockedCategories) },
+        includedCategories: { ...(editingSet?.includedCategories ?? includedCategories) },
         createdAt: editingSet?.createdAt || Timestamp.now(),
         updatedAt: Timestamp.now()
       };

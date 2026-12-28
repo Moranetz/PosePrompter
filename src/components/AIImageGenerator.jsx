@@ -18,6 +18,7 @@ import { useAuth } from '../contexts/UserContext';
 import { generateImage, PROVIDERS, checkCredits, isProviderAvailable } from '../utils/imageGenerationService';
 import { getErrorMessage } from '../utils/errorHandler';
 import { logger } from '../utils/logger';
+import apiClient from '../api/client';
 import Header from './Header';
 import RateAppModal from './RateAppModal';
 import { TOUCH_TARGETS, PROGRESS, getProgressPercent, SPACING, TYPOGRAPHY, PATTERNS } from '../config/uxDesignSystem';
@@ -72,6 +73,23 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
   const retryTimerRef = useRef(null);
   const [successMessage, setSuccessMessage] = useState('');
   const [generationHistory, setGenerationHistory] = useState([]);
+
+  // Pictures already paid for, including any that finished after the page gave up waiting.
+  useEffect(() => {
+    if (!user?.uid) return undefined;
+    let stale = false;
+    apiClient.get('/generation-history', { limit: 20 })
+      .then(({ data }) => {
+        if (stale) return;
+        const earlier = (data.generations || []).filter(item => item.imageUrl && item.prompt);
+        setGenerationHistory(prev => [
+          ...prev,
+          ...earlier.filter(item => !prev.some(shown => shown.imageUrl === item.imageUrl)),
+        ].slice(0, 20));
+      })
+      .catch(err => logger.error('[AIImageGenerator] Could not load earlier pictures:', err));
+    return () => { stale = true; };
+  }, [user?.uid]);
   const [modelDropdownOpen, setModelDropdownOpen] = useState(false);
   const [numVariations, setNumVariations] = useState(1);
   const [generatedImages, setGeneratedImages] = useState([]);

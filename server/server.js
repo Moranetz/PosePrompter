@@ -128,9 +128,9 @@ app.use((req, res, next) => {
   urlencodedParser(req, res, next);
 });
 
-// Request timeout middleware (30 seconds for image generation, 10 seconds for others)
+// Request timeout middleware (2 minutes for image generation, 10 seconds for others)
 app.use((req, res, next) => {
-  const timeout = req.path.includes('/generate-image') ? 30000 : 10000;
+  const timeout = req.path.includes('/generate-image') ? 120000 : 10000;
   req.setTimeout(timeout, () => {
     if (!res.headersSent) {
       res.status(408).json({ error: 'Request timeout' });

@@ -7,7 +7,7 @@
 
 import { useState, useCallback } from 'react';
 import { logger } from '../utils/logger.js';
-import apiClient from '../api/client.js';
+import apiClient, { IMAGE_TIMEOUT } from '../api/client.js';
 import { useAuth } from '../contexts/UserContext.jsx';
 import { trackEvent } from '../posthog.js';
 
@@ -51,7 +51,7 @@ export function useImageGeneration() {
         numVariations,
         ...advancedOptions,
         facePhotoUrl,
-      });
+      }, { timeout: IMAGE_TIMEOUT, retry: false });
 
       const { imageUrl, images, cost, newBalance } = response.data;
 
@@ -94,7 +94,7 @@ export function useImageGeneration() {
       logger.error('[useImageGeneration] Error:', err);
 
       trackEvent('image_generation_failed', {
-        model,
+        model: params?.model ?? 'flux',
         error: errorMessage,
       });
 

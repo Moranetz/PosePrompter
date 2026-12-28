@@ -17,6 +17,7 @@ import { loadStripe } from '@stripe/stripe-js';
 import { X, Gem, Loader2, Check, AlertCircle } from 'lucide-react';
 import { useAuth } from '../contexts/UserContext';
 import { getUserProfile } from '../firestoreService';
+import apiClient from '../api/client';
 import { getErrorMessage } from '../utils/errorHandler';
 import Confetti from './Animations/Confetti';
 import { TOUCH_TARGETS, SPACING, TYPOGRAPHY, PATTERNS } from '../config/uxDesignSystem';
@@ -44,6 +45,7 @@ const PaymentForm = ({ selectedPackage, clientSecret, paymentIntentId, onSuccess
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
   const [newCredits, setNewCredits] = useState(null);
+  const [creditsDelayed, setCreditsDelayed] = useState(false);
   const timeoutRef = React.useRef(null);
 
   // Play purchase sound when payment succeeds
@@ -100,8 +102,6 @@ const PaymentForm = ({ selectedPackage, clientSecret, paymentIntentId, onSuccess
         throw new Error('Payment confirmation failed');
       }
 
-      // If payment succeeded, webhook will handle credit addition
-      // We just show success and refresh credits after a delay
       if (paymentIntent.status === 'succeeded') {
         // Play success sound ONLY on successful payment
         playPurchaseSound();
@@ -114,100 +114,23 @@ const PaymentForm = ({ selectedPackage, clientSecret, paymentIntentId, onSuccess
           onShowConfetti();
         }
         
-        // Calculate expected new balance (old + package credits)
-        // CRITICAL: Ensure we use the correct oldCredits value and add the full package credits
-        const previousBalance = oldCredits !== null ? oldCredits : 0;
-        const creditsToAdd = selectedPackage.credits || 0;
-        const expectedNewBalance = previousBalance + creditsToAdd;
-        
-        // Validate calculation
-        if (isNaN(expectedNewBalance) || expectedNewBalance < previousBalance) {
-          console.error('[BuyCreditsModal] Invalid credit calculation:', {
-            previousBalance,
-            creditsToAdd,
-            expectedNewBalance,
-          });
+        // The server checks the payment with Stripe and adds the credits once, whichever of this
+        // and Stripe's own message gets there first. Only its answer is shown as the balance.
+        let creditBalance = null;
+        try {
+          const { data } = await apiClient.post('/confirm-payment', { paymentIntentId: paymentIntent.id });
+          creditBalance = data.creditBalance ?? null;
+        } catch (err) {
+          console.error('[BuyCreditsModal] Paid, but the credits are not confirmed yet:', err);
         }
-        
-        console.log('[BuyCreditsModal] Credit calculation:', {
-          previousBalance,
-          creditsToAdd,
-          expectedNewBalance,
-          packageId: selectedPackage.id,
-        });
-        
-        setNewCredits(expectedNewBalance);
-        
-        // Dispatch event immediately with expected balance so Header can update
-        window.dispatchEvent(new CustomEvent('creditsUpdated', {
-          detail: { credits: expectedNewBalance }
-        }));
-        
-        // Fetch actual balance in background (non-blocking, after webhook processes)
-        // Use multiple retries to ensure we get the updated balance after webhook processes
-        let retryCount = 0;
-        const maxRetries = 5;
-        const fetchActualBalance = async () => {
-          try {
-            if (user?.uid) {
-              const profile = await getUserProfile(user.uid);
-              const actualCredits = profile?.gems || profile?.credits || 0;
-              
-              // Validate that actual balance matches or exceeds expected
-              if (actualCredits >= expectedNewBalance) {
-                // Update with actual balance from server (should match or exceed expected)
-                setNewCredits(actualCredits);
-                console.log('[BuyCreditsModal] Balance updated from server:', {
-                  expected: expectedNewBalance,
-                  actual: actualCredits,
-                  match: actualCredits === expectedNewBalance,
-                });
-                
-                // Dispatch event to notify other components (like Header) of credit update
-                window.dispatchEvent(new CustomEvent('creditsUpdated', {
-                  detail: { credits: actualCredits }
-                }));
-              } else if (retryCount < maxRetries) {
-                // Balance not updated yet, retry after delay
-                retryCount++;
-                console.log(`[BuyCreditsModal] Balance not updated yet (attempt ${retryCount}/${maxRetries}), retrying...`, {
-                  expected: expectedNewBalance,
-                  actual: actualCredits,
-                });
-                setTimeout(fetchActualBalance, 1000);
-              } else {
-                // Max retries reached, use expected balance
-                console.warn('[BuyCreditsModal] Max retries reached, using expected balance:', expectedNewBalance);
-                setNewCredits(expectedNewBalance);
-                
-                // Dispatch event with expected balance
-                window.dispatchEvent(new CustomEvent('creditsUpdated', {
-                  detail: { credits: expectedNewBalance }
-                }));
-              }
-            }
-          } catch (err) {
-            console.error('[BuyCreditsModal] Error fetching updated credits:', err);
-            // Keep the calculated balance if fetch fails
-            if (retryCount < maxRetries) {
-              retryCount++;
-              setTimeout(fetchActualBalance, 1000);
-            }
-          }
-        };
-        
-        // Start fetching after initial delay to allow webhook to process
-        setTimeout(fetchActualBalance, 2000);
-
-        // Call success callback after a delay to allow webhook to process
-        // Don't auto-close - let user close by clicking outside
-        timeoutRef.current = setTimeout(() => {
-          // Webhook handles credit addition, so we just refresh the balance
-          if (onSuccess) {
-            onSuccess({ creditBalance: newCredits || null }); // Let parent component refresh
-          }
-          // Modal stays open until user clicks outside
-        }, 1500);
+        if (creditBalance === null) {
+          setCreditsDelayed(true);
+        } else {
+          setNewCredits(creditBalance);
+          window.dispatchEvent(new CustomEvent('creditsUpdated', { detail: { credits: creditBalance } }));
+        }
+        // The window stays open until they close it.
+        if (onSuccess) onSuccess({ creditBalance });
       } else {
         // Payment did not succeed - don't play sound
         throw new Error(`Payment status: ${paymentIntent.status}. Payment was not successful.`);
@@ -324,6 +247,11 @@ const PaymentForm = ({ selectedPackage, clientSecret, paymentIntentId, onSuccess
           >
             Payment Successful!
           </h3>
+          {creditsDelayed && (
+            <p style={{ fontSize: '14px', color: 'rgba(255, 255, 255, 0.7)', margin: 0 }}>
+              Your credits are on their way. If they aren't here in a few minutes, write to support and don't pay again.
+            </p>
+          )}
           {oldCredits !== null && (
             <div
               style={{
@@ -357,7 +285,7 @@ const PaymentForm = ({ selectedPackage, clientSecret, paymentIntentId, onSuccess
                 }}
               >
                 <span style={{ fontSize: '14px', color: 'rgba(255, 255, 255, 0.6)' }}>
-                  Credits Added:
+                  {creditsDelayed ? 'Credits Bought:' : 'Credits Added:'}
                 </span>
                 <span style={{ fontSize: '16px', fontWeight: '600', color: '#22c55e' }}>
                   +{selectedPackage.credits.toLocaleString()}
@@ -365,24 +293,6 @@ const PaymentForm = ({ selectedPackage, clientSecret, paymentIntentId, onSuccess
                 </span>
               </div>
               {newCredits !== null && (() => {
-                // CRITICAL: Always calculate the expected balance to ensure accuracy
-                // This is a safety check in case newCredits was set incorrectly
-                const previousBalance = oldCredits !== null ? oldCredits : 0;
-                const creditsToAdd = selectedPackage.credits || 0;
-                const calculatedBalance = previousBalance + creditsToAdd;
-                
-                // Use the higher of the two values (calculated or fetched) to ensure we never show less than expected
-                const displayBalance = Math.max(newCredits, calculatedBalance);
-                
-                // Log if there's a discrepancy
-                if (newCredits !== calculatedBalance && newCredits < calculatedBalance) {
-                  console.warn('[BuyCreditsModal] Balance discrepancy detected:', {
-                    calculated: calculatedBalance,
-                    fetched: newCredits,
-                    using: displayBalance,
-                  });
-                }
-                
                 return (
                   <div
                     style={{
@@ -403,7 +313,7 @@ const PaymentForm = ({ selectedPackage, clientSecret, paymentIntentId, onSuccess
                         color: '#fbbf24',
                       }}
                     >
-                      {displayBalance.toLocaleString()} credits
+                      {newCredits.toLocaleString()} credits
                     </span>
                   </div>
                 );

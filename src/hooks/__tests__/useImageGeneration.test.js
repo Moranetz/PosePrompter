@@ -11,6 +11,7 @@ vi.mock('../../api/client.js', () => ({
   default: {
     post: vi.fn(),
   },
+  IMAGE_TIMEOUT: 120000,
 }));
 
 vi.mock('../../contexts/UserContext.jsx', () => ({
