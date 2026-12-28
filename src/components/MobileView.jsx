@@ -106,8 +106,8 @@ const MobileView = ({
   }, [selections]);
 
   // Copy prompt
-  const copyPrompt = () => {
-    navigator.clipboard?.writeText(generatedPrompt);
+  const copyPrompt = async () => {
+    try { await navigator.clipboard.writeText(generatedPrompt); } catch { alert("Couldn't copy. Select the text and copy it by hand."); return; }
     setCopiedFeedback(true);
     setTimeout(() => setCopiedFeedback(false), 1500);
   };

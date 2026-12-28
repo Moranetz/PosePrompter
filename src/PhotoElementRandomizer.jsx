@@ -4512,10 +4512,10 @@ const PhotoElementRandomizer = () => {
       {/* Prompt History Panel */}
       <PromptHistory
         history={promptHistory.history}
-        onSelect={(entry) => {
+        onSelect={async (entry) => {
           // Copy the prompt text from the history entry
           if (entry.prompt) {
-            navigator.clipboard.writeText(entry.prompt).catch(() => {});
+            try { await navigator.clipboard.writeText(entry.prompt); } catch { alert("Couldn't copy. Select the text and copy it by hand."); return; }
             triggerFeedback(FEEDBACK_TYPES.COPY, {
               intensity: 'standard',
               message: 'Prompt copied from history!',
