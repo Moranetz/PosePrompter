@@ -165,7 +165,8 @@ export const updateStreak = async (userId) => {
       const lastDate = new Date(lastActiveDate);
       lastDate.setHours(0, 0, 0, 0);
       
-      const daysDiff = Math.floor((today - lastDate) / (1000 * 60 * 60 * 24));
+      // Rounded: the day the clocks go forward is only 23 hours long.
+      const daysDiff = Math.round((today - lastDate) / (1000 * 60 * 60 * 24));
       
       if (daysDiff === 0) {
         // Same day, maintain streak
