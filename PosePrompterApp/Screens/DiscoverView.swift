@@ -479,7 +479,7 @@ struct DiscoverDetailSheet: View {
                     .font(.headline.weight(.bold))
                     .foregroundStyle(.white)
                 Spacer()
-                Text("\(post.prompt.split(separator: " ").count) words")
+                Text("\(post.prompt.split(whereSeparator: \.isWhitespace).count) words")
                     .font(.caption)
                     .foregroundStyle(.white.opacity(0.35))
             }

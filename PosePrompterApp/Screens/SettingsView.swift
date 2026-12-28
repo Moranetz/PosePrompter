@@ -167,8 +167,8 @@ struct SettingsView: View {
     }
 
     private var promptWordCount: String {
-        let words = state.generatedPrompt.split(separator: " ").count
-        return words == 0 ? "—" : "\(words) words"
+        let words = state.generatedPrompt.split(whereSeparator: \.isWhitespace).count
+        return words == 0 ? "—" : words == 1 ? "1 word" : "\(words) words"
     }
 
     private func infoRow(label: String, value: String) -> some View {
