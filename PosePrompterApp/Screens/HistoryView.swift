@@ -57,10 +57,10 @@ struct HistoryView: View {
                 .foregroundStyle(.white.opacity(0.2))
             Text(showFavoritesOnly ? "No favorites yet" : "No history yet")
                 .font(.headline)
-                .foregroundStyle(.white.opacity(0.4))
+                .foregroundStyle(.white.opacity(0.7))
             Text("Prompts you copy will appear here")
                 .font(.subheadline)
-                .foregroundStyle(.white.opacity(0.25))
+                .foregroundStyle(.white.opacity(0.7))
         }
     }
 
@@ -69,10 +69,10 @@ struct HistoryView: View {
             HStack {
                 Text(entry.timestamp, style: .relative)
                     .font(.caption2)
-                    .foregroundStyle(.white.opacity(0.35))
+                    .foregroundStyle(.white.opacity(0.7))
                 Text("ago")
                     .font(.caption2)
-                    .foregroundStyle(.white.opacity(0.35))
+                    .foregroundStyle(.white.opacity(0.7))
                 Spacer()
 
                 Button {

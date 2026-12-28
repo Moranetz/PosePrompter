@@ -193,7 +193,7 @@ struct DiscoverView: View {
         } label: {
             Text(label)
                 .font(.caption.weight(isActive ? .semibold : .regular))
-                .foregroundStyle(isActive ? .white : .white.opacity(0.55))
+                .foregroundStyle(isActive ? .white : .white.opacity(0.7))
                 .padding(.horizontal, 14)
                 .padding(.vertical, 8)
                 .background(
@@ -481,7 +481,7 @@ struct DiscoverDetailSheet: View {
                 Spacer()
                 Text("\(post.prompt.split(whereSeparator: \.isWhitespace).count) words")
                     .font(.caption)
-                    .foregroundStyle(.white.opacity(0.35))
+                    .foregroundStyle(.white.opacity(0.7))
             }
 
             Text(post.prompt)
@@ -498,7 +498,7 @@ struct DiscoverDetailSheet: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Tags")
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.white.opacity(0.6))
+                .foregroundStyle(.white.opacity(0.7))
 
             FlowLayout(spacing: 8) {
                 ForEach(post.tags, id: \.self) { tag in
@@ -539,7 +539,7 @@ struct DiscoverDetailSheet: View {
                         .scaleEffect(heartScale)
                     Text(likesManager.isLiked(post.id) ? "In your favorites" : "Add to favorites")
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(likesManager.isLiked(post.id) ? .red.opacity(0.8) : .white.opacity(0.5))
+                        .foregroundStyle(likesManager.isLiked(post.id) ? .red.opacity(0.8) : .white.opacity(0.7))
                 }
             }
             .buttonStyle(.plain)

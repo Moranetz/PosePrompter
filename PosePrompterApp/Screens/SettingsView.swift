@@ -61,7 +61,7 @@ struct SettingsView: View {
                         if let email = user.email {
                             Text(email)
                                 .font(.caption)
-                                .foregroundStyle(.white.opacity(0.4))
+                                .foregroundStyle(.white.opacity(0.7))
                         }
                     }
                     Spacer()
@@ -73,7 +73,7 @@ struct SettingsView: View {
                                 .foregroundStyle(Theme.selectedAccent)
                             Text("credits")
                                 .font(.caption2)
-                                .foregroundStyle(.white.opacity(0.4))
+                                .foregroundStyle(.white.opacity(0.7))
                         }
                     }
                 }
@@ -132,7 +132,7 @@ struct SettingsView: View {
                 .foregroundStyle(.white)
             Text(label)
                 .font(.caption2.weight(.medium))
-                .foregroundStyle(.white.opacity(0.4))
+                .foregroundStyle(.white.opacity(0.7))
                 .textCase(.uppercase)
         }
         .frame(maxWidth: .infinity)
@@ -175,7 +175,7 @@ struct SettingsView: View {
         HStack {
             Text(label)
                 .font(.subheadline)
-                .foregroundStyle(.white.opacity(0.6))
+                .foregroundStyle(.white.opacity(0.7))
             Spacer()
             Text(value)
                 .font(.subheadline.weight(.semibold))

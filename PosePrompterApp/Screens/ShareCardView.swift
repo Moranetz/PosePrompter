@@ -37,7 +37,7 @@ struct ShareCardView: View {
             HStack {
                 Text("Made with Pose Prompter")
                     .font(.caption2.weight(.medium))
-                    .foregroundStyle(.white.opacity(0.25))
+                    .foregroundStyle(.white.opacity(0.7))
                 Spacer()
                 Image(systemName: "camera.aperture")
                     .font(.caption)

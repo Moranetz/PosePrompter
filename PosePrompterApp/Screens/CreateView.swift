@@ -19,6 +19,7 @@ struct CreateView: View {
     @State private var copied = false
     @State private var showHistory = false
     @State private var showGallery = false
+    @Query private var savedImages: [GeneratedImage]
     @State private var showSignIn = false
     @State private var showPhotosPicker = false
     @State private var referencePhoto: UIImage?
@@ -67,12 +68,16 @@ struct CreateView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     HStack(spacing: 12) {
-                        Button {
-                            showGallery = true
-                            HapticManager.light()
-                        } label: {
-                            Image(systemName: "photo.on.rectangle")
-                                .foregroundStyle(.white.opacity(0.6))
+                        // Nothing can land in the gallery until images can be made here.
+                        if APIService.canGenerate || !savedImages.isEmpty {
+                            Button {
+                                showGallery = true
+                                HapticManager.light()
+                            } label: {
+                                Image(systemName: "photo.on.rectangle")
+                                    .foregroundStyle(.white.opacity(0.6))
+                            }
+                            .accessibilityLabel("Gallery")
                         }
 
                         Button {
@@ -236,7 +241,7 @@ struct CreateView: View {
                 let words = promptText.split(whereSeparator: \.isWhitespace).count
                 Text(words == 1 ? "1 word" : "\(words) words")
                     .font(.caption2)
-                    .foregroundStyle(.white.opacity(0.3))
+                    .foregroundStyle(.white.opacity(0.7))
             }
 
             TextEditor(text: $promptText)
@@ -361,7 +366,7 @@ struct CreateView: View {
 
                 Text("\(model.creditCost) credits")
                     .font(.caption2)
-                    .foregroundStyle(.white.opacity(0.35))
+                    .foregroundStyle(.white.opacity(0.7))
             }
             .padding(12)
             .background(
@@ -416,7 +421,7 @@ struct CreateView: View {
 
             Text(progressMessage)
                 .font(.caption)
-                .foregroundStyle(.white.opacity(0.5))
+                .foregroundStyle(.white.opacity(0.7))
         }
         .padding(16)
         .glassCard(cornerRadius: 14)
@@ -657,7 +662,7 @@ struct PaywallView: View {
 
                             Text("Transform your prompts into stunning photos")
                                 .font(.subheadline)
-                                .foregroundStyle(.white.opacity(0.5))
+                                .foregroundStyle(.white.opacity(0.7))
                                 .multilineTextAlignment(.center)
                         }
                         .padding(.top, 20)
@@ -677,7 +682,7 @@ struct PaywallView: View {
                         } label: {
                             Text("Restore Purchases")
                                 .font(.caption)
-                                .foregroundStyle(.white.opacity(0.4))
+                                .foregroundStyle(.white.opacity(0.7))
                         }
                         .padding(.top, 8)
                     }
@@ -722,7 +727,7 @@ struct PaywallView: View {
                             .foregroundStyle(.white)
                         Text("credits")
                             .font(.subheadline)
-                            .foregroundStyle(.white.opacity(0.6))
+                            .foregroundStyle(.white.opacity(0.7))
                         if isPopular {
                             Text("Popular")
                                 .font(.system(size: 9, weight: .bold))
@@ -734,7 +739,7 @@ struct PaywallView: View {
                     }
                     Text(product.description)
                         .font(.caption)
-                        .foregroundStyle(.white.opacity(0.4))
+                        .foregroundStyle(.white.opacity(0.7))
                 }
                 Spacer()
                 if isPurchasing {
@@ -768,7 +773,7 @@ struct PaywallView: View {
                             .foregroundStyle(.white)
                         Text("credits")
                             .font(.subheadline)
-                            .foregroundStyle(.white.opacity(0.6))
+                            .foregroundStyle(.white.opacity(0.7))
                         if pkg.popular {
                             Text("Popular")
                                 .font(.system(size: 9, weight: .bold))
@@ -780,7 +785,7 @@ struct PaywallView: View {
                     }
                     Text(pkg.label)
                         .font(.caption)
-                        .foregroundStyle(.white.opacity(0.4))
+                        .foregroundStyle(.white.opacity(0.7))
                 }
                 Spacer()
                 Text(pkg.price)
@@ -822,7 +827,7 @@ struct SignInSheet: View {
 
                     Text("Sign in to generate AI images,\nsave your creations, and sync across devices")
                         .font(.subheadline)
-                        .foregroundStyle(.white.opacity(0.5))
+                        .foregroundStyle(.white.opacity(0.7))
                         .multilineTextAlignment(.center)
 
                     Spacer()
@@ -845,7 +850,7 @@ struct SignInSheet: View {
                     } label: {
                         Text("Maybe Later")
                             .font(.subheadline)
-                            .foregroundStyle(.white.opacity(0.4))
+                            .foregroundStyle(.white.opacity(0.7))
                     }
                     .padding(.bottom, 20)
                 }

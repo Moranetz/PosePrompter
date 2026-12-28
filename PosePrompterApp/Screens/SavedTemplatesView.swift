@@ -63,10 +63,10 @@ struct SavedTemplatesView: View {
                 .foregroundStyle(.white.opacity(0.2))
             Text("No templates saved")
                 .font(.headline)
-                .foregroundStyle(.white.opacity(0.4))
+                .foregroundStyle(.white.opacity(0.7))
             Text("Build a prompt, then save it here")
                 .font(.subheadline)
-                .foregroundStyle(.white.opacity(0.25))
+                .foregroundStyle(.white.opacity(0.7))
         }
     }
 
@@ -95,12 +95,12 @@ struct SavedTemplatesView: View {
                 Spacer()
                 Text(template.updatedAt, style: .date)
                     .font(.caption2)
-                    .foregroundStyle(.white.opacity(0.3))
+                    .foregroundStyle(.white.opacity(0.7))
             }
 
             Text(previewPrompt)
                 .font(.caption)
-                .foregroundStyle(.white.opacity(0.5))
+                .foregroundStyle(.white.opacity(0.7))
                 .lineLimit(3)
 
             HStack(spacing: 10) {

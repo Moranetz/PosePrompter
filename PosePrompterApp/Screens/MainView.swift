@@ -87,12 +87,12 @@ struct MainView: View {
                         .foregroundStyle(Theme.selectedAccent)
                     Text(name)
                         .font(.caption2.weight(.medium))
-                        .foregroundStyle(.white.opacity(0.6))
+                        .foregroundStyle(.white.opacity(0.7))
                         .lineLimit(1)
                 } else {
                     Text("Custom")
                         .font(.caption2.weight(.medium))
-                        .foregroundStyle(.white.opacity(0.4))
+                        .foregroundStyle(.white.opacity(0.7))
                 }
             }
             .frame(maxWidth: .infinity)
@@ -141,7 +141,7 @@ struct MainView: View {
             if state.generatedPrompt.isEmpty {
                 Text("Tap categories below or hit Randomize to build your prompt...")
                     .font(.callout)
-                    .foregroundStyle(.white.opacity(0.35))
+                    .foregroundStyle(.white.opacity(0.7))
                     .italic()
             } else {
                 Text(state.highlightedPrompt)
@@ -315,7 +315,7 @@ struct MainView: View {
                     } else {
                         Text("None")
                             .font(.caption)
-                            .foregroundStyle(.white.opacity(0.3))
+                            .foregroundStyle(.white.opacity(0.7))
                     }
                 }
 
@@ -476,7 +476,7 @@ struct WordButtonBar: View {
                             } label: {
                                 Text(option.title)
                                     .font(.caption.weight(isSelected ? .semibold : .regular))
-                                    .foregroundStyle(isSelected ? .white : .white.opacity(0.6))
+                                    .foregroundStyle(isSelected ? .white : .white.opacity(0.7))
                                     .padding(.horizontal, 14)
                                     .padding(.vertical, 10)
                                     .background(

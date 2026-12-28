@@ -61,10 +61,10 @@ struct GalleryView: View {
                 .foregroundStyle(.white.opacity(0.2))
             Text(showFavoritesOnly ? "No favorites yet" : "No images yet")
                 .font(.headline)
-                .foregroundStyle(.white.opacity(0.4))
-            Text("Generated images will appear here")
+                .foregroundStyle(.white.opacity(0.7))
+            Text(showFavoritesOnly ? "Tap the heart on an image to keep it here" : "Generated images will appear here")
                 .font(.subheadline)
-                .foregroundStyle(.white.opacity(0.25))
+                .foregroundStyle(.white.opacity(0.7))
         }
     }
 
@@ -150,7 +150,7 @@ struct GalleryDetailView: View {
                         VStack(alignment: .leading, spacing: 8) {
                             Text("Prompt")
                                 .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(.white.opacity(0.6))
+                                .foregroundStyle(.white.opacity(0.7))
                             Text(image.prompt)
                                 .font(.caption)
                                 .foregroundStyle(.white.opacity(0.7))
@@ -169,7 +169,7 @@ struct GalleryDetailView: View {
                             Spacer()
                             Text(image.timestamp, style: .date)
                                 .font(.caption)
-                                .foregroundStyle(.white.opacity(0.3))
+                                .foregroundStyle(.white.opacity(0.7))
                         }
                         .padding(.horizontal, 20)
                     }

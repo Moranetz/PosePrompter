@@ -71,13 +71,13 @@ struct PromptPreviewView: View {
 
                 Text("\(state.generatedPrompt.count) chars")
                     .font(.caption)
-                    .foregroundStyle(.white.opacity(0.4))
+                    .foregroundStyle(.white.opacity(0.7))
             }
 
             if state.generatedPrompt.isEmpty {
                 Text("No selections made yet. Go back and select some options or tap Randomize All.")
                     .font(.callout)
-                    .foregroundStyle(.white.opacity(0.4))
+                    .foregroundStyle(.white.opacity(0.7))
                     .italic()
             } else {
                 Text(state.highlightedPrompt)
@@ -115,7 +115,7 @@ struct PromptPreviewView: View {
             if activeCats.isEmpty {
                 Text("No categories selected")
                     .font(.callout)
-                    .foregroundStyle(.white.opacity(0.4))
+                    .foregroundStyle(.white.opacity(0.7))
                     .padding(.horizontal, 4)
             } else {
                 ForEach(activeCats) { cat in
@@ -131,12 +131,12 @@ struct PromptPreviewView: View {
                                 Spacer()
                                 Text(option.title)
                                     .font(.caption)
-                                    .foregroundStyle(.white.opacity(0.5))
+                                    .foregroundStyle(.white.opacity(0.7))
                                     .lineLimit(1)
                             }
                             Text(option.prompt)
                                 .font(.caption2)
-                                .foregroundStyle(.white.opacity(0.4))
+                                .foregroundStyle(.white.opacity(0.7))
                                 .lineLimit(2)
                         }
                         .padding(10)
