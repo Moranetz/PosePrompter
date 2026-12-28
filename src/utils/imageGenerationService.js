@@ -77,8 +77,8 @@ export const PROVIDERS = {
   SDXL: 'sdxl',
 };
 
-// Credit costs per provider (in gems)
-const CREDIT_COSTS = {
+// Credit costs per provider (in gems). The server charges the same.
+export const CREDIT_COSTS = {
   [PROVIDERS.FLUX]: 10,
   [PROVIDERS.SDXL]: 8,
 };

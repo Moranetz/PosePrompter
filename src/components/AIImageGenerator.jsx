@@ -15,7 +15,7 @@ import {
   ArrowLeft
 } from 'lucide-react';
 import { useAuth } from '../contexts/UserContext';
-import { generateImage, PROVIDERS, checkCredits, isProviderAvailable } from '../utils/imageGenerationService';
+import { generateImage, PROVIDERS, checkCredits, isProviderAvailable, CREDIT_COSTS } from '../utils/imageGenerationService';
 import { getErrorMessage } from '../utils/errorHandler';
 import { logger } from '../utils/logger';
 import apiClient from '../api/client';
@@ -56,6 +56,9 @@ const classifyError = (errorMsg) => {
   if (msg.includes('500') || msg.includes('502') || msg.includes('503') || msg.includes('server')) return 'server';
   return 'unknown';
 };
+
+// The server refuses anything longer.
+const MAX_PROMPT = 10000;
 
 const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => {
   const { user } = useAuth();
@@ -190,6 +193,11 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
 
     if (!prompt || prompt.trim() === '') {
       setError('Please enter a prompt');
+      return;
+    }
+
+    if (prompt.length > MAX_PROMPT) {
+      setError(`This prompt is ${prompt.length.toLocaleString()} characters and the image maker takes up to ${MAX_PROMPT.toLocaleString()}. Shorten it, or copy it to use somewhere else.`);
       return;
     }
 
@@ -541,7 +549,7 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
           color: 'rgba(255, 255, 255, 0.6)',
           lineHeight: '1.6'
         }}>
-          Turn your prompt into a picture. Each one costs credits.
+          Turn your prompt into a picture.{CREDIT_COSTS[selectedModel] ? ` Each one costs ${CREDIT_COSTS[selectedModel]} gems.` : ''}
         </p>
       </motion.div>
 
@@ -894,6 +902,7 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
                           color: isSelected ? '#8b5cf6' : 'rgba(255, 255, 255, 0.6)'
                         }} />
                         <span style={{ flex: 1 }}>{model.name}</span>
+                        <span style={{ fontSize: '12px', color: 'rgba(255, 255, 255, 0.6)' }}>{CREDIT_COSTS[model.id]} gems</span>
                         {isSelected && (
                           <CheckCircle2 size={16} style={{ color: '#8b5cf6' }} />
                         )}

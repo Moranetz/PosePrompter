@@ -2133,7 +2133,7 @@ const PhotoElementRandomizer = () => {
         }}
         onToggleLock={toggleLock}
         onClearAll={() => { setSelections({}); setLockedCategories({}); }}
-        onClearCategory={(catKey) => selectOption(catKey, null)}
+        onClearCategory={(catKey) => setSelections(({ [catKey]: _, ...rest }) => rest)}
         activePresetIndex={activePresetIndex}
         presetCount={presets.length}
         activePresetTitle={activePresetIndex >= 0 ? presets[activePresetIndex]?.title : null}
@@ -2347,11 +2347,7 @@ const PhotoElementRandomizer = () => {
                     setCreateSetModalOpen(true);
                   }
                 }}
-                onPhotoToPrompt={() => {
-                  if (requireAuth('analyze photo')) {
-                    setPhotoToPromptOpen(true);
-                  }
-                }}
+                // Photo to Prompt stays hidden until the server can do it.
                 onOpenPackages={() => {
                   if (requireAuth('view packages')) {
                     setInstalledPackagesModalOpen(true);
