@@ -1,10 +1,8 @@
 # PosePrompter
 
-A candid photo can be ordered from a list.
+PosePrompter is for people who can picture a photo and can't describe it well enough for an image generator. It has 32 menus. You can lock the parts you like, shuffle the rest, and make the image without leaving the page.
 
 One of the poses here is a hand brushing hair back, "caught mid-gesture in moment of natural grace". Nobody caught it. You chose it from a menu, along with the light, the clothes and the camera, and a jointed figure held the pose while you decided.
-
-PosePrompter is for people who can picture a photo and can't describe it well enough for an image generator. It has 32 menus. You can lock the parts you like, shuffle the rest, and make the image without leaving the page.
 
 Turning a look into menus makes you name things people usually leave unsaid. Bodies come with a body fat percentage. Spontaneity is spelled out as an instruction. That's uncomfortable to read, and it's also what an image generator needs.
 
