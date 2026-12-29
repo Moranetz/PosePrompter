@@ -1,5 +1,7 @@
 # PosePrompter
 
+<img src="docs/natural-grace.jpg" width="440" alt="A faceless wooden artist's figure sweeping back a mane of glossy red hair, one hand on its hip. The plate says NATURAL GRACE.">
+
 PosePrompter is for people who can picture a photo and can't describe it well enough for an image generator. It has 32 menus. You can lock the parts you like, shuffle the rest, and make the image without leaving the page.
 
 One of the poses here is a hand brushing hair back, "caught mid-gesture in moment of natural grace". Nobody caught it. You chose it from a menu, along with the light, the clothes and the camera, and a jointed figure held the pose while you decided.
