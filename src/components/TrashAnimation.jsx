@@ -43,8 +43,8 @@ const TrashAnimation = ({
       cloned.style.transition = 'none';
       cloned.style.position = 'relative';
       // Add shadow for visibility
-      cloned.style.boxShadow = '0 8px 24px rgba(0, 0, 0, 0.6)';
-      cloned.style.filter = 'drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5))';
+      cloned.style.boxShadow = '0 8px 24px rgba(60, 6, 22, 0.27)';
+      cloned.style.filter = 'drop-shadow(0 4px 12px rgba(60, 6, 22, 0.23))';
       // Sanitize: remove any javascript: URLs and data URIs that aren't images
       const links = cloned.querySelectorAll('a[href]');
       links.forEach(link => {
@@ -88,7 +88,7 @@ const TrashAnimation = ({
           dangerouslySetInnerHTML={{ __html: buttonHTML }}
           style={{
             pointerEvents: 'none',
-            filter: 'drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5))',
+            filter: 'drop-shadow(0 4px 12px rgba(60, 6, 22, 0.23))',
           }}
         />
       );
@@ -101,17 +101,17 @@ const TrashAnimation = ({
           minHeight: '40px',
           padding: '10px 18px',
           borderRadius: '6px',
-          fontSize: '13px',
+          fontSize: '14px',
           fontWeight: '400',
           letterSpacing: '-0.01em',
-          border: '1px solid rgba(255, 255, 255, 0.06)',
-          background: 'rgba(255, 255, 255, 0.02)',
-          color: '#a1a1aa',
+          border: '1px solid #e0b488',
+          background: 'rgba(60, 6, 22, 0.018)',
+          color: '#3c0616',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           whiteSpace: 'nowrap',
-          boxShadow: '0 4px 12px rgba(0, 0, 0, 0.5)',
+          boxShadow: '0 4px 12px rgba(60, 6, 22, 0.23)',
         }}
       >
         {buttonText || 'Option'}

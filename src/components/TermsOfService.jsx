@@ -28,10 +28,10 @@ const TermsOfService = () => {
           gap: '8px',
           padding: '7px 14px',
           background: 'transparent',
-          border: '1px solid rgba(255, 255, 255, 0.07)',
+          border: '1px solid #e0b488',
           borderRadius: '8px',
           color: 'var(--text-muted)',
-          fontSize: '13px',
+          fontSize: '14px',
           fontWeight: '450',
           letterSpacing: '-0.01em',
           cursor: 'pointer',
@@ -39,14 +39,14 @@ const TermsOfService = () => {
           transition: 'all 0.2s ease'
         }}
         onMouseEnter={(e) => {
-          e.target.style.background = 'rgba(139, 92, 246, 0.08)';
-          e.target.style.color = '#e4dbfa';
-          e.target.style.borderColor = 'rgba(139, 92, 246, 0.2)';
+          e.target.style.background = 'rgba(255, 74, 156, 0.19)';
+          e.target.style.color = '#b00055';
+          e.target.style.borderColor = '#b00055';
         }}
         onMouseLeave={(e) => {
           e.target.style.background = 'transparent';
           e.target.style.color = 'var(--text-muted)';
-          e.target.style.borderColor = 'rgba(255, 255, 255, 0.07)';
+          e.target.style.borderColor = '#e0b488';
         }}
       >
         <ArrowLeft size={14} />

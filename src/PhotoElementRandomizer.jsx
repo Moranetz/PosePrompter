@@ -10,20 +10,11 @@ import { useAuth } from './contexts/UserContext';
 import { logger } from './utils/logger.js';
 import { joinPrompt } from './utils/joinPrompt';
 import { trackEvent } from './posthog.js';
-import CategoryTabs from './components/CategoryTabs';
-import CategoryChips from './components/CategoryChips';
-import LivePromptPreview from './components/LivePromptPreview';
-import FigureCanvas from './components/ArticulatedFigure/FigureCanvas';
-import WordButtonBar from './components/WordButtons/WordButtonBar';
+import Studio from './studio/Studio';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import InstalledPackagesModal from './components/InstalledPackagesModal';
-import FirstTimeExperience from './components/FirstTimeExperience';
 import CopySuccessOverlay from './components/CopySuccessOverlay';
-import PolaroidFrame from './components/PolaroidFrame';
-import { TOUCH_TARGETS, SPACING, TYPOGRAPHY } from './config/uxDesignSystem';
-import NatureFrame from './components/NatureFrame';
-import ClosetFrame from './components/ClosetFrame';
 import AchievementNotification from './components/AchievementNotification';
 import EngagementStats from './components/EngagementStats';
 import ClothingCategoriesModal from './components/ClothingCategoriesModal';
@@ -39,12 +30,11 @@ import {
   getUserEngagementStats
 } from './utils/engagementService';
 import { triggerFeedback, FEEDBACK_TYPES } from './utils/visualFeedbackService';
-import { positionInFullList } from './utils/optionPosition';
+import { positionInFullList, stepPosition } from './utils/optionPosition';
 import { 
   trackCategoryUsage, 
   getUserPreferences, 
   getFavoriteCategories,
-  getDefaultExpandedGroups,
   trackSessionDuration,
   getEnabledClothingCategories,
   getHiddenCategoryGroups,
@@ -60,27 +50,24 @@ import {
   updateEnabledBodyPoseCategories
 } from './utils/personalizationService';
 import ShortcutHandler from './components/KeyboardShortcuts/ShortcutHandler';
-import ActionsSidebar from './components/ActionsSidebar';
 import ImageToPromptModal from './components/ImageToPromptModal';
 import AuthModal from './components/AuthModal';
-import MobileView from './components/MobileView';
 import categories from './data/categories';
 import presets from './data/presets';
 import { categoryDisplayNames, categoryColors, categoryGroupDefinitions, comprehensiveAestheticOverrides } from './data/categoryRegistry';
 
-const ONBOARDING_STORAGE_KEY = 'poseprompt_onboarding_complete';
+// A new visitor sees the figure from the README picture, already posed.
+const FIRST_VISIT = { BodyPose: categories.BodyPose.findIndex((option) => option.title === 'Leaning S-Curve Gesture') };
 
 const PhotoElementRandomizer = () => {
   // State declarations (needed before categoryGroups useMemo)
   const { user } = useAuth();
-  const [currentRoute, setCurrentRoute] = useState(window.location.hash || '');
   const [enabledClothingCategories, setEnabledClothingCategories] = useState([]);
   const [clothingCategoriesModalOpen, setClothingCategoriesModalOpen] = useState(false);
   const [hasCheckedClothingPreferences, setHasCheckedClothingPreferences] = useState(false);
   const [userPreferences, setUserPreferences] = useState(null);
   const [hiddenCategoryGroups, setHiddenCategoryGroups] = useState([]);
   const [visibilitySettingsModalOpen, setVisibilitySettingsModalOpen] = useState(false);
-  const hasShownClothingModalRef = useRef(false); // Track if modal has been shown this session
   
   // State for Face & Head package
   const [enabledFaceHeadCategories, setEnabledFaceHeadCategories] = useState([]);
@@ -106,17 +93,6 @@ const PhotoElementRandomizer = () => {
   const [enabledBodyPoseCategories, setEnabledBodyPoseCategories] = useState([]);
   const [bodyPoseModalOpen, setBodyPoseModalOpen] = useState(false);
   const [hasCheckedBodyPosePreferences, setHasCheckedBodyPosePreferences] = useState(false);
-
-  // Mobile sidebar toggle
-  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
-
-  // Mobile detection
-  const [isMobileView, setIsMobileView] = useState(window.innerWidth <= 900);
-  useEffect(() => {
-    const handler = () => setIsMobileView(window.innerWidth <= 900);
-    window.addEventListener('resize', handler);
-    return () => window.removeEventListener('resize', handler);
-  }, []);
 
   // Category groups - built from registry, filtered by user preferences
   const enabledCategoriesMap = useMemo(() => ({
@@ -155,38 +131,8 @@ const PhotoElementRandomizer = () => {
 
 
 
-  // Helper function to get natural pose defaults for new accounts
-  const getNaturalPoseDefaults = (cats) => {
-    const defaults = {};
-    Object.keys(cats).forEach(key => {
-      defaults[key] = 0; // Default to first option
-    });
-    
-    // Set natural pose selections for a relaxed standing pose
-    if (cats.BodyPose && cats.BodyPose.length > 5) {
-      defaults.BodyPose = 5; // "Relaxed Stance" - natural standing pose
-    }
-    if (cats.HeadPosition && cats.HeadPosition.length > 0) {
-      defaults.HeadPosition = 0; // "Neutral Forward-Facing Position"
-    }
-    if (cats.Legs && cats.Legs.length > 1) {
-      defaults.Legs = 1; // "Legs Slightly Apart Stable"
-    }
-    if (cats.Hands && cats.Hands.length > 0) {
-      defaults.Hands = 0; // "Hands Sides Completely Relaxed"
-    }
-    if (cats.Arms && cats.Arms.length > 0) {
-      defaults.Arms = 0; // "Arms Sides Relaxed"
-    }
-    if (cats.BodySize && cats.BodySize.length > 2) {
-      defaults.BodySize = 2; // "Average Healthy (18-22% Body Fat)" - default to average
-    }
-    
-    return defaults;
-  };
-
   const [workingPrompt] = useState(readWorkingPrompt);
-  const [selections, setSelections, { undo: undoSelection, redo: redoSelection, canUndo, canRedo }] = useUndoRedo(workingPrompt.selections || {});
+  const [selections, setSelections, { undo: undoSelection, redo: redoSelection, canUndo, canRedo }] = useUndoRedo(workingPrompt.selections || FIRST_VISIT);
   const promptHistory = usePromptHistory();
   const [historyPanelOpen, setHistoryPanelOpen] = useState(false);
   const [activePresetIndex, setActivePresetIndex] = useState(-1);
@@ -210,9 +156,7 @@ const PhotoElementRandomizer = () => {
   }, [selections, lockedCategories, includedCategories]);
 
   const [copied, setCopied] = useState(false);
-  const [activeCategory, setActiveCategory] = useState('Aesthetic');
-  const [expandedGroup, setExpandedGroup] = useState(2); // Start with "Aesthetic & Style"
-  const [isGenerating, setIsGenerating] = useState(false);
+  const [activeCategory, setActiveCategory] = useState('BodyPose');
   
   // User data state
   const [userCustomOptions, setUserCustomOptions] = useState({});
@@ -256,49 +200,6 @@ const PhotoElementRandomizer = () => {
   });
   const [editingSet, setEditingSet] = useState(null);
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(null); // set ID or null
-  const [showFirstTimeExperience, setShowFirstTimeExperience] = useState(() => {
-    // Onboarding disabled — users go straight to the app
-    return false;
-    const shouldShow = localStorage.getItem(ONBOARDING_STORAGE_KEY) !== 'true';
-    if (shouldShow) {
-      document.body.classList.add('intro-active');
-    }
-    return shouldShow;
-  });
-
-  // Track current route for navigation highlighting
-  useEffect(() => {
-    const updateRoute = () => {
-      setCurrentRoute(window.location.hash || '');
-    };
-    updateRoute(); // Set initial route
-    window.addEventListener('hashchange', updateRoute);
-    return () => {
-      window.removeEventListener('hashchange', updateRoute);
-    };
-  }, []);
-
-  // Hide word-button-bar when intro is showing
-  useEffect(() => {
-    if (showFirstTimeExperience) {
-      document.body.classList.add('intro-active');
-    } else {
-      document.body.classList.remove('intro-active');
-    }
-    return () => {
-      document.body.classList.remove('intro-active');
-    };
-  }, [showFirstTimeExperience]);
-
-  // Mark onboarding as complete once a user signs in
-  useEffect(() => {
-    if (user?.uid) {
-      localStorage.setItem(ONBOARDING_STORAGE_KEY, 'true');
-      if (showFirstTimeExperience) {
-        setShowFirstTimeExperience(false);
-      }
-    }
-  }, [user, showFirstTimeExperience]);
 
   // Engagement tracking state
   const [currentAchievement, setCurrentAchievement] = useState(null);
@@ -306,22 +207,7 @@ const PhotoElementRandomizer = () => {
   const [userStreak, setUserStreak] = useState(0);
   const [engagementStats, setEngagementStats] = useState(null);
   const [statsModalOpen, setStatsModalOpen] = useState(false);
-  const [buyCreditsModalOpen, setBuyCreditsModalOpen] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
-
-  // Listen for body class changes to detect BuyCreditsModal open/close
-  useEffect(() => {
-    const observer = new MutationObserver(() => {
-      setBuyCreditsModalOpen(document.body.classList.contains('buy-credits-modal-open'));
-    });
-    observer.observe(document.body, {
-      attributes: true,
-      attributeFilter: ['class']
-    });
-    // Initial check
-    setBuyCreditsModalOpen(document.body.classList.contains('buy-credits-modal-open'));
-    return () => observer.disconnect();
-  }, []);
 
   // CRITICAL: Define mergedCategories BEFORE any useEffect that depends on it
   // This prevents TDZ (Temporal Dead Zone) violations during bundler minification
@@ -392,13 +278,11 @@ const PhotoElementRandomizer = () => {
         setEnabledClothingCategories([]);
         setUserPreferences(null);
         setHasCheckedClothingPreferences(false);
-        hasShownClothingModalRef.current = false; // Reset modal tracking
         setLoadingUserData(false);
         return;
       }
       
       // Reset modal tracking when a new user logs in
-      hasShownClothingModalRef.current = false;
 
       // Check if db is available
       if (!db) {
@@ -467,9 +351,6 @@ const PhotoElementRandomizer = () => {
             const hiddenGroups = await getHiddenCategoryGroups(user.uid);
             setHiddenCategoryGroups(hiddenGroups || []);
             
-            // Set default expanded groups based on preferences
-            const defaultGroups = await getDefaultExpandedGroups(user.uid, [2]);
-            setExpandedGroup(defaultGroups[0] || 2);
           } else {
             // No preferences yet, mark as checked so we can show modal on first expand
             setHasCheckedClothingPreferences(true);
@@ -653,45 +534,15 @@ const PhotoElementRandomizer = () => {
     }
   }, [generatedPrompt]);
 
-  // Optimized event handlers with useCallback
-  const navigate = useCallback((category, direction) => {
-    setSelections(prev => {
-      const maxIndex = mergedCategories[category]?.length - 1 || 0;
-      const currentIndex = prev[category] || 0;
-      let newIndex;
-      
-      if (direction === 'next') {
-        newIndex = currentIndex >= maxIndex ? 0 : currentIndex + 1;
-      } else {
-        newIndex = currentIndex <= 0 ? maxIndex : currentIndex - 1;
-      }
-      
-      return { ...prev, [category]: newIndex };
-    });
-  }, [mergedCategories]);
-
-  // Keyboard navigation handlers
-  const navigateNextCategory = useCallback(() => {
-    const allCategories = Object.keys(categoryDisplayNames);
-    const currentIndex = allCategories.indexOf(activeCategory);
-    const nextIndex = (currentIndex + 1) % allCategories.length;
-    handleCategorySelect(allCategories[nextIndex]);
-  }, [activeCategory, categoryDisplayNames]);
-
-  const navigatePrevCategory = useCallback(() => {
-    const allCategories = Object.keys(categoryDisplayNames);
-    const currentIndex = allCategories.indexOf(activeCategory);
-    const prevIndex = (currentIndex - 1 + allCategories.length) % allCategories.length;
-    handleCategorySelect(allCategories[prevIndex]);
-  }, [activeCategory, categoryDisplayNames]);
-
-  const navigateNextOption = useCallback(() => {
-    navigate(activeCategory, 'next');
-  }, [activeCategory, navigate]);
-
-  const navigatePrevOption = useCallback(() => {
-    navigate(activeCategory, 'prev');
-  }, [activeCategory, navigate]);
+  // Keyboard navigation handlers. They go through what's on screen, in the order it's shown.
+  const stepCategory = (by) => {
+    const shown = categoryGroups.flatMap((group) => group.categories);
+    if (shown.length) handleCategorySelect(shown[(shown.indexOf(activeCategory) + by + shown.length) % shown.length]);
+  };
+  const stepOption = (by, category = activeCategory) => {
+    const next = stepPosition(mergedCategories[category], getCategoryOptions(category), selections[category], by);
+    if (next !== -1) selectOption(category, next);
+  };
 
   const handleRandomizeCurrent = useCallback(() => {
     if (!lockedCategories[activeCategory] && mergedCategories[activeCategory]?.length > 0) {
@@ -736,11 +587,6 @@ const PhotoElementRandomizer = () => {
   const handleCategorySelect = useCallback((category) => {
     // Allow null to clear selection when switching to empty groups
     setActiveCategory(category || null);
-
-    // Close mobile sidebar when a category is tapped
-    if (window.innerWidth <= 768 && category) {
-      setMobileSidebarOpen(false);
-    }
 
     // Track category usage for personalization (only if category exists)
     if (user?.uid && category) {
@@ -797,10 +643,6 @@ const PhotoElementRandomizer = () => {
       intensity: 'strong',
       message: 'Randomized all categories',
     });
-    
-    // Trigger figure spin animation
-    setIsGenerating(true);
-    setTimeout(() => setIsGenerating(false), 800);
     
     // Track prompt generation for engagement
     if (user?.uid) {
@@ -1156,7 +998,7 @@ const PhotoElementRandomizer = () => {
     // Check if the trashed option is the currently selected one and calculate next option
     const currentStoredIndex = selections[category] || 0;
     const originalOptions = mergedCategories[category] || [];
-    const currentlySelectedOption = originalOptions[currentStoredIndex];
+    const currentlySelectedOption = selections[category] === undefined ? undefined : originalOptions[currentStoredIndex];
     
     // Get current filtered options before trashing (to find the trashed option's position)
     const sortedOptions = sortedCategoryOptions[category] || mergedCategories[category] || [];
@@ -1215,7 +1057,7 @@ const PhotoElementRandomizer = () => {
     
     // Calculate the next option before updating state
     let nextOriginalIndex = null;
-    if (isCurrentlySelected || (trashedIndexInFiltered !== -1 && category === activeCategory)) {
+    if (isCurrentlySelected) {
       // Calculate filtered options after removing the trashed one
       const filteredAfterTrash = currentFilteredOptions.filter(opt => {
         if (typeof opt === 'object' && typeof option === 'object') {
@@ -1728,18 +1570,6 @@ const PhotoElementRandomizer = () => {
     loadPreset(nextIndex);
   }, [activePresetIndex, loadPreset]);
 
-  // Which categories the active preset sets (for UX: show "Sets: Aesthetic, ..." and category indicators)
-  const activePresetCategoryKeys = useMemo(() => {
-    if (activePresetIndex < 0) return [];
-    const preset = presets[activePresetIndex];
-    return preset ? Object.keys(preset.entries) : [];
-  }, [activePresetIndex]);
-  const activePresetSetsLabel = useMemo(() => {
-    return activePresetCategoryKeys
-      .map((k) => categoryDisplayNames[k] || k)
-      .join(', ');
-  }, [activePresetCategoryKeys, categoryDisplayNames]);
-
   // Edit a saved set
   const handleEditSet = useCallback((savedSet) => {
     setEditingSet(savedSet);
@@ -1988,8 +1818,7 @@ const PhotoElementRandomizer = () => {
       setSortedCategoryOptions(sorted);
       // NOTE: Do NOT update selections here - selections must always store the ORIGINAL
       // index in mergedCategories, not the sorted index. The conversion between original
-      // and sorted indices happens in currentCategoryIndex (for display) and selectOption
-      // (for user clicks). FigureCanvas uses selections directly with mergedCategories.
+      // and sorted indices happens in optionPosition.js.
     }
   }, [activeCategory, mergedCategories, userFavorites, sortedCategoryOptions]);
 
@@ -2064,98 +1893,92 @@ const PhotoElementRandomizer = () => {
     return filteredOptions;
   };
 
-  // Helper function to get filtered count for a category (for sidebar display)
-  const getCategoryFilteredCount = useCallback((category) => {
-    const filtered = getCategoryOptions(category);
-    return filtered.length;
-  }, [mergedCategories, userSelectedOptions, sortedCategoryOptions, userFavorites, showFavoritesOnly]);
-
-  const currentCategoryOptions = getCategoryOptions(activeCategory);
-  
-  // Map from original index (stored in selections) to sorted display index
-  const currentCategoryIndex = useMemo(() => {
-    const storedIndex = selections[activeCategory] || 0;
-    const originalOptions = mergedCategories[activeCategory] || [];
-    const sortedOptions = sortedCategoryOptions[activeCategory] || originalOptions;
-    const displayedOptions = currentCategoryOptions;
-    
-    if (storedIndex >= originalOptions.length) {
-      return 0;
-    }
-    
-    const selectedOption = originalOptions[storedIndex];
-    
-    // Find the selected option in the displayed (sorted/filtered) options
-    let displayIndex = displayedOptions.findIndex(opt => {
-      if (typeof opt === 'object' && typeof selectedOption === 'object') {
-        return (opt.id && selectedOption.id && opt.id === selectedOption.id) ||
-               (opt.title && selectedOption.title && opt.title === selectedOption.title) ||
-               (opt.prompt && selectedOption.prompt && opt.prompt === selectedOption.prompt);
-      }
-      return opt === selectedOption;
-    });
-    
-    // If not found in displayed options (e.g., filtered out), return 0
-    if (displayIndex === -1) {
-      return 0;
-    }
-    
-    return displayIndex;
-  }, [selections, activeCategory, mergedCategories, sortedCategoryOptions, currentCategoryOptions]);
-
   // Allow guest access - users can try the product without signing in
   // Auth is only required for saving prompts, custom options, and premium features
 
-  // Show polaroid only when viewing Framing & Composition (index 1) or Aesthetic & Style (index 2) groups
-  const shouldShowPolaroid = expandedGroup === 1 || expandedGroup === 2;
-  
-  // Show nature frame when viewing Background & Environment (index 0)
-  const shouldShowNature = expandedGroup === 0;
-  
-  // Show closet frame when viewing Clothes & Styling (index 3)
-  const shouldShowCloset = expandedGroup === 3;
-  
-  // Show zoom for Face & Head (index 4)
-  const isFaceAndHead = expandedGroup === 4;
+  // After someone changes their menus or options, in any window, read them all again.
+  const reloadMenuChoices = async () => {
+      // Reload preferences to ensure consistency
+      if (user?.uid) {
+        const prefs = await getUserPreferences(user.uid);
+        if (prefs) {
+          setUserPreferences(prefs);
+        }
+        // Refresh ALL category preferences to ensure sidebar matches selections
+        const enabledClothing = await getEnabledClothingCategories(user.uid);
+        setEnabledClothingCategories(enabledClothing || []);
+        
+        const enabledBodyPose = await getEnabledBodyPoseCategories(user.uid);
+        setEnabledBodyPoseCategories(enabledBodyPose || []);
+        setHasCheckedBodyPosePreferences(true);
+        
+        const enabledFaceHead = await getEnabledFaceHeadCategories(user.uid);
+        setEnabledFaceHeadCategories(enabledFaceHead || []);
+        setHasCheckedFaceHeadPreferences(true);
+        
+        const enabledAestheticStyle = await getEnabledAestheticStyleCategories(user.uid);
+        setEnabledAestheticStyleCategories(enabledAestheticStyle || []);
+        setHasCheckedAestheticStylePreferences(true);
+        
+        const enabledFramingComposition = await getEnabledFramingCompositionCategories(user.uid);
+        setEnabledFramingCompositionCategories(enabledFramingComposition || []);
+        setHasCheckedFramingCompositionPreferences(true);
+        
+        const enabledBackgroundEnvironment = await getEnabledBackgroundEnvironmentCategories(user.uid);
+        setEnabledBackgroundEnvironmentCategories(enabledBackgroundEnvironment || []);
+        setHasCheckedBackgroundEnvironmentPreferences(true);
+        
+        // Reload selectedOptions and refresh deleted options (but preserve local state if it's more recent)
+        const userDocRef = doc(db, 'users', user.uid);
+        const userDoc = await getDoc(userDocRef);
+        if (userDoc.exists()) {
+          const data = userDoc.data();
+          const firestoreDeleted = data.deletedOptions || {};
+          // Use functional update to preserve local state if it has more items
+          setUserDeletedOptions(prev => {
+            // Count total deleted items in each
+            const prevCount = Object.values(prev).reduce((sum, arr) => sum + (arr?.length || 0), 0);
+            const firestoreCount = Object.values(firestoreDeleted).reduce((sum, arr) => sum + (arr?.length || 0), 0);
+            // If local has more or equal, keep it (might have unsaved changes)
+            if (prevCount >= firestoreCount) {
+              return prev;
+            }
+            return firestoreDeleted;
+          });
+          
+          // Reload selectedOptions to match modal selections
+          setUserSelectedOptions(data.selectedOptions || {});
+        }
+      }
+  };
 
-  // ─── Mobile: render iOS-style layout ───
-  if (isMobileView) {
-    return (
-      <MobileView
-        selections={selections}
-        lockedCategories={lockedCategories}
-        mergedCategories={mergedCategories}
-        onSelectOption={(catKey, index) => selectOption(catKey, index)}
-        onRandomizeAll={randomizeAll}
-        onRandomizeCategory={(catKey) => {
-          const options = mergedCategories[catKey];
-          if (options?.length) selectOption(catKey, Math.floor(Math.random() * options.length));
-        }}
-        onToggleLock={toggleLock}
-        onClearAll={() => { setSelections({}); setLockedCategories({}); }}
-        onClearCategory={(catKey) => setSelections(({ [catKey]: _, ...rest }) => rest)}
-        activePresetIndex={activePresetIndex}
-        presetCount={presets.length}
-        activePresetTitle={activePresetIndex >= 0 ? presets[activePresetIndex]?.title : null}
-        onCyclePreset={cyclePreset}
-      />
-    );
-  }
+  const openMenuChoices = {
+    'Clothes & Styling': setClothingCategoriesModalOpen,
+    'Face & Head': setFaceHeadModalOpen,
+    'Aesthetic & Style': setAestheticStyleModalOpen,
+    'Framing & Composition': setFramingCompositionModalOpen,
+    'Background & Environment': setBackgroundEnvironmentModalOpen,
+    'Body & Pose': setBodyPoseModalOpen,
+  };
+
+  const openSaveSetup = () => {
+    if (!requireAuth('save')) return;
+    setEditingSet(null);
+    setSaveFormData({ name: '', description: '', tags: '', isPublic: false });
+    setSaveModalOpen(true);
+  };
 
   return (
     <>
       <ShortcutHandler
-        onNextCategory={navigateNextCategory}
-        onPrevCategory={navigatePrevCategory}
-        onNextOption={navigateNextOption}
-        onPrevOption={navigatePrevOption}
+        onNextCategory={() => stepCategory(1)}
+        onPrevCategory={() => stepCategory(-1)}
+        onNextOption={() => stepOption(1)}
+        onPrevOption={() => stepOption(-1)}
         onRandomize={handleRandomizeCurrent}
         onRandomizeAll={randomizeAll}
-        onSave={() => {
-          if (requireAuth('save')) {
-            setSaveModalOpen(true);
-          }
-        }}
+        onCopy={() => { if (generatedPrompt) copyToClipboard(); }}
+        onSave={openSaveSetup}
         onToggleLock={() => toggleLock(activeCategory)}
         onToggleInclude={() => toggleInclude(activeCategory)}
         onToggleFavorite={() => {
@@ -2181,320 +2004,65 @@ const PhotoElementRandomizer = () => {
         enabled={!loadingUserData}
       />
       <div className="layout-container">
-        <Header
-          onOpenVisibilitySettings={() => setVisibilitySettingsModalOpen(true)}
-          onCyclePreset={cyclePreset}
-          activePresetIndex={activePresetIndex}
-          presetCount={presets.length}
-          activePresetTitle={activePresetIndex >= 0 ? presets[activePresetIndex]?.title : null}
-          activePresetSetsLabel={activePresetSetsLabel || null}
-        />
+        <Header />
 
-        {/* Main app area – replicates three-column generator layout:
-            - Left: vertical navigation rail
-            - Center: hero canvas
-            - Right: tight actions column
-            Existing controls and buttons keep their relative positions. */}
-        <div className="app-main">
-          {/* Left navigation rail (non-functional for now, layout only) */}
-          {/* Mobile sidebar backdrop */}
-          {mobileSidebarOpen && (
-            <div
-              className={`mobile-sidebar-backdrop ${mobileSidebarOpen ? 'visible' : ''}`}
-              onClick={() => setMobileSidebarOpen(false)}
-            />
+        <Studio
+          groups={categoryGroups}
+          options={mergedCategories}
+          optionsFor={getCategoryOptions}
+          selections={selections}
+          locked={lockedCategories}
+          included={includedCategories}
+          autoExcluded={autoExcludedCategories}
+          favorites={userFavorites}
+          active={activeCategory}
+          onActive={handleCategorySelect}
+          onSelect={selectOption}
+          onStep={(category, by) => stepOption(by, category)}
+          signedIn={!!user}
+          onChooseMenus={(group) => { if (requireAuth('choose menus')) openMenuChoices[group.replace(/^Part \d+: /, '')]?.(true); }}
+          onClear={(category) => setSelections(({ [category]: _, ...rest }) => rest)}
+          onClearAll={() => { setSelections({}); setLockedCategories({}); setActivePresetIndex(-1); }}
+          onShuffle={randomizeAll}
+          onLock={toggleLock}
+          onInclude={toggleInclude}
+          onFavorite={(category, id) => { if (requireAuth('save favorites')) toggleFavorite(category, id); }}
+          onRemove={trashOption}
+          onAdd={handleAddCustomOption}
+          undo={undoSelection}
+          redo={redoSelection}
+          canUndo={canUndo}
+          canRedo={canRedo}
+          preset={activePresetIndex >= 0 ? { number: activePresetIndex + 1, count: presets.length, title: presets[activePresetIndex]?.title } : null}
+          onPreset={cyclePreset}
+          prompt={generatedPrompt}
+          onCopy={copyToClipboard}
+          copied={copied}
+          more={(
+            <>
+              <button onClick={openSaveSetup}>Save this setup</button>
+              <button onClick={() => { if (requireAuth('view saved sets')) setSavedSetsSidebarOpen(true); }}>Saved setups</button>
+              <button onClick={() => {
+                if (!requireAuth('view favorites')) return;
+                setSelectedFavorites(new Set());
+                setUnfavoritedInSession(new Set());
+                favoritesSnapshotRef.current = getAllFavoritePrompts();
+                setFavoritesSidebarOpen(true);
+              }}>Favorites</button>
+              <button onClick={() => setHistoryPanelOpen(true)}>Copied prompts</button>
+              <button onClick={() => {
+                if (!requireAuth('create set')) return;
+                setCreateSetFormData({ name: '', promptText: '', category: '' });
+                setCreateSetModalOpen(true);
+              }}>Write an option</button>
+              {__ENABLE_PACKAGES__ && <button onClick={() => { if (requireAuth('view packages')) setInstalledPackagesModalOpen(true); }}>Packages</button>}
+              <button onClick={() => { if (requireAuth('view stats')) setStatsModalOpen(true); }}>Stats</button>
+              <button onClick={() => { window.location.hash = '#face-photos'; }}>Your photos</button>
+              <button onClick={() => setVisibilitySettingsModalOpen(true)}>Menus</button>
+            </>
           )}
-          <aside className={`app-sidebar ${mobileSidebarOpen ? 'mobile-sidebar-open' : ''}`}>
-            <div className="app-sidebar-logo">
-              <span className="app-sidebar-logo-mark" />
-              <span className="app-sidebar-logo-text">Studio</span>
-            </div>
-
-            {/* Navigation menu */}
-            {__ENABLE_PACKAGES__ && (
-              <nav className="app-sidebar-nav">
-                <button 
-                  type="button"
-                  className={`app-sidebar-item ${currentRoute === '#ai-image-generator' ? 'app-sidebar-item-active' : ''}`}
-                  onClick={() => {
-                    window.location.hash = '#ai-image-generator';
-                  }}
-                >
-                  <span className="app-sidebar-item-dot" />
-                  <span className="app-sidebar-item-label">AI Image Generator</span>
-                </button>
-                <button 
-                  type="button"
-                  className={`app-sidebar-item ${currentRoute === '#face-photos' ? 'app-sidebar-item-active' : ''}`}
-                  onClick={() => {
-                    window.location.hash = '#face-photos';
-                  }}
-                >
-                  <span className="app-sidebar-item-dot" />
-                  <span className="app-sidebar-item-label">Your Photos</span>
-                </button>
-              </nav>
-            )}
-
-            {/* Category Tabs - moved to sidebar */}
-            <CategoryTabs
-              categoryGroups={categoryGroups}
-              categoryDisplayNames={categoryDisplayNames}
-              categoryColors={categoryColors}
-              categories={mergedCategories}
-              selections={selections}
-              lockedCategories={lockedCategories}
-              includedCategories={includedCategories}
-              autoExcludedCategories={autoExcludedCategories}
-              activeCategory={activeCategory}
-              onCategorySelect={handleCategorySelect}
-              onToggleLock={toggleLock}
-              onToggleInclude={toggleInclude}
-              isLoggedIn={!!user}
-              onAddCustomOption={handleAddCustomOption}
-              presetCategoryKeys={activePresetCategoryKeys}
-              onExpandedGroupChange={(groupIndex) => {
-                setExpandedGroup(groupIndex);
-                // Auto-show modal when Clothes & Styling group (index 3) is expanded for first time
-                if (groupIndex === 3 && user && hasCheckedClothingPreferences && !hasShownClothingModalRef.current) {
-                  const hasSetPreferences = userPreferences?.preferences?.enabledClothingCategories !== undefined;
-                  if (!hasSetPreferences) {
-                    setClothingCategoriesModalOpen(true);
-                    hasShownClothingModalRef.current = true;
-                  }
-                }
-              }}
-              expandedGroup={expandedGroup}
-              getCategoryFilteredCount={getCategoryFilteredCount}
-            />
-          </aside>
-
-          {/* Center workspace column */}
-          <div className="workspace-stacked">
-            {/* Preview and Actions Area */}
-            <div className="preview-actions-area">
-              {/* Preview Area */}
-              <div
-                className="preview-area-new"
-                style={{
-                  position: 'relative',
-                }}
-              >
-                <div
-                  style={{
-                    position: 'relative',
-                    width: '100%',
-                    maxWidth: '700px',
-                    /* Maintain a predictable canvas shape so frames never get cut off */
-                    aspectRatio: '16 / 10',
-                    maxHeight: '100%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    transform: isFaceAndHead ? 'scale(1.6) translateY(2%)' : 'scale(0.9)',
-                    transformOrigin: 'center 30%',
-                    transition: 'transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)',
-                    overflow: 'hidden'
-                  }}
-                >
-                  <FigureCanvas
-                    selections={selections}
-                    categoryColors={categoryColors}
-                    categories={mergedCategories}
-                    categoryDisplayNames={categoryDisplayNames}
-                    onPartClick={(category) => setActiveCategory(category)}
-                    showAestheticFilter={expandedGroup === 2}
-                  />
-                </div>
-                {/* Polaroid Frame - overlays the FigureCanvas */}
-                <PolaroidFrame isVisible={shouldShowPolaroid} showFilter={expandedGroup === 2} isFraming={expandedGroup === 1} />
-                {/* Nature Frame - overlays the FigureCanvas for Background & Environment */}
-                <NatureFrame isVisible={shouldShowNature} />
-                {/* Closet Frame - overlays the FigureCanvas for Clothes & Styling */}
-                <ClosetFrame isVisible={shouldShowCloset} />
-              </div>
-
-              <ActionsSidebar
-                onRandomizeAll={randomizeAll}
-                onSaveSetup={() => {
-                  if (requireAuth('save')) {
-                    setEditingSet(null);
-                    setSaveFormData({ name: '', description: '', tags: '', isPublic: false });
-                    setSaveModalOpen(true);
-                  }
-                }}
-                onOpenSavedSets={() => {
-                  if (requireAuth('view saved sets')) {
-                    setSavedSetsSidebarOpen(true);
-                  }
-                }}
-                onOpenFavorites={() => {
-                  if (requireAuth('view favorites')) {
-                    setSelectedFavorites(new Set());
-                    setUnfavoritedInSession(new Set());
-                    favoritesSnapshotRef.current = getAllFavoritePrompts();
-                    setFavoritesSidebarOpen(true);
-                  }
-                }}
-                onOpenHistory={() => setHistoryPanelOpen(true)}
-                onUndo={undoSelection}
-                onRedo={redoSelection}
-                canUndo={canUndo}
-                canRedo={canRedo}
-                onCreateSet={() => {
-                  if (requireAuth('create set')) {
-                    setCreateSetFormData({ name: '', promptText: '', category: '' });
-                    setCreateSetModalOpen(true);
-                  }
-                }}
-                // Photo to Prompt stays hidden until the server can do it.
-                onOpenPackages={() => {
-                  if (requireAuth('view packages')) {
-                    setInstalledPackagesModalOpen(true);
-                  }
-                }}
-                onOpenStats={() => {
-                  if (requireAuth('view stats')) {
-                    setStatsModalOpen(true);
-                  }
-                }}
-                showPackages={!!__ENABLE_PACKAGES__}
-              />
-        </div>
-
-            {/* Desktop Prompt Preview — shows generated prompt with copy button */}
-            {!isMobileView && (
-              <div style={{
-                margin: '12px 0 0',
-                padding: '14px 16px',
-                background: 'rgba(255,255,255,0.03)',
-                border: '1px solid rgba(255,255,255,0.06)',
-                borderRadius: '10px',
-              }}>
-                <div style={{ display: 'flex', alignItems: 'center', marginBottom: 8 }}>
-                  <span style={{ fontSize: 13, fontWeight: 600, color: '#a1a1aa', letterSpacing: '-0.01em' }}>
-                    Generated Prompt
-                  </span>
-                  <span style={{ flex: 1 }} />
-                  {generatedPrompt && (
-                    <>
-                      <span style={{ fontSize: 11, color: '#52525b', marginRight: 12 }}>
-                        {generatedPrompt.split(' ').length} words
-                      </span>
-                      <button
-                        onClick={copyToClipboard}
-                        style={{
-                          background: 'none', border: '1px solid rgba(255,255,255,0.08)',
-                          borderRadius: 6, padding: '4px 10px', cursor: 'pointer',
-                          fontSize: 11, fontWeight: 500, display: 'flex', alignItems: 'center', gap: 4,
-                          color: copied ? '#22c55e' : '#a1a1aa',
-                          transition: 'all 0.15s',
-                        }}
-                      >
-                        {copied ? '✓ Copied' : '⎘ Copy'}
-                      </button>
-                    </>
-                  )}
-                </div>
-                {generatedPrompt ? (
-                  <p style={{
-                    fontSize: 13, lineHeight: 1.6, color: '#d4d4d8', margin: 0,
-                    maxHeight: 80, overflowY: 'auto',
-                  }}>
-                    {generatedPrompt}
-                  </p>
-                ) : (
-                  <p style={{ fontSize: 13, color: '#52525b', fontStyle: 'italic', margin: 0 }}>
-                    Select categories or hit Randomize to build your prompt...
-                  </p>
-                )}
-              </div>
-            )}
-
-            {/* Mobile Prompt Preview — visible only on mobile (hidden on desktop via CSS) */}
-            <div className="mobile-prompt-preview">
-              <LivePromptPreview
-                generatedPrompt={generatedPrompt}
-                onCopy={copyToClipboard}
-                copied={copied}
-              />
-            </div>
-
-            {/* Mobile Category Chips — horizontal scrollable, visible only on mobile */}
-            <div className="mobile-category-chips">
-              <CategoryChips
-                categoryDisplayNames={categoryDisplayNames}
-                categoryColors={categoryColors}
-                categories={mergedCategories}
-                selections={selections}
-                lockedCategories={lockedCategories}
-                includedCategories={includedCategories}
-                activeCategory={activeCategory}
-                onCategorySelect={handleCategorySelect}
-                onToggleLock={toggleLock}
-                onToggleInclude={toggleInclude}
-              />
-            </div>
-
-          </div>
-        </div>
+        />
       </div>
-
-      {/* Keyboard Shortcuts Hint — desktop only */}
-      {!isMobileView && (
-        <div
-          style={{
-            position: 'fixed', bottom: 60, left: 16, zIndex: 150,
-          }}
-          onMouseEnter={(e) => {
-            const tip = e.currentTarget.querySelector('[data-tip]');
-            if (tip) tip.style.opacity = '1';
-            if (tip) tip.style.transform = 'translateY(0)';
-          }}
-          onMouseLeave={(e) => {
-            const tip = e.currentTarget.querySelector('[data-tip]');
-            if (tip) tip.style.opacity = '0';
-            if (tip) tip.style.transform = 'translateY(8px)';
-          }}
-        >
-          <div style={{
-            width: 28, height: 28, borderRadius: '50%',
-            background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.08)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            cursor: 'default', fontSize: 13, fontWeight: 600, color: '#71717a',
-          }}>?</div>
-          <div data-tip style={{
-            position: 'absolute', bottom: 36, left: 0,
-            background: '#18181c', border: '1px solid rgba(255,255,255,0.08)',
-            borderRadius: 10, padding: '12px 14px', minWidth: 200,
-            opacity: 0, transform: 'translateY(8px)',
-            transition: 'all 0.2s ease', pointerEvents: 'none',
-            boxShadow: '0 4px 16px rgba(0,0,0,0.5)',
-          }}>
-            <div style={{ fontSize: 11, fontWeight: 600, color: '#a1a1aa', marginBottom: 8, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-              Shortcuts
-            </div>
-            {[
-              ['← →', 'Navigate categories'],
-              ['↑ ↓', 'Navigate options'],
-              ['R', 'Randomize current'],
-              ['⇧R', 'Randomize all'],
-              ['C', 'Copy prompt'],
-              ['⌘Z', 'Undo'],
-              ['⌘⇧Z', 'Redo'],
-            ].map(([key, label]) => (
-              <div key={key} style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-                <span style={{
-                  fontSize: 10, fontWeight: 600, color: '#f4f4f5',
-                  background: 'rgba(255,255,255,0.06)', padding: '2px 6px',
-                  borderRadius: 4, fontFamily: 'monospace', minWidth: 28, textAlign: 'center',
-                }}>{key}</span>
-                <span style={{ fontSize: 11, color: '#71717a' }}>{label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
 
       <Footer />
 
@@ -2502,17 +2070,7 @@ const PhotoElementRandomizer = () => {
       <ClothingCategoriesModal
         isOpen={clothingCategoriesModalOpen}
         onClose={() => setClothingCategoriesModalOpen(false)}
-        onSave={(selectedCategories) => {
-          setEnabledClothingCategories(selectedCategories);
-          // Reload preferences to ensure consistency
-          if (user?.uid) {
-            getUserPreferences(user.uid).then(prefs => {
-              if (prefs) {
-                setUserPreferences(prefs);
-              }
-            });
-          }
-        }}
+        onSave={reloadMenuChoices}
       />
 
       {/* Visibility Settings Modal */}
@@ -2566,16 +2124,7 @@ const PhotoElementRandomizer = () => {
       <CategorySelectionModal
         isOpen={faceHeadModalOpen}
         onClose={() => setFaceHeadModalOpen(false)}
-        onSave={(selectedCategories) => {
-          setEnabledFaceHeadCategories(selectedCategories);
-          if (user?.uid) {
-            getUserPreferences(user.uid).then(prefs => {
-              if (prefs) {
-                setUserPreferences(prefs);
-              }
-            });
-          }
-        }}
+        onSave={reloadMenuChoices}
         categoryGroup="faceHead"
         optionalCategories={[
           { key: 'HeadPosition', displayName: 'Head Position', count: categories.HeadPosition?.length || 0 },
@@ -2587,22 +2136,17 @@ const PhotoElementRandomizer = () => {
         defaultCategoryCount={categories.FacialExpression?.length || 0}
         title="Select Face & Head Categories"
         description="Choose which face & head categories to include in your setup."
+        categories={categories}
+        userCustomOptions={userCustomOptions}
+        userDeletedOptions={userDeletedOptions}
+        onTrashOption={trashOption}
       />
 
       {/* Aesthetic & Style Category Selection Modal */}
       <CategorySelectionModal
         isOpen={aestheticStyleModalOpen}
         onClose={() => setAestheticStyleModalOpen(false)}
-        onSave={(selectedCategories) => {
-          setEnabledAestheticStyleCategories(selectedCategories);
-          if (user?.uid) {
-            getUserPreferences(user.uid).then(prefs => {
-              if (prefs) {
-                setUserPreferences(prefs);
-              }
-            });
-          }
-        }}
+        onSave={reloadMenuChoices}
         categoryGroup="aestheticStyle"
         optionalCategories={[
           { key: 'Lighting', displayName: 'Lighting', count: categories.Lighting?.length || 0 },
@@ -2615,22 +2159,17 @@ const PhotoElementRandomizer = () => {
         defaultCategoryCount={categories.Aesthetic?.length || 0}
         title="Select Aesthetic & Style Categories"
         description="Choose which aesthetic & style categories to include in your setup."
+        categories={categories}
+        userCustomOptions={userCustomOptions}
+        userDeletedOptions={userDeletedOptions}
+        onTrashOption={trashOption}
       />
 
       {/* Framing & Composition Category Selection Modal */}
       <CategorySelectionModal
         isOpen={framingCompositionModalOpen}
         onClose={() => setFramingCompositionModalOpen(false)}
-        onSave={(selectedCategories) => {
-          setEnabledFramingCompositionCategories(selectedCategories);
-          if (user?.uid) {
-            getUserPreferences(user.uid).then(prefs => {
-              if (prefs) {
-                setUserPreferences(prefs);
-              }
-            });
-          }
-        }}
+        onSave={reloadMenuChoices}
         categoryGroup="framingComposition"
         optionalCategories={[
           { key: 'Perspective', displayName: 'Perspective', count: categories.Perspective?.length || 0 },
@@ -2641,22 +2180,17 @@ const PhotoElementRandomizer = () => {
         defaultCategoryCount={categories.Framing?.length || 0}
         title="Select Framing & Composition Categories"
         description="Choose which framing & composition categories to include in your setup."
+        categories={categories}
+        userCustomOptions={userCustomOptions}
+        userDeletedOptions={userDeletedOptions}
+        onTrashOption={trashOption}
       />
 
       {/* Background & Environment Category Selection Modal */}
       <CategorySelectionModal
         isOpen={backgroundEnvironmentModalOpen}
         onClose={() => setBackgroundEnvironmentModalOpen(false)}
-        onSave={(selectedCategories) => {
-          setEnabledBackgroundEnvironmentCategories(selectedCategories);
-          if (user?.uid) {
-            getUserPreferences(user.uid).then(prefs => {
-              if (prefs) {
-                setUserPreferences(prefs);
-              }
-            });
-          }
-        }}
+        onSave={reloadMenuChoices}
         categoryGroup="backgroundEnvironment"
         optionalCategories={[
           { key: 'Props', displayName: 'Props', count: categories.Props?.length || 0 },
@@ -2665,27 +2199,17 @@ const PhotoElementRandomizer = () => {
         defaultCategoryCount={categories.Background?.length || 0}
         title="Select Background & Environment Categories"
         description="Choose which background & environment categories to include in your setup."
+        categories={categories}
+        userCustomOptions={userCustomOptions}
+        userDeletedOptions={userDeletedOptions}
+        onTrashOption={trashOption}
       />
 
       {/* Body & Pose Category Selection Modal */}
       <CategorySelectionModal
         isOpen={bodyPoseModalOpen}
         onClose={() => setBodyPoseModalOpen(false)}
-        onSave={async (selectedCategories) => {
-          setEnabledBodyPoseCategories(selectedCategories);
-          // Immediately update state to reflect changes
-          setHasCheckedBodyPosePreferences(true);
-          if (user?.uid) {
-            // Reload preferences to ensure consistency
-            const prefs = await getUserPreferences(user.uid);
-            if (prefs) {
-              setUserPreferences(prefs);
-            }
-            // Reload Body & Pose categories to ensure we have the latest
-            const enabled = await getEnabledBodyPoseCategories(user.uid);
-            setEnabledBodyPoseCategories(enabled || []);
-          }
-        }}
+        onSave={reloadMenuChoices}
         categoryGroup="bodyPose"
         optionalCategories={[
           { key: 'Torso', displayName: 'Torso', count: categories.Torso?.length || 0 },
@@ -2699,6 +2223,10 @@ const PhotoElementRandomizer = () => {
         defaultCategoryCount={categories.BodyPose?.length || 0}
         title="Select Body & Pose Categories"
         description="Choose which body & pose categories to include in your setup. All categories are enabled by default."
+        categories={categories}
+        userCustomOptions={userCustomOptions}
+        userDeletedOptions={userDeletedOptions}
+        onTrashOption={trashOption}
       />
 
       {/* Installed Packages Modal */}
@@ -2727,60 +2255,7 @@ const PhotoElementRandomizer = () => {
             };
             loadUserData();
           }}
-          onClothingCategoriesUpdate={async () => {
-            // Reload preferences to ensure consistency
-            if (user?.uid) {
-              const prefs = await getUserPreferences(user.uid);
-              if (prefs) {
-                setUserPreferences(prefs);
-              }
-              // Refresh ALL category preferences to ensure sidebar matches selections
-              const enabledClothing = await getEnabledClothingCategories(user.uid);
-              setEnabledClothingCategories(enabledClothing || []);
-              
-              const enabledBodyPose = await getEnabledBodyPoseCategories(user.uid);
-              setEnabledBodyPoseCategories(enabledBodyPose || []);
-              setHasCheckedBodyPosePreferences(true);
-              
-              const enabledFaceHead = await getEnabledFaceHeadCategories(user.uid);
-              setEnabledFaceHeadCategories(enabledFaceHead || []);
-              setHasCheckedFaceHeadPreferences(true);
-              
-              const enabledAestheticStyle = await getEnabledAestheticStyleCategories(user.uid);
-              setEnabledAestheticStyleCategories(enabledAestheticStyle || []);
-              setHasCheckedAestheticStylePreferences(true);
-              
-              const enabledFramingComposition = await getEnabledFramingCompositionCategories(user.uid);
-              setEnabledFramingCompositionCategories(enabledFramingComposition || []);
-              setHasCheckedFramingCompositionPreferences(true);
-              
-              const enabledBackgroundEnvironment = await getEnabledBackgroundEnvironmentCategories(user.uid);
-              setEnabledBackgroundEnvironmentCategories(enabledBackgroundEnvironment || []);
-              setHasCheckedBackgroundEnvironmentPreferences(true);
-              
-              // Reload selectedOptions and refresh deleted options (but preserve local state if it's more recent)
-              const userDocRef = doc(db, 'users', user.uid);
-              const userDoc = await getDoc(userDocRef);
-              if (userDoc.exists()) {
-                const data = userDoc.data();
-                const firestoreDeleted = data.deletedOptions || {};
-                // Use functional update to preserve local state if it has more items
-                setUserDeletedOptions(prev => {
-                  // Count total deleted items in each
-                  const prevCount = Object.values(prev).reduce((sum, arr) => sum + (arr?.length || 0), 0);
-                  const firestoreCount = Object.values(firestoreDeleted).reduce((sum, arr) => sum + (arr?.length || 0), 0);
-                  // If local has more or equal, keep it (might have unsaved changes)
-                  if (prevCount >= firestoreCount) {
-                    return prev;
-                  }
-                  return firestoreDeleted;
-                });
-                
-                // Reload selectedOptions to match modal selections
-                setUserSelectedOptions(data.selectedOptions || {});
-              }
-            }
-          }}
+          onClothingCategoriesUpdate={reloadMenuChoices}
         />
       )}
 
@@ -2807,12 +2282,6 @@ const PhotoElementRandomizer = () => {
       )}
       
       {/* First Time Experience Onboarding */}
-      {showFirstTimeExperience && (
-        <FirstTimeExperience 
-          onComplete={() => setShowFirstTimeExperience(false)}
-          onSkip={() => setShowFirstTimeExperience(false)}
-        />
-      )}
 
       {/* Photo to Prompt Modal */}
       {photoToPromptOpen && (
@@ -2833,7 +2302,7 @@ const PhotoElementRandomizer = () => {
             left: 0,
             right: 0,
             bottom: 0,
-            backgroundColor: 'rgba(0, 0, 0, 0.75)',
+            backgroundColor: 'rgba(150, 0, 74, 0.72)',
             backdropFilter: 'blur(4px)',
             display: 'flex',
             alignItems: 'center',
@@ -2848,15 +2317,15 @@ const PhotoElementRandomizer = () => {
         >
           <div
             style={{
-              background: 'linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%)',
+              background: 'linear-gradient(135deg, #fff1dc 0%, #fff1dc 100%)',
               borderRadius: '20px',
               padding: '32px',
               maxWidth: '600px',
               width: '90%',
               maxHeight: '80vh',
               overflow: 'auto',
-              boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(139, 92, 246, 0.2)',
-              border: '1px solid rgba(139, 92, 246, 0.3)',
+              boxShadow: '0 20px 60px rgba(60, 6, 22, 0.23), 0 0 0 1px rgba(60, 6, 22, 0.09)',
+              border: '1px solid #b00055',
               position: 'relative'
             }}
             onClick={(e) => e.stopPropagation()}
@@ -2866,7 +2335,7 @@ const PhotoElementRandomizer = () => {
                 margin: '0 0 24px 0',
                 fontSize: '24px',
                 fontWeight: '600',
-                color: '#ffffff'
+                color: '#3c0616'
               }}
             >
               Add Custom Option - {categoryDisplayNames[addOptionModalOpen]}
@@ -2878,10 +2347,10 @@ const PhotoElementRandomizer = () => {
                   marginBottom: '8px',
                   fontSize: '14px',
                   fontWeight: '500',
-                  color: '#ffffff'
+                  color: '#3c0616'
                 }}
               >
-                Title <span style={{ color: '#ef4444' }}>*</span>
+                Title <span style={{ color: '#b3001f' }}>*</span>
               </label>
               <input
                 type="text"
@@ -2891,23 +2360,23 @@ const PhotoElementRandomizer = () => {
                 style={{
                   width: '100%',
                   padding: '12px',
-                  background: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid rgba(139, 92, 246, 0.3)',
+                  background: 'rgba(60, 6, 22, 0.045)',
+                  border: '1px solid #b00055',
                   borderRadius: '10px',
                   fontSize: '15px',
                   fontFamily: 'inherit',
-                  color: '#ffffff',
+                  color: '#3c0616',
                   boxSizing: 'border-box',
                   outline: 'none',
                   transition: 'all 0.2s ease'
                 }}
                 onFocus={(e) => {
-                  e.target.style.borderColor = '#8b5cf6';
-                  e.target.style.background = 'rgba(255, 255, 255, 0.08)';
+                  e.target.style.borderColor = '#b00055';
+                  e.target.style.background = 'rgba(60, 6, 22, 0.072)';
                 }}
                 onBlur={(e) => {
-                  e.target.style.borderColor = 'rgba(139, 92, 246, 0.3)';
-                  e.target.style.background = 'rgba(255, 255, 255, 0.05)';
+                  e.target.style.borderColor = '#b00055';
+                  e.target.style.background = 'rgba(60, 6, 22, 0.045)';
                 }}
               />
             </div>
@@ -2918,10 +2387,10 @@ const PhotoElementRandomizer = () => {
                   marginBottom: '8px',
                   fontSize: '14px',
                   fontWeight: '500',
-                  color: '#ffffff'
+                  color: '#3c0616'
                 }}
               >
-                Prompt Text <span style={{ color: '#ef4444' }}>*</span>
+                Prompt Text <span style={{ color: '#b3001f' }}>*</span>
               </label>
               <textarea
                 value={newOptionText}
@@ -2931,24 +2400,24 @@ const PhotoElementRandomizer = () => {
                   width: '100%',
                   minHeight: '200px',
                   padding: '12px',
-                  background: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid rgba(139, 92, 246, 0.3)',
+                  background: 'rgba(60, 6, 22, 0.045)',
+                  border: '1px solid #b00055',
                   borderRadius: '10px',
                   fontSize: '15px',
                   fontFamily: 'inherit',
                   resize: 'vertical',
-                  color: '#ffffff',
+                  color: '#3c0616',
                   boxSizing: 'border-box',
                   outline: 'none',
                   transition: 'all 0.2s ease'
                 }}
                 onFocus={(e) => {
-                  e.target.style.borderColor = '#8b5cf6';
-                  e.target.style.background = 'rgba(255, 255, 255, 0.08)';
+                  e.target.style.borderColor = '#b00055';
+                  e.target.style.background = 'rgba(60, 6, 22, 0.072)';
                 }}
                 onBlur={(e) => {
-                  e.target.style.borderColor = 'rgba(139, 92, 246, 0.3)';
-                  e.target.style.background = 'rgba(255, 255, 255, 0.05)';
+                  e.target.style.borderColor = '#b00055';
+                  e.target.style.background = 'rgba(60, 6, 22, 0.045)';
                 }}
               />
             </div>
@@ -2961,22 +2430,22 @@ const PhotoElementRandomizer = () => {
                 }}
                 style={{
                   padding: '12px 24px',
-                  background: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid rgba(139, 92, 246, 0.3)',
+                  background: 'rgba(60, 6, 22, 0.045)',
+                  border: '1px solid #b00055',
                   borderRadius: '10px',
                   cursor: 'pointer',
                   fontSize: '14px',
                   fontWeight: '500',
-                  color: '#ffffff',
+                  color: '#3c0616',
                   transition: 'all 0.2s ease'
                 }}
                 onMouseEnter={(e) => {
-                  e.target.style.background = 'rgba(255, 255, 255, 0.1)';
-                  e.target.style.borderColor = '#8b5cf6';
+                  e.target.style.background = 'rgba(60, 6, 22, 0.09)';
+                  e.target.style.borderColor = '#b00055';
                 }}
                 onMouseLeave={(e) => {
-                  e.target.style.background = 'rgba(255, 255, 255, 0.05)';
-                  e.target.style.borderColor = 'rgba(139, 92, 246, 0.3)';
+                  e.target.style.background = 'rgba(60, 6, 22, 0.045)';
+                  e.target.style.borderColor = '#b00055';
                 }}
               >
                 Cancel
@@ -2987,29 +2456,29 @@ const PhotoElementRandomizer = () => {
                 style={{
                   padding: '12px 24px',
                   background: (newOptionText.trim() && newOptionTitle.trim())
-                    ? 'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)'
-                    : 'rgba(139, 92, 246, 0.3)',
+                    ? 'linear-gradient(135deg, #ff5aa5 0%, #ff5aa5 100%)'
+                    : 'rgba(255, 74, 156, 0.54)',
                   border: 'none',
                   borderRadius: '10px',
                   cursor: (newOptionText.trim() && newOptionTitle.trim()) ? 'pointer' : 'not-allowed',
                   fontSize: '14px',
                   fontWeight: '600',
-                  color: '#ffffff',
+                  color: '#3c0616',
                   transition: 'all 0.2s ease',
                   boxShadow: (newOptionText.trim() && newOptionTitle.trim()) 
-                    ? '0 4px 12px rgba(139, 92, 246, 0.4)' 
+                    ? '0 4px 12px rgba(60, 6, 22, 0.18)' 
                     : 'none'
                 }}
                 onMouseEnter={(e) => {
                   if (newOptionText.trim() && newOptionTitle.trim()) {
                     e.target.style.transform = 'translateY(-2px)';
-                    e.target.style.boxShadow = '0 6px 16px rgba(139, 92, 246, 0.5)';
+                    e.target.style.boxShadow = '0 6px 16px rgba(60, 6, 22, 0.23)';
                   }
                 }}
                 onMouseLeave={(e) => {
                   if (newOptionText.trim() && newOptionTitle.trim()) {
                     e.target.style.transform = 'translateY(0)';
-                    e.target.style.boxShadow = '0 4px 12px rgba(139, 92, 246, 0.4)';
+                    e.target.style.boxShadow = '0 4px 12px rgba(60, 6, 22, 0.18)';
                   }
                 }}
               >
@@ -3029,7 +2498,7 @@ const PhotoElementRandomizer = () => {
             left: 0,
             right: 0,
             bottom: 0,
-            background: 'rgba(0,0,0,0.5)',
+            background: 'rgba(150, 0, 74, 0.72)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -3046,7 +2515,7 @@ const PhotoElementRandomizer = () => {
               width: '90%',
               maxHeight: '80vh',
               overflow: 'auto',
-              boxShadow: '0 8px 32px rgba(0,0,0,0.2)'
+              boxShadow: '0 8px 32px rgba(60, 6, 22, 0.09)'
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -3055,7 +2524,7 @@ const PhotoElementRandomizer = () => {
                 margin: '0 0 16px 0',
                 fontSize: '18px',
                 fontWeight: '600',
-                color: '#2c2c2c'
+                color: '#3c0616'
               }}
             >
               Hidden Options - {categoryDisplayNames[showHiddenOptionsModal]}
@@ -3067,7 +2536,7 @@ const PhotoElementRandomizer = () => {
               
               if (hidden.length === 0) {
                 return (
-                  <p style={{ color: '#6b6b6b', margin: 0 }}>
+                  <p style={{ color: '#74283f', margin: 0 }}>
                     No hidden options for this category.
                   </p>
                 );
@@ -3092,7 +2561,7 @@ const PhotoElementRandomizer = () => {
                         key={idx}
                         style={{
                           padding: '12px',
-                          background: '#f5f5f5',
+                          background: '#ffffff',
                           borderRadius: '8px',
                           display: 'flex',
                           justifyContent: 'space-between',
@@ -3103,8 +2572,8 @@ const PhotoElementRandomizer = () => {
                         <p
                           style={{
                             margin: 0,
-                            fontSize: '13px',
-                            color: '#2c2c2c',
+                            fontSize: '14px',
+                            color: '#3c0616',
                             flex: 1,
                             wordBreak: 'break-word'
                           }}
@@ -3115,11 +2584,11 @@ const PhotoElementRandomizer = () => {
                           onClick={() => unhideOption(showHiddenOptionsModal, hiddenValue)}
                           style={{
                             padding: '6px 12px',
-                            background: 'linear-gradient(135deg, #10b981 0%, #22c55e 100%)',
+                            background: 'linear-gradient(135deg, #8fdc72 0%, #8fdc72 100%)',
                             border: 'none',
                             borderRadius: '6px',
                             cursor: 'pointer',
-                            fontSize: '12px',
+                            fontSize: '14px',
                             fontWeight: '500',
                             color: 'white',
                             flexShrink: 0
@@ -3139,12 +2608,12 @@ const PhotoElementRandomizer = () => {
                 style={{
                   padding: '10px 20px',
                   background: 'transparent',
-                  border: '1px solid rgba(0,0,0,0.2)',
+                  border: '1px solid #e0b488',
                   borderRadius: '8px',
                   cursor: 'pointer',
                   fontSize: '14px',
                   fontWeight: '500',
-                  color: '#2c2c2c'
+                  color: '#3c0616'
                 }}
               >
                 Close
@@ -3163,7 +2632,7 @@ const PhotoElementRandomizer = () => {
             left: 0,
             right: 0,
             bottom: 0,
-            background: 'rgba(0, 0, 0, 0.75)',
+            background: 'rgba(150, 0, 74, 0.72)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -3178,15 +2647,15 @@ const PhotoElementRandomizer = () => {
         >
           <div
             style={{
-              background: 'linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%)',
+              background: 'linear-gradient(135deg, #fff1dc 0%, #fff1dc 100%)',
               borderRadius: '20px',
               padding: '32px',
               maxWidth: '600px',
               width: '90%',
               maxHeight: '90vh',
               overflow: 'auto',
-              boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(139, 92, 246, 0.2)',
-              border: '1px solid rgba(139, 92, 246, 0.3)'
+              boxShadow: '0 20px 60px rgba(60, 6, 22, 0.23), 0 0 0 1px rgba(60, 6, 22, 0.09)',
+              border: '1px solid #b00055'
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -3196,7 +2665,7 @@ const PhotoElementRandomizer = () => {
                   margin: 0,
                   fontSize: '20px',
                   fontWeight: '600',
-                  color: '#ffffff'
+                  color: '#3c0616'
                 }}
               >
                 {editingSet ? 'Edit Saved Setup' : 'Save Current Setup'}
@@ -3208,7 +2677,7 @@ const PhotoElementRandomizer = () => {
                   setEditingSet(null);
                 }}
                 style={{
-                  background: 'rgba(255, 255, 255, 0.1)',
+                  background: 'rgba(60, 6, 22, 0.09)',
                   border: 'none',
                   borderRadius: '8px',
                   width: '32px',
@@ -3217,14 +2686,14 @@ const PhotoElementRandomizer = () => {
                   alignItems: 'center',
                   justifyContent: 'center',
                   cursor: 'pointer',
-                  color: '#ffffff',
+                  color: '#3c0616',
                   transition: 'all 0.2s ease'
                 }}
                 onMouseEnter={(e) => {
-                  e.target.style.background = 'rgba(255, 255, 255, 0.2)';
+                  e.target.style.background = 'rgba(60, 6, 22, 0.18)';
                 }}
                 onMouseLeave={(e) => {
-                  e.target.style.background = 'rgba(255, 255, 255, 0.1)';
+                  e.target.style.background = 'rgba(60, 6, 22, 0.09)';
                 }}
               >
                 <X size={18} />
@@ -3239,10 +2708,10 @@ const PhotoElementRandomizer = () => {
                     marginBottom: '8px',
                     fontSize: '14px',
                     fontWeight: '500',
-                    color: '#ffffff'
+                    color: '#3c0616'
                   }}
                 >
-                  Name <span style={{ color: '#ef4444' }}>*</span>
+                  Name <span style={{ color: '#b3001f' }}>*</span>
                 </label>
                 <input
                   type="text"
@@ -3252,11 +2721,11 @@ const PhotoElementRandomizer = () => {
                   style={{
                     width: '100%',
                     padding: '12px',
-                    background: 'rgba(255, 255, 255, 0.1)',
-                    border: '1px solid rgba(139, 92, 246, 0.3)',
+                    background: 'rgba(60, 6, 22, 0.09)',
+                    border: '1px solid #b00055',
                     borderRadius: '8px',
                     fontSize: '14px',
-                    color: '#ffffff',
+                    color: '#3c0616',
                     fontFamily: 'inherit'
                   }}
                 />
@@ -3269,7 +2738,7 @@ const PhotoElementRandomizer = () => {
                     marginBottom: '8px',
                     fontSize: '14px',
                     fontWeight: '500',
-                    color: '#ffffff'
+                    color: '#3c0616'
                   }}
                 >
                   Description
@@ -3282,11 +2751,11 @@ const PhotoElementRandomizer = () => {
                   style={{
                     width: '100%',
                     padding: '12px',
-                    background: 'rgba(255, 255, 255, 0.1)',
-                    border: '1px solid rgba(139, 92, 246, 0.3)',
+                    background: 'rgba(60, 6, 22, 0.09)',
+                    border: '1px solid #b00055',
                     borderRadius: '8px',
                     fontSize: '14px',
-                    color: '#ffffff',
+                    color: '#3c0616',
                     fontFamily: 'inherit',
                     resize: 'vertical'
                   }}
@@ -3300,7 +2769,7 @@ const PhotoElementRandomizer = () => {
                     marginBottom: '8px',
                     fontSize: '14px',
                     fontWeight: '500',
-                    color: '#ffffff'
+                    color: '#3c0616'
                   }}
                 >
                   Tags (comma-separated)
@@ -3313,11 +2782,11 @@ const PhotoElementRandomizer = () => {
                   style={{
                     width: '100%',
                     padding: '12px',
-                    background: 'rgba(255, 255, 255, 0.1)',
-                    border: '1px solid rgba(139, 92, 246, 0.3)',
+                    background: 'rgba(60, 6, 22, 0.09)',
+                    border: '1px solid #b00055',
                     borderRadius: '8px',
                     fontSize: '14px',
-                    color: '#ffffff',
+                    color: '#3c0616',
                     fontFamily: 'inherit'
                   }}
                 />
@@ -3331,7 +2800,7 @@ const PhotoElementRandomizer = () => {
                     gap: '12px',
                     fontSize: '14px',
                     fontWeight: '500',
-                    color: '#ffffff',
+                    color: '#3c0616',
                     cursor: 'pointer'
                   }}
                 >
@@ -3358,20 +2827,20 @@ const PhotoElementRandomizer = () => {
                   }}
                   style={{
                     padding: '10px 20px',
-                    background: 'rgba(255, 255, 255, 0.1)',
-                    border: '1px solid rgba(255, 255, 255, 0.2)',
+                    background: 'rgba(60, 6, 22, 0.09)',
+                    border: '1px solid #e0b488',
                     borderRadius: '8px',
                     cursor: 'pointer',
                     fontSize: '14px',
                     fontWeight: '500',
-                    color: '#ffffff',
+                    color: '#3c0616',
                     transition: 'all 0.2s ease'
                   }}
                   onMouseEnter={(e) => {
-                    e.target.style.background = 'rgba(255, 255, 255, 0.2)';
+                    e.target.style.background = 'rgba(60, 6, 22, 0.18)';
                   }}
                   onMouseLeave={(e) => {
-                    e.target.style.background = 'rgba(255, 255, 255, 0.1)';
+                    e.target.style.background = 'rgba(60, 6, 22, 0.09)';
                   }}
                 >
                   Cancel
@@ -3382,14 +2851,14 @@ const PhotoElementRandomizer = () => {
                   style={{
                     padding: '10px 20px',
                     background: saveFormData.name.trim()
-                      ? 'linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%)'
-                      : 'rgba(255, 255, 255, 0.1)',
+                      ? 'linear-gradient(135deg, #ff5aa5 0%, #ff5aa5 100%)'
+                      : 'rgba(60, 6, 22, 0.09)',
                     border: 'none',
                     borderRadius: '8px',
                     cursor: saveFormData.name.trim() ? 'pointer' : 'not-allowed',
                     fontSize: '14px',
                     fontWeight: '500',
-                    color: '#ffffff',
+                    color: '#3c0616',
                     transition: 'all 0.2s ease'
                   }}
                   onMouseEnter={(e) => {
@@ -3418,7 +2887,7 @@ const PhotoElementRandomizer = () => {
             left: 0,
             right: 0,
             bottom: 0,
-            background: 'rgba(0, 0, 0, 0.75)',
+            background: 'rgba(150, 0, 74, 0.72)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -3432,15 +2901,15 @@ const PhotoElementRandomizer = () => {
         >
           <div
             style={{
-              background: 'linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%)',
+              background: 'linear-gradient(135deg, #fff1dc 0%, #fff1dc 100%)',
               borderRadius: '20px',
               padding: '32px',
               maxWidth: '700px',
               width: '90%',
               maxHeight: '90vh',
               overflow: 'auto',
-              boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(139, 92, 246, 0.2)',
-              border: '1px solid rgba(139, 92, 246, 0.3)'
+              boxShadow: '0 20px 60px rgba(60, 6, 22, 0.23), 0 0 0 1px rgba(60, 6, 22, 0.09)',
+              border: '1px solid #b00055'
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -3450,7 +2919,7 @@ const PhotoElementRandomizer = () => {
                   margin: 0,
                   fontSize: '20px',
                   fontWeight: '600',
-                  color: '#ffffff'
+                  color: '#3c0616'
                 }}
               >
                 Create Set
@@ -3461,7 +2930,7 @@ const PhotoElementRandomizer = () => {
                   setCreateSetFormData({ name: '', promptText: '', category: '' });
                 }}
                 style={{
-                  background: 'rgba(255, 255, 255, 0.1)',
+                  background: 'rgba(60, 6, 22, 0.09)',
                   border: 'none',
                   borderRadius: '8px',
                   width: '32px',
@@ -3470,14 +2939,14 @@ const PhotoElementRandomizer = () => {
                   alignItems: 'center',
                   justifyContent: 'center',
                   cursor: 'pointer',
-                  color: '#ffffff',
+                  color: '#3c0616',
                   transition: 'all 0.2s ease'
                 }}
                 onMouseEnter={(e) => {
-                  e.target.style.background = 'rgba(255, 255, 255, 0.2)';
+                  e.target.style.background = 'rgba(60, 6, 22, 0.18)';
                 }}
                 onMouseLeave={(e) => {
-                  e.target.style.background = 'rgba(255, 255, 255, 0.1)';
+                  e.target.style.background = 'rgba(60, 6, 22, 0.09)';
                 }}
               >
                 <X size={18} />
@@ -3485,7 +2954,7 @@ const PhotoElementRandomizer = () => {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-              <p style={{ margin: 0, fontSize: '14px', color: 'rgba(255, 255, 255, 0.7)', marginBottom: '8px' }}>
+              <p style={{ margin: 0, fontSize: '14px', color: '#3c0616', marginBottom: '8px' }}>
                 Enter your custom prompt and assign it to a category. This will be saved to your account so you can easily access it later by clicking buttons.
               </p>
 
@@ -3496,10 +2965,10 @@ const PhotoElementRandomizer = () => {
                     marginBottom: '8px',
                     fontSize: '14px',
                     fontWeight: '500',
-                    color: '#ffffff'
+                    color: '#3c0616'
                   }}
                 >
-                  Name <span style={{ color: '#ef4444' }}>*</span>
+                  Name <span style={{ color: '#b3001f' }}>*</span>
                 </label>
                 <input
                   type="text"
@@ -3509,11 +2978,11 @@ const PhotoElementRandomizer = () => {
                   style={{
                     width: '100%',
                     padding: '12px',
-                    background: 'rgba(255, 255, 255, 0.1)',
-                    border: '1px solid rgba(139, 92, 246, 0.3)',
+                    background: 'rgba(60, 6, 22, 0.09)',
+                    border: '1px solid #b00055',
                     borderRadius: '8px',
                     fontSize: '14px',
-                    color: '#ffffff',
+                    color: '#3c0616',
                     fontFamily: 'inherit'
                   }}
                 />
@@ -3526,10 +2995,10 @@ const PhotoElementRandomizer = () => {
                     marginBottom: '8px',
                     fontSize: '14px',
                     fontWeight: '500',
-                    color: '#ffffff'
+                    color: '#3c0616'
                   }}
                 >
-                  Category <span style={{ color: '#ef4444' }}>*</span>
+                  Category <span style={{ color: '#b3001f' }}>*</span>
                 </label>
                 <select
                   value={createSetFormData.category}
@@ -3537,18 +3006,18 @@ const PhotoElementRandomizer = () => {
                   style={{
                     width: '100%',
                     padding: '12px',
-                    background: 'rgba(255, 255, 255, 0.1)',
-                    border: '1px solid rgba(139, 92, 246, 0.3)',
+                    background: 'rgba(60, 6, 22, 0.09)',
+                    border: '1px solid #b00055',
                     borderRadius: '8px',
                     fontSize: '14px',
-                    color: '#ffffff',
+                    color: '#3c0616',
                     fontFamily: 'inherit',
                     cursor: 'pointer'
                   }}
                 >
                   <option value="">Select a category...</option>
                   {Object.keys(categories).map((categoryKey) => (
-                    <option key={categoryKey} value={categoryKey} style={{ background: '#1a1a2e', color: '#ffffff' }}>
+                    <option key={categoryKey} value={categoryKey} style={{ background: '#fff1dc', color: '#3c0616' }}>
                       {categoryDisplayNames[categoryKey] || categoryKey}
                     </option>
                   ))}
@@ -3562,10 +3031,10 @@ const PhotoElementRandomizer = () => {
                     marginBottom: '8px',
                     fontSize: '14px',
                     fontWeight: '500',
-                    color: '#ffffff'
+                    color: '#3c0616'
                   }}
                 >
-                  Prompt Text <span style={{ color: '#ef4444' }}>*</span>
+                  Prompt Text <span style={{ color: '#b3001f' }}>*</span>
                 </label>
                 <textarea
                   value={createSetFormData.promptText}
@@ -3575,16 +3044,16 @@ const PhotoElementRandomizer = () => {
                   style={{
                     width: '100%',
                     padding: '12px',
-                    background: 'rgba(255, 255, 255, 0.1)',
-                    border: '1px solid rgba(139, 92, 246, 0.3)',
+                    background: 'rgba(60, 6, 22, 0.09)',
+                    border: '1px solid #b00055',
                     borderRadius: '8px',
                     fontSize: '14px',
-                    color: '#ffffff',
+                    color: '#3c0616',
                     fontFamily: 'inherit',
                     resize: 'vertical'
                   }}
                 />
-                <p style={{ margin: '8px 0 0', fontSize: '12px', color: 'rgba(255, 255, 255, 0.5)' }}>
+                <p style={{ margin: '8px 0 0', fontSize: '14px', color: '#74283f' }}>
                   You can paste a long prompt from ChatGPT or write your own. This will be saved to the selected category and appear as a button you can click.
                 </p>
               </div>
@@ -3597,20 +3066,20 @@ const PhotoElementRandomizer = () => {
                   }}
                   style={{
                     padding: '10px 20px',
-                    background: 'rgba(255, 255, 255, 0.1)',
-                    border: '1px solid rgba(255, 255, 255, 0.2)',
+                    background: 'rgba(60, 6, 22, 0.09)',
+                    border: '1px solid #e0b488',
                     borderRadius: '8px',
                     cursor: 'pointer',
                     fontSize: '14px',
                     fontWeight: '500',
-                    color: '#ffffff',
+                    color: '#3c0616',
                     transition: 'all 0.2s ease'
                   }}
                   onMouseEnter={(e) => {
-                    e.target.style.background = 'rgba(255, 255, 255, 0.2)';
+                    e.target.style.background = 'rgba(60, 6, 22, 0.18)';
                   }}
                   onMouseLeave={(e) => {
-                    e.target.style.background = 'rgba(255, 255, 255, 0.1)';
+                    e.target.style.background = 'rgba(60, 6, 22, 0.09)';
                   }}
                 >
                   Cancel
@@ -3621,14 +3090,14 @@ const PhotoElementRandomizer = () => {
                   style={{
                     padding: '10px 20px',
                     background: (createSetFormData.name.trim() && createSetFormData.promptText.trim() && createSetFormData.category)
-                      ? 'linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%)'
-                      : 'rgba(255, 255, 255, 0.1)',
+                      ? 'linear-gradient(135deg, #ff5aa5 0%, #ff5aa5 100%)'
+                      : 'rgba(60, 6, 22, 0.09)',
                     border: 'none',
                     borderRadius: '8px',
                     cursor: (createSetFormData.name.trim() && createSetFormData.promptText.trim() && createSetFormData.category) ? 'pointer' : 'not-allowed',
                     fontSize: '14px',
                     fontWeight: '500',
-                    color: '#ffffff',
+                    color: '#3c0616',
                     transition: 'all 0.2s ease'
                   }}
                   onMouseEnter={(e) => {
@@ -3658,7 +3127,7 @@ const PhotoElementRandomizer = () => {
               left: 0,
               right: 0,
               bottom: 0,
-              background: 'rgba(0, 0, 0, 0.5)',
+              background: 'rgba(150, 0, 74, 0.72)',
               zIndex: 10000,
               backdropFilter: 'blur(2px)'
             }}
@@ -3672,19 +3141,19 @@ const PhotoElementRandomizer = () => {
               bottom: 0,
               width: '400px',
               maxWidth: '90vw',
-              background: 'linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%)',
-              boxShadow: '-4px 0 20px rgba(0, 0, 0, 0.3)',
+              background: 'linear-gradient(135deg, #fff1dc 0%, #fff1dc 100%)',
+              boxShadow: '-4px 0 20px rgba(60, 6, 22, 0.14)',
               zIndex: 10001,
               display: 'flex',
               flexDirection: 'column',
-              borderLeft: '1px solid rgba(139, 92, 246, 0.3)'
+              borderLeft: '1px solid #b00055'
             }}
           >
           {/* Header */}
           <div
             style={{
               padding: '20px',
-              borderBottom: '1px solid rgba(139, 92, 246, 0.2)',
+              borderBottom: '1px solid #b00055',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center'
@@ -3695,7 +3164,7 @@ const PhotoElementRandomizer = () => {
                 margin: 0,
                 fontSize: '18px',
                 fontWeight: '600',
-                color: '#ffffff'
+                color: '#3c0616'
               }}
             >
               My Saved Sets
@@ -3703,7 +3172,7 @@ const PhotoElementRandomizer = () => {
             <button
               onClick={() => setSavedSetsSidebarOpen(false)}
               style={{
-                background: 'rgba(255, 255, 255, 0.1)',
+                background: 'rgba(60, 6, 22, 0.09)',
                 border: 'none',
                 borderRadius: '8px',
                 width: '32px',
@@ -3712,14 +3181,14 @@ const PhotoElementRandomizer = () => {
                 alignItems: 'center',
                 justifyContent: 'center',
                 cursor: 'pointer',
-                color: '#ffffff',
+                color: '#3c0616',
                 transition: 'all 0.2s ease'
               }}
               onMouseEnter={(e) => {
-                e.target.style.background = 'rgba(255, 255, 255, 0.2)';
+                e.target.style.background = 'rgba(60, 6, 22, 0.18)';
               }}
               onMouseLeave={(e) => {
-                e.target.style.background = 'rgba(255, 255, 255, 0.1)';
+                e.target.style.background = 'rgba(60, 6, 22, 0.09)';
               }}
             >
               <X size={18} />
@@ -3736,10 +3205,10 @@ const PhotoElementRandomizer = () => {
           >
             {loadingSavedSets ? (
               <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '40px' }}>
-                <Loader2 size={32} style={{ color: '#8b5cf6', animation: 'spin 1s linear infinite' }} />
+                <Loader2 size={32} style={{ color: '#b00055', animation: 'spin 1s linear infinite' }} />
               </div>
             ) : savedSets.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '40px', color: 'rgba(255, 255, 255, 0.6)' }}>
+              <div style={{ textAlign: 'center', padding: '40px', color: '#3c0616' }}>
                 <p style={{ margin: 0 }}>No saved sets yet.</p>
                 <p style={{ margin: '8px 0 0 0', fontSize: '14px' }}>Save your first setup to get started!</p>
               </div>
@@ -3770,19 +3239,19 @@ const PhotoElementRandomizer = () => {
                     <div
                       key={set.id}
                       style={{
-                        background: 'rgba(255, 255, 255, 0.05)',
-                        border: '1px solid rgba(139, 92, 246, 0.2)',
+                        background: 'rgba(60, 6, 22, 0.045)',
+                        border: '1px solid #b00055',
                         borderRadius: '12px',
                         padding: '16px',
                         transition: 'all 0.2s ease'
                       }}
                       onMouseEnter={(e) => {
-                        e.currentTarget.style.background = 'rgba(255, 255, 255, 0.08)';
-                        e.currentTarget.style.borderColor = 'rgba(139, 92, 246, 0.4)';
+                        e.currentTarget.style.background = 'rgba(60, 6, 22, 0.072)';
+                        e.currentTarget.style.borderColor = '#b00055';
                       }}
                       onMouseLeave={(e) => {
-                        e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
-                        e.currentTarget.style.borderColor = 'rgba(139, 92, 246, 0.2)';
+                        e.currentTarget.style.background = 'rgba(60, 6, 22, 0.045)';
+                        e.currentTarget.style.borderColor = '#b00055';
                       }}
                     >
                       <div style={{ marginBottom: '12px' }}>
@@ -3792,7 +3261,7 @@ const PhotoElementRandomizer = () => {
                               margin: 0,
                               fontSize: '16px',
                               fontWeight: '600',
-                              color: '#ffffff'
+                              color: '#3c0616'
                             }}
                           >
                             {set.name}
@@ -3800,10 +3269,10 @@ const PhotoElementRandomizer = () => {
                           {set.isPublic && (
                             <span
                               style={{
-                                fontSize: '10px',
+                                fontSize: '14px',
                                 padding: '2px 8px',
-                                background: 'rgba(139, 92, 246, 0.3)',
-                                color: '#a78bfa',
+                                background: 'rgba(255, 74, 156, 0.54)',
+                                color: '#b00055',
                                 borderRadius: '10px',
                                 fontWeight: '500'
                               }}
@@ -3815,8 +3284,8 @@ const PhotoElementRandomizer = () => {
                         <p
                           style={{
                             margin: '4px 0',
-                            fontSize: '12px',
-                            color: 'rgba(255, 255, 255, 0.5)'
+                            fontSize: '14px',
+                            color: '#74283f'
                           }}
                         >
                           {dateStr}
@@ -3825,8 +3294,8 @@ const PhotoElementRandomizer = () => {
                           <p
                             style={{
                               margin: '8px 0 0 0',
-                              fontSize: '13px',
-                              color: 'rgba(255, 255, 255, 0.7)',
+                              fontSize: '14px',
+                              color: '#3c0616',
                               lineHeight: '1.4'
                             }}
                           >
@@ -3837,8 +3306,8 @@ const PhotoElementRandomizer = () => {
                           <p
                             style={{
                               margin: '8px 0 0 0',
-                              fontSize: '11px',
-                              color: 'rgba(255, 255, 255, 0.4)',
+                              fontSize: '14px',
+                              color: '#74283f',
                               fontStyle: 'italic'
                             }}
                           >
@@ -3852,13 +3321,13 @@ const PhotoElementRandomizer = () => {
                           onClick={() => loadSavedSetup(set)}
                           style={{
                             padding: '6px 12px',
-                            background: 'linear-gradient(135deg, #10b981 0%, #22c55e 100%)',
+                            background: 'linear-gradient(135deg, #8fdc72 0%, #8fdc72 100%)',
                             border: 'none',
                             borderRadius: '6px',
                             cursor: 'pointer',
-                            fontSize: '12px',
+                            fontSize: '14px',
                             fontWeight: '500',
-                            color: '#ffffff',
+                            color: '#3c0616',
                             display: 'flex',
                             alignItems: 'center',
                             gap: '4px',
@@ -3878,23 +3347,23 @@ const PhotoElementRandomizer = () => {
                           onClick={() => handleEditSet(set)}
                           style={{
                             padding: '6px 12px',
-                            background: 'rgba(139, 92, 246, 0.3)',
-                            border: '1px solid rgba(139, 92, 246, 0.5)',
+                            background: 'rgba(255, 74, 156, 0.54)',
+                            border: '1px solid #b00055',
                             borderRadius: '6px',
                             cursor: 'pointer',
-                            fontSize: '12px',
+                            fontSize: '14px',
                             fontWeight: '500',
-                            color: '#a78bfa',
+                            color: '#b00055',
                             display: 'flex',
                             alignItems: 'center',
                             gap: '4px',
                             transition: 'all 0.2s ease'
                           }}
                           onMouseEnter={(e) => {
-                            e.target.style.background = 'rgba(139, 92, 246, 0.4)';
+                            e.target.style.background = 'rgba(255, 74, 156, 0.7)';
                           }}
                           onMouseLeave={(e) => {
-                            e.target.style.background = 'rgba(139, 92, 246, 0.3)';
+                            e.target.style.background = 'rgba(255, 74, 156, 0.54)';
                           }}
                         >
                           <Edit2 size={14} />
@@ -3905,23 +3374,23 @@ const PhotoElementRandomizer = () => {
                             onClick={() => handleShareSet(set)}
                             style={{
                               padding: '6px 12px',
-                              background: 'rgba(139, 92, 246, 0.3)',
-                              border: '1px solid rgba(139, 92, 246, 0.5)',
+                              background: 'rgba(255, 74, 156, 0.54)',
+                              border: '1px solid #b00055',
                               borderRadius: '6px',
                               cursor: 'pointer',
-                              fontSize: '12px',
+                              fontSize: '14px',
                               fontWeight: '500',
-                              color: '#a78bfa',
+                              color: '#b00055',
                               display: 'flex',
                               alignItems: 'center',
                               gap: '4px',
                               transition: 'all 0.2s ease'
                             }}
                             onMouseEnter={(e) => {
-                              e.target.style.background = 'rgba(139, 92, 246, 0.4)';
+                              e.target.style.background = 'rgba(255, 74, 156, 0.7)';
                             }}
                             onMouseLeave={(e) => {
-                              e.target.style.background = 'rgba(139, 92, 246, 0.3)';
+                              e.target.style.background = 'rgba(255, 74, 156, 0.54)';
                             }}
                           >
                             <Share2 size={14} />
@@ -3932,23 +3401,23 @@ const PhotoElementRandomizer = () => {
                           onClick={() => setDeleteConfirmOpen(set.id)}
                           style={{
                             padding: '6px 12px',
-                            background: 'rgba(239, 68, 68, 0.2)',
-                            border: '1px solid rgba(239, 68, 68, 0.4)',
+                            background: 'rgba(216, 50, 74, 0.38)',
+                            border: '1px solid #d8324a',
                             borderRadius: '6px',
                             cursor: 'pointer',
-                            fontSize: '12px',
+                            fontSize: '14px',
                             fontWeight: '500',
-                            color: '#f87171',
+                            color: '#b3001f',
                             display: 'flex',
                             alignItems: 'center',
                             gap: '4px',
                             transition: 'all 0.2s ease'
                           }}
                           onMouseEnter={(e) => {
-                            e.target.style.background = 'rgba(239, 68, 68, 0.3)';
+                            e.target.style.background = 'rgba(216, 50, 74, 0.54)';
                           }}
                           onMouseLeave={(e) => {
-                            e.target.style.background = 'rgba(239, 68, 68, 0.2)';
+                            e.target.style.background = 'rgba(216, 50, 74, 0.38)';
                           }}
                         >
                           <Trash2 size={14} />
@@ -3975,7 +3444,7 @@ const PhotoElementRandomizer = () => {
               left: 0,
               right: 0,
               bottom: 0,
-              background: 'rgba(0, 0, 0, 0.5)',
+              background: 'rgba(150, 0, 74, 0.72)',
               zIndex: 10000,
               backdropFilter: 'blur(2px)'
             }}
@@ -3994,32 +3463,32 @@ const PhotoElementRandomizer = () => {
               bottom: 0,
               width: '500px',
               maxWidth: '90vw',
-              background: 'linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%)',
-              boxShadow: '-4px 0 20px rgba(0, 0, 0, 0.3)',
+              background: 'linear-gradient(135deg, #fff1dc 0%, #fff1dc 100%)',
+              boxShadow: '-4px 0 20px rgba(60, 6, 22, 0.14)',
               zIndex: 10001,
               display: 'flex',
               flexDirection: 'column',
-              borderLeft: '1px solid rgba(251, 191, 36, 0.3)'
+              borderLeft: '1px solid #d98a1c'
             }}
           >
             {/* Header */}
             <div
               style={{
                 padding: '20px',
-                borderBottom: '1px solid rgba(251, 191, 36, 0.2)',
+                borderBottom: '1px solid #d98a1c',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center'
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <Star size={20} style={{ color: '#fbbf24' }} />
+                <Star size={20} style={{ color: '#8a4200' }} />
                 <h3
                   style={{
                     margin: 0,
                     fontSize: '18px',
                     fontWeight: '600',
-                    color: '#ffffff'
+                    color: '#3c0616'
                   }}
                 >
                   My Favorite Prompts
@@ -4033,7 +3502,7 @@ const PhotoElementRandomizer = () => {
                   favoritesSnapshotRef.current = null;
                 }}
                 style={{
-                  background: 'rgba(255, 255, 255, 0.1)',
+                  background: 'rgba(60, 6, 22, 0.09)',
                   border: 'none',
                   borderRadius: '8px',
                   width: '32px',
@@ -4042,14 +3511,14 @@ const PhotoElementRandomizer = () => {
                   alignItems: 'center',
                   justifyContent: 'center',
                   cursor: 'pointer',
-                  color: '#ffffff',
+                  color: '#3c0616',
                   transition: 'all 0.2s ease'
                 }}
                 onMouseEnter={(e) => {
-                  e.target.style.background = 'rgba(255, 255, 255, 0.2)';
+                  e.target.style.background = 'rgba(60, 6, 22, 0.18)';
                 }}
                 onMouseLeave={(e) => {
-                  e.target.style.background = 'rgba(255, 255, 255, 0.1)';
+                  e.target.style.background = 'rgba(60, 6, 22, 0.09)';
                 }}
               >
                 <X size={18} />
@@ -4091,8 +3560,8 @@ const PhotoElementRandomizer = () => {
                 
                 if (categoryKeys.length === 0) {
                   return (
-                    <div style={{ textAlign: 'center', padding: '40px', color: 'rgba(255, 255, 255, 0.6)' }}>
-                      <Star size={48} style={{ color: 'rgba(251, 191, 36, 0.3)', margin: '0 auto 16px' }} />
+                    <div style={{ textAlign: 'center', padding: '40px', color: '#3c0616' }}>
+                      <Star size={48} style={{ color: '#8a4200', margin: '0 auto 16px' }} />
                       <p style={{ margin: 0, fontSize: '16px' }}>No favorite prompts yet.</p>
                       <p style={{ margin: '8px 0 0 0', fontSize: '14px' }}>Star prompts you like to add them here!</p>
                     </div>
@@ -4110,7 +3579,7 @@ const PhotoElementRandomizer = () => {
                               margin: '0 0 12px 0',
                               fontSize: '14px',
                               fontWeight: '600',
-                              color: '#fbbf24',
+                              color: '#8a4200',
                               textTransform: 'uppercase',
                               letterSpacing: '0.5px'
                             }}
@@ -4130,11 +3599,11 @@ const PhotoElementRandomizer = () => {
                                   key={favoriteKey}
                                   style={{
                                     background: isSelected 
-                                      ? 'rgba(251, 191, 36, 0.15)' 
-                                      : 'rgba(255, 255, 255, 0.05)',
+                                      ? 'rgba(255, 178, 45, 0.3)' 
+                                      : 'rgba(60, 6, 22, 0.045)',
                                     border: isSelected
-                                      ? '1px solid rgba(251, 191, 36, 0.4)'
-                                      : '1px solid rgba(255, 255, 255, 0.1)',
+                                      ? '1px solid #d98a1c'
+                                      : '1px solid #e0b488',
                                     borderRadius: '8px',
                                     padding: '12px',
                                     cursor: 'pointer',
@@ -4156,14 +3625,14 @@ const PhotoElementRandomizer = () => {
                                   }}
                                   onMouseEnter={(e) => {
                                     if (!isSelected) {
-                                      e.currentTarget.style.background = 'rgba(255, 255, 255, 0.08)';
-                                      e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+                                      e.currentTarget.style.background = 'rgba(60, 6, 22, 0.072)';
+                                      e.currentTarget.style.borderColor = '#e0b488';
                                     }
                                   }}
                                   onMouseLeave={(e) => {
                                     if (!isSelected) {
-                                      e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
-                                      e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                                      e.currentTarget.style.background = 'rgba(60, 6, 22, 0.045)';
+                                      e.currentTarget.style.borderColor = '#e0b488';
                                     }
                                   }}
                                 >
@@ -4175,15 +3644,15 @@ const PhotoElementRandomizer = () => {
                                       style={{
                                         marginTop: '2px',
                                         cursor: 'pointer',
-                                        accentColor: '#fbbf24'
+                                        accentColor: '#8a4200'
                                       }}
                                     />
                                     <div style={{ flex: 1, minWidth: 0 }}>
                                       <div
                                         style={{
-                                          fontSize: '13px',
+                                          fontSize: '14px',
                                           fontWeight: '500',
-                                          color: '#ffffff',
+                                          color: '#3c0616',
                                           marginBottom: '4px',
                                           wordBreak: 'break-word'
                                         }}
@@ -4193,8 +3662,8 @@ const PhotoElementRandomizer = () => {
                                       {fullPrompt && (
                                         <div
                                           style={{
-                                            fontSize: '11px',
-                                            color: 'rgba(255, 255, 255, 0.5)',
+                                            fontSize: '14px',
+                                            color: '#74283f',
                                             lineHeight: '1.4',
                                             wordBreak: 'break-word',
                                             maxHeight: '60px',
@@ -4240,7 +3709,7 @@ const PhotoElementRandomizer = () => {
                                         display: 'flex',
                                         alignItems: 'center',
                                         justifyContent: 'center',
-                                        color: isUnfavorited ? '#52525b' : '#f43f5e',
+                                        color: isUnfavorited ? '#74283f' : '#b3001f',
                                         transition: 'color 200ms',
                                         flexShrink: 0,
                                         outline: 'none'
@@ -4249,7 +3718,7 @@ const PhotoElementRandomizer = () => {
                                     >
                                       <Heart 
                                         size={16} 
-                                        fill={isUnfavorited ? 'transparent' : '#f43f5e'} 
+                                        fill={isUnfavorited ? 'transparent' : '#b3001f'} 
                                         strokeWidth={2}
                                       />
                                     </button>
@@ -4271,12 +3740,12 @@ const PhotoElementRandomizer = () => {
               <div
                 style={{
                   padding: '16px 20px',
-                  borderTop: '1px solid rgba(251, 191, 36, 0.2)',
-                  background: 'rgba(251, 191, 36, 0.05)'
+                  borderTop: '1px solid #d98a1c',
+                  background: 'rgba(255, 178, 45, 0.14)'
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-                  <span style={{ fontSize: '13px', color: 'rgba(255, 255, 255, 0.7)' }}>
+                  <span style={{ fontSize: '14px', color: '#3c0616' }}>
                     {selectedFavorites.size} prompt{selectedFavorites.size !== 1 ? 's' : ''} selected
                   </span>
                 </div>
@@ -4285,27 +3754,27 @@ const PhotoElementRandomizer = () => {
                   style={{
                     width: '100%',
                     padding: '12px',
-                    background: 'linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)',
+                    background: 'linear-gradient(135deg, #ffc24d 0%, #ffc24d 100%)',
                     border: 'none',
                     borderRadius: '8px',
                     cursor: 'pointer',
                     fontSize: '14px',
                     fontWeight: '600',
-                    color: '#09090b',
+                    color: '#3c0616',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: '8px',
                     transition: 'all 0.2s ease',
-                    boxShadow: '0 4px 12px rgba(251, 191, 36, 0.3)'
+                    boxShadow: '0 4px 12px rgba(60, 6, 22, 0.14)'
                   }}
                   onMouseEnter={(e) => {
                     e.target.style.transform = 'translateY(-1px)';
-                    e.target.style.boxShadow = '0 6px 16px rgba(251, 191, 36, 0.4)';
+                    e.target.style.boxShadow = '0 6px 16px rgba(60, 6, 22, 0.18)';
                   }}
                   onMouseLeave={(e) => {
                     e.target.style.transform = 'translateY(0)';
-                    e.target.style.boxShadow = '0 4px 12px rgba(251, 191, 36, 0.3)';
+                    e.target.style.boxShadow = '0 4px 12px rgba(60, 6, 22, 0.14)';
                   }}
                 >
                   <Plus size={16} />
@@ -4326,7 +3795,7 @@ const PhotoElementRandomizer = () => {
             left: 0,
             right: 0,
             bottom: 0,
-            background: 'rgba(0, 0, 0, 0.75)',
+            background: 'rgba(150, 0, 74, 0.72)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -4337,13 +3806,13 @@ const PhotoElementRandomizer = () => {
         >
           <div
             style={{
-              background: 'linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%)',
+              background: 'linear-gradient(135deg, #fff1dc 0%, #fff1dc 100%)',
               borderRadius: '16px',
               padding: '24px',
               maxWidth: '400px',
               width: '90%',
-              boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(239, 68, 68, 0.3)',
-              border: '1px solid rgba(239, 68, 68, 0.3)'
+              boxShadow: '0 20px 60px rgba(60, 6, 22, 0.23), 0 0 0 1px rgba(60, 6, 22, 0.14)',
+              border: '1px solid #d8324a'
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -4352,7 +3821,7 @@ const PhotoElementRandomizer = () => {
                 margin: '0 0 16px 0',
                 fontSize: '18px',
                 fontWeight: '600',
-                color: '#ffffff'
+                color: '#3c0616'
               }}
             >
               Delete Saved Set?
@@ -4361,7 +3830,7 @@ const PhotoElementRandomizer = () => {
               style={{
                 margin: '0 0 24px 0',
                 fontSize: '14px',
-                color: 'rgba(255, 255, 255, 0.7)',
+                color: '#3c0616',
                 lineHeight: '1.5'
               }}
             >
@@ -4372,20 +3841,20 @@ const PhotoElementRandomizer = () => {
                 onClick={() => setDeleteConfirmOpen(null)}
                 style={{
                   padding: '10px 20px',
-                  background: 'rgba(255, 255, 255, 0.1)',
-                  border: '1px solid rgba(255, 255, 255, 0.2)',
+                  background: 'rgba(60, 6, 22, 0.09)',
+                  border: '1px solid #e0b488',
                   borderRadius: '8px',
                   cursor: 'pointer',
                   fontSize: '14px',
                   fontWeight: '500',
-                  color: '#ffffff',
+                  color: '#3c0616',
                   transition: 'all 0.2s ease'
                 }}
                 onMouseEnter={(e) => {
-                  e.target.style.background = 'rgba(255, 255, 255, 0.2)';
+                  e.target.style.background = 'rgba(60, 6, 22, 0.18)';
                 }}
                 onMouseLeave={(e) => {
-                  e.target.style.background = 'rgba(255, 255, 255, 0.1)';
+                  e.target.style.background = 'rgba(60, 6, 22, 0.09)';
                 }}
               >
                 Cancel
@@ -4394,13 +3863,13 @@ const PhotoElementRandomizer = () => {
                 onClick={() => handleDeleteSet(deleteConfirmOpen)}
                 style={{
                   padding: '10px 20px',
-                  background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
+                  background: 'linear-gradient(135deg, #ff9d84 0%, #ff9d84 100%)',
                   border: 'none',
                   borderRadius: '8px',
                   cursor: 'pointer',
                   fontSize: '14px',
                   fontWeight: '500',
-                  color: '#ffffff',
+                  color: '#3c0616',
                   transition: 'all 0.2s ease'
                 }}
                 onMouseEnter={(e) => {
@@ -4454,37 +3923,6 @@ const PhotoElementRandomizer = () => {
 
         /* Responsive — handled in styles.css */
       `}</style>
-
-      {/* Mobile Categories FAB - opens sidebar on mobile */}
-      <button
-        className="mobile-categories-fab"
-        onClick={() => setMobileSidebarOpen(prev => !prev)}
-        aria-label="Open categories"
-      >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><rect x="14" y="14" width="7" height="7" />
-        </svg>
-      </button>
-
-      {/* Word Buttons Bar - Fixed at bottom of page (outside layout-container) */}
-      {currentCategoryOptions.length > 0 && !statsModalOpen && !saveModalOpen && !addOptionModalOpen && !installedPackagesModalOpen && !createSetModalOpen && !showFirstTimeExperience && !buyCreditsModalOpen && (
-        <WordButtonBar
-          category={activeCategory}
-          options={currentCategoryOptions}
-          currentIndex={currentCategoryIndex}
-          categoryColor={categoryColors[activeCategory] || '#b39ddb'}
-          isIncluded={includedCategories[activeCategory] !== false}
-          onSelect={(index) => {
-            const position = positionInFullList(mergedCategories[activeCategory], currentCategoryOptions, index);
-            if (position !== -1) selectOption(activeCategory, position);
-          }}
-          categoryDisplayName={categoryDisplayNames[activeCategory]}
-          favorites={userFavorites}
-          onToggleFavorite={toggleFavorite}
-          isLoggedIn={!!user}
-          onTrash={(option, optionIndex, buttonElement) => trashOption(activeCategory, option, optionIndex, buttonElement)}
-        />
-      )}
 
       {/* Trash Animation */}
       {trashAnimation && (

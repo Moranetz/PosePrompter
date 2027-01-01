@@ -18,13 +18,7 @@ import {
   getUserPreferences,
 } from '../utils/personalizationService';
 
-// Category display names mapping
-const categoryDisplayNames = {
-  'Aesthetic': 'Aesthetic',
-  'FacialExpression': 'Facial Expression',
-  'Framing': 'Framing',
-  'Background': 'Background',
-};
+import { categoryDisplayNames } from '../data/categoryRegistry';
 
 const CategorySelectionModal = ({ 
   isOpen, 
@@ -522,7 +516,7 @@ const CategorySelectionModal = ({
         left: 0,
         right: 0,
         bottom: 0,
-        backgroundColor: 'rgba(0, 0, 0, 0.75)',
+        backgroundColor: 'rgba(150, 0, 74, 0.72)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -535,16 +529,16 @@ const CategorySelectionModal = ({
       <div
         className="modal-content"
         style={{
-          background: 'linear-gradient(135deg, var(--bg-primary, #09090b) 0%, var(--bg-elevated, #16161b) 100%)',
+          background: 'linear-gradient(135deg, var(--bg-primary, #fff1dc) 0%, var(--bg-elevated, #fff1dc) 100%)',
           borderRadius: '20px',
           padding: '0',
           maxWidth: '600px',
           width: '100%',
           maxHeight: '90vh',
           overflow: 'auto',
-          boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(139, 92, 246, 0.2)',
+          boxShadow: '0 20px 60px rgba(60, 6, 22, 0.23), 0 0 0 1px rgba(60, 6, 22, 0.09)',
           position: 'relative',
-          border: '1px solid rgba(139, 92, 246, 0.3)',
+          border: '1px solid #b00055',
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -555,7 +549,7 @@ const CategorySelectionModal = ({
             position: 'absolute',
             top: '16px',
             right: '16px',
-            background: 'rgba(255, 255, 255, 0.1)',
+            background: 'rgba(60, 6, 22, 0.09)',
             border: 'none',
             borderRadius: '8px',
             width: '32px',
@@ -564,15 +558,15 @@ const CategorySelectionModal = ({
             alignItems: 'center',
             justifyContent: 'center',
             cursor: 'pointer',
-            color: '#ffffff',
+            color: '#3c0616',
             transition: 'all 0.2s ease',
             zIndex: 10,
           }}
           onMouseEnter={(e) => {
-            e.target.style.background = 'rgba(255, 255, 255, 0.2)';
+            e.target.style.background = 'rgba(60, 6, 22, 0.18)';
           }}
           onMouseLeave={(e) => {
-            e.target.style.background = 'rgba(255, 255, 255, 0.1)';
+            e.target.style.background = 'rgba(60, 6, 22, 0.09)';
           }}
         >
           <X size={18} />
@@ -585,7 +579,7 @@ const CategorySelectionModal = ({
               margin: 0,
               fontSize: '28px',
               fontWeight: '700',
-              color: '#ffffff',
+              color: '#3c0616',
               textAlign: 'center',
               marginBottom: '8px',
             }}
@@ -596,7 +590,7 @@ const CategorySelectionModal = ({
             style={{
               margin: 0,
               fontSize: '14px',
-              color: 'rgba(255, 255, 255, 0.6)',
+              color: '#3c0616',
               textAlign: 'center',
             }}
           >
@@ -607,7 +601,7 @@ const CategorySelectionModal = ({
         {/* Content */}
         <div style={{ padding: '0 32px 32px' }}>
           {loading ? (
-            <div style={{ padding: '40px', textAlign: 'center', color: 'rgba(255, 255, 255, 0.5)' }}>
+            <div style={{ padding: '40px', textAlign: 'center', color: '#74283f' }}>
               <Loader2 size={24} style={{ animation: 'spin 1s linear infinite', margin: '0 auto' }} />
             </div>
           ) : (
@@ -620,11 +614,11 @@ const CategorySelectionModal = ({
                   style={{
                     flex: 1,
                     padding: '8px 16px',
-                    background: allSelected ? 'rgba(255, 255, 255, 0.05)' : 'rgba(139, 92, 246, 0.2)',
-                    border: allSelected ? '1px solid rgba(139, 92, 246, 0.3)' : '1px solid rgba(139, 92, 246, 0.5)',
+                    background: allSelected ? 'rgba(60, 6, 22, 0.045)' : 'rgba(255, 74, 156, 0.38)',
+                    border: allSelected ? '1px solid #b00055' : '1px solid #b00055',
                     borderRadius: '8px',
-                    color: allSelected ? 'rgba(255, 255, 255, 0.3)' : '#c4b5fd',
-                    fontSize: '13px',
+                    color: allSelected ? '#74283f' : '#b00055',
+                    fontSize: '14px',
                     fontWeight: '500',
                     cursor: allSelected ? 'not-allowed' : 'pointer',
                     transition: 'all 0.2s ease',
@@ -638,11 +632,11 @@ const CategorySelectionModal = ({
                   style={{
                     flex: 1,
                     padding: '8px 16px',
-                    background: noneSelected ? 'rgba(255, 255, 255, 0.05)' : 'rgba(255, 255, 255, 0.1)',
-                    border: noneSelected ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid rgba(255, 255, 255, 0.2)',
+                    background: noneSelected ? 'rgba(60, 6, 22, 0.045)' : 'rgba(60, 6, 22, 0.09)',
+                    border: noneSelected ? '1px solid #e0b488' : '1px solid #e0b488',
                     borderRadius: '8px',
-                    color: noneSelected ? 'rgba(255, 255, 255, 0.3)' : '#ffffff',
-                    fontSize: '13px',
+                    color: noneSelected ? '#74283f' : '#3c0616',
+                    fontSize: '14px',
                     fontWeight: '500',
                     cursor: noneSelected ? 'not-allowed' : 'pointer',
                     transition: 'all 0.2s ease',
@@ -675,23 +669,23 @@ const CategorySelectionModal = ({
                           alignItems: 'center',
                           gap: '12px',
                           padding: '14px 16px',
-                          background: isSelected ? 'rgba(139, 92, 246, 0.15)' : 'rgba(255, 255, 255, 0.05)',
+                          background: isSelected ? 'rgba(255, 74, 156, 0.3)' : 'rgba(60, 6, 22, 0.045)',
                           border: isSelected
-                            ? '1px solid rgba(139, 92, 246, 0.4)'
-                            : '1px solid rgba(255, 255, 255, 0.1)',
+                            ? '1px solid #b00055'
+                            : '1px solid #e0b488',
                           borderRadius: '10px',
                           transition: 'all 0.2s ease',
                         }}
                         onMouseEnter={(e) => {
                           if (!isSelected) {
-                            e.currentTarget.style.background = 'rgba(255, 255, 255, 0.08)';
-                            e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.15)';
+                            e.currentTarget.style.background = 'rgba(60, 6, 22, 0.072)';
+                            e.currentTarget.style.borderColor = '#e0b488';
                           }
                         }}
                         onMouseLeave={(e) => {
                           if (!isSelected) {
-                            e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
-                            e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                            e.currentTarget.style.background = 'rgba(60, 6, 22, 0.045)';
+                            e.currentTarget.style.borderColor = '#e0b488';
                           }
                         }}
                       >
@@ -712,13 +706,13 @@ const CategorySelectionModal = ({
                               width: '20px',
                               height: '20px',
                               cursor: 'pointer',
-                              accentColor: '#8b5cf6',
+                              accentColor: '#b00055',
                             }}
                           />
                           <div style={{ flex: 1, marginLeft: '12px' }}>
                             <div
                               style={{
-                                color: '#ffffff',
+                                color: '#3c0616',
                                 fontSize: '15px',
                                 fontWeight: '500',
                                 marginBottom: '2px',
@@ -728,15 +722,15 @@ const CategorySelectionModal = ({
                             </div>
                             <div
                               style={{
-                                color: 'rgba(255, 255, 255, 0.5)',
-                                fontSize: '12px',
+                                color: '#74283f',
+                                fontSize: '14px',
                               }}
                             >
                               {optionCount} {optionCount === 1 ? 'option' : 'options'}
                             </div>
                           </div>
                           {isSelected && (
-                            <Check size={18} color="#8b5cf6" style={{ flexShrink: 0 }} />
+                            <Check size={18} color="#b00055" style={{ flexShrink: 0 }} />
                           )}
                         </label>
                         <button
@@ -753,15 +747,15 @@ const CategorySelectionModal = ({
                             padding: '4px',
                             display: 'flex',
                             alignItems: 'center',
-                            color: 'rgba(255, 255, 255, 0.6)',
+                            color: '#3c0616',
                             transition: 'color 0.2s ease',
                             flexShrink: 0,
                           }}
                           onMouseEnter={(e) => {
-                            e.currentTarget.style.color = 'rgba(255, 255, 255, 0.9)';
+                            e.currentTarget.style.color = '#3c0616';
                           }}
                           onMouseLeave={(e) => {
-                            e.currentTarget.style.color = 'rgba(255, 255, 255, 0.6)';
+                            e.currentTarget.style.color = '#3c0616';
                           }}
                         >
                           {isExpanded ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
@@ -788,9 +782,9 @@ const CategorySelectionModal = ({
                                 flexDirection: 'column',
                                 gap: '6px',
                                 padding: '8px',
-                                background: 'rgba(0, 0, 0, 0.2)',
+                                background: 'rgba(60, 6, 22, 0.05)',
                                 borderRadius: '8px',
-                                border: '1px solid rgba(255, 255, 255, 0.05)',
+                                border: '1px solid #e0b488',
                                 maxHeight: '300px',
                                 overflowY: 'auto',
                               }}
@@ -798,8 +792,8 @@ const CategorySelectionModal = ({
                               {categoryOptions.length === 0 ? (
                                 <div
                                   style={{
-                                    color: 'rgba(255, 255, 255, 0.4)',
-                                    fontSize: '12px',
+                                    color: '#74283f',
+                                    fontSize: '14px',
                                     padding: '8px',
                                     textAlign: 'center',
                                   }}
@@ -830,9 +824,9 @@ const CategorySelectionModal = ({
                                         alignItems: 'center',
                                         gap: '8px',
                                         padding: '8px 12px',
-                                        background: 'rgba(255, 255, 255, 0.03)',
+                                        background: 'rgba(60, 6, 22, 0.027)',
                                         borderRadius: '6px',
-                                        border: '1px solid rgba(255, 255, 255, 0.05)',
+                                        border: '1px solid #e0b488',
                                         opacity: isOptionChecked ? 1 : 0.5,
                                       }}
                                     >
@@ -845,15 +839,15 @@ const CategorySelectionModal = ({
                                           width: '16px',
                                           height: '16px',
                                           cursor: 'pointer',
-                                          accentColor: '#8b5cf6',
+                                          accentColor: '#b00055',
                                           flexShrink: 0,
                                         }}
                                       />
                                       <span
                                         style={{
                                           flex: 1,
-                                          color: 'rgba(255, 255, 255, 0.8)',
-                                          fontSize: '13px',
+                                          color: '#3c0616',
+                                          fontSize: '14px',
                                           overflow: 'hidden',
                                           textOverflow: 'ellipsis',
                                           whiteSpace: 'nowrap',
@@ -867,12 +861,12 @@ const CategorySelectionModal = ({
                                       {packageName && (
                                         <span
                                           style={{
-                                            fontSize: '9px',
+                                            fontSize: '14px',
                                             padding: '2px 5px',
-                                            background: 'rgba(99, 102, 241, 0.15)',
-                                            border: '1px solid rgba(99, 102, 241, 0.25)',
+                                            background: 'rgba(255, 74, 156, 0.3)',
+                                            border: '1px solid #b00055',
                                             borderRadius: '3px',
-                                            color: '#818cf8',
+                                            color: '#b00055',
                                             fontWeight: '500',
                                             textTransform: 'uppercase',
                                             letterSpacing: '0.04em',
@@ -905,10 +899,10 @@ const CategorySelectionModal = ({
                   style={{
                     flex: 1,
                     padding: '14px',
-                    background: 'rgba(255, 255, 255, 0.05)',
-                    border: '1px solid rgba(139, 92, 246, 0.3)',
+                    background: 'rgba(60, 6, 22, 0.045)',
+                    border: '1px solid #b00055',
                     borderRadius: '10px',
-                    color: '#ffffff',
+                    color: '#3c0616',
                     fontSize: '16px',
                     fontWeight: '600',
                     cursor: saving ? 'not-allowed' : 'pointer',
@@ -925,11 +919,11 @@ const CategorySelectionModal = ({
                     flex: 1,
                     padding: '14px',
                     background: saving
-                      ? 'rgba(139, 92, 246, 0.5)'
-                      : 'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)',
+                      ? 'rgba(255, 74, 156, 0.86)'
+                      : 'linear-gradient(135deg, #ff5aa5 0%, #ff5aa5 100%)',
                     border: 'none',
                     borderRadius: '10px',
-                    color: '#ffffff',
+                    color: '#3c0616',
                     fontSize: '16px',
                     fontWeight: '600',
                     cursor: saving ? 'not-allowed' : 'pointer',
@@ -938,7 +932,7 @@ const CategorySelectionModal = ({
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: '8px',
-                    boxShadow: saving ? 'none' : '0 4px 12px rgba(139, 92, 246, 0.4)',
+                    boxShadow: saving ? 'none' : '0 4px 12px rgba(60, 6, 22, 0.18)',
                   }}
                 >
                   {saving ? (

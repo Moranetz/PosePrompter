@@ -105,4 +105,13 @@ describe('useUndoRedo', () => {
     expect(result.current[0]).toEqual({ nested: { val: 1 } });
     expect(result.current[0]).not.toBe(initial);
   });
+
+  it('adds nothing to undo when the value is unchanged', () => {
+    const { result } = renderHook(() => useUndoRedo({ a: 1 }));
+    act(() => { result.current[1]((prev) => prev); });
+    act(() => { result.current[1]((prev) => ({ ...prev, a: 2 })); });
+    act(() => { result.current[2].undo(); });
+    expect(result.current[0]).toEqual({ a: 1 });
+    expect(result.current[2].canUndo).toBe(false);
+  });
 });

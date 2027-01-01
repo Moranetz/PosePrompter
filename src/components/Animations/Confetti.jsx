@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 
 const Confetti = ({ onComplete, zIndex = 10001 }) => {
-  const colors = ['#8b5cf6', '#a78bfa', '#c4b5fd', '#e9d5ff', '#f3e8ff', '#fbbf24', '#22c55e', '#ef4444'];
+  const colors = ['#f4218a', '#ffc24d', '#f0431a', '#f2b254', '#fff1dc', '#b00055'];
   const confettiCount = 100;
 
   useEffect(() => {

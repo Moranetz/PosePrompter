@@ -1,9 +1,7 @@
 import React, { lazy, Suspense } from 'react';
-import { Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { UserProvider, useAuth } from './contexts/UserContext.jsx';
 import { logger } from './utils/logger.js';
-import LandingPage from './components/LandingPage.jsx';
 import PricingPage from './components/PricingPage.jsx';
 import FacePhotosPage from './components/FacePhotosPage.jsx';
 import AIImageGenerator from './components/AIImageGenerator.jsx';
@@ -12,11 +10,17 @@ import PrivacyPolicy from './components/PrivacyPolicy.jsx';
 import ErrorReports from './components/ErrorReports.jsx';
 import ToastProvider from './components/Toast/ToastContainer.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
-import { HypnoticLoadingScreen, HypnoticBackground } from './components/HypnoticEffects.jsx';
 import StripeProvider from './components/StripeProvider.jsx';
 
 // Lazy load the main component for better initial load performance
 const PhotoElementRandomizer = lazy(() => import('./PhotoElementRandomizer'));
+
+const Loading = ({ slow }) => (
+  <div className="app-loading" role="status">
+    <p>{slow ? 'This is taking longer than it should.' : 'Opening the studio'}</p>
+    {slow && <button onClick={() => window.location.reload()}>Reload</button>}
+  </div>
+);
 
 // Inner component that uses the auth context
 const AppContent = () => {
@@ -106,95 +110,7 @@ const AppContent = () => {
   if (loading) {
     return (
       <ErrorBoundary>
-        <HypnoticLoadingScreen>
-          <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          style={{
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            background: 'linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%)',
-            zIndex: 9999
-          }}
-        >
-          <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ type: 'spring', stiffness: 200, damping: 20 }}
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: '16px',
-              color: '#ffffff'
-            }}
-          >
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
-            >
-              <Loader2
-                size={48}
-                style={{
-                  color: '#8b5cf6'
-                }}
-              />
-            </motion.div>
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              style={{
-                fontSize: '16px',
-                fontWeight: '500',
-                color: 'rgba(255, 255, 255, 0.8)',
-                margin: 0
-              }}
-            >
-              {loadingTooLong ? 'Still loading... please wait' : 'Loading...'}
-            </motion.p>
-            {loadingTooLong && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                style={{
-                  marginTop: '20px',
-                  textAlign: 'center'
-                }}
-              >
-                <p style={{ 
-                  fontSize: '14px', 
-                  color: 'rgba(255, 255, 255, 0.6)',
-                  marginBottom: '12px'
-                }}>
-                  Taking longer than expected...
-                </p>
-                <button
-                  onClick={() => window.location.reload()}
-                  style={{
-                    padding: '10px 20px',
-                    background: 'rgba(255, 255, 255, 0.1)',
-                    border: '1px solid rgba(255, 255, 255, 0.2)',
-                    borderRadius: '8px',
-                    color: '#ffffff',
-                    fontSize: '14px',
-                    cursor: 'pointer'
-                  }}
-                >
-                  Refresh Page
-                </button>
-              </motion.div>
-            )}
-          </motion.div>
-        </motion.div>
-      </HypnoticLoadingScreen>
+        <Loading slow={loadingTooLong} />
       </ErrorBoundary>
     );
   }
@@ -242,50 +158,8 @@ const AppContent = () => {
       transition={{ duration: 0.3 }}
       style={{ position: 'relative' }}
     >
-      <HypnoticBackground />
       <Suspense
-        fallback={
-          <ErrorBoundary>
-            <HypnoticLoadingScreen>
-              <div
-                style={{
-                  position: 'fixed',
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  background: 'linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%)',
-                  zIndex: 10000,
-                }}
-              >
-                <motion.div
-                  initial={{ scale: 0.8, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    gap: '16px',
-                    color: '#ffffff',
-                  }}
-                >
-                  <motion.div
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
-                  >
-                    <Loader2 size={48} style={{ color: '#8b5cf6' }} />
-                  </motion.div>
-                  <p style={{ fontSize: '16px', fontWeight: '500', color: 'rgba(255, 255, 255, 0.8)', margin: 0 }}>
-                    Loading...
-                  </p>
-                </motion.div>
-              </div>
-            </HypnoticLoadingScreen>
-          </ErrorBoundary>
-        }
+        fallback={<Loading />}
       >
         <ErrorBoundary>
           <PhotoElementRandomizer />
@@ -312,17 +186,17 @@ const App = () => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%)',
-        color: '#ffffff',
+        background: 'linear-gradient(135deg, #fff1dc 0%, #fff1dc 100%)',
+        color: '#3c0616',
         padding: '20px',
         textAlign: 'center'
       }}>
         <div style={{ maxWidth: '600px' }}>
-          <h1 style={{ fontSize: '24px', marginBottom: '16px', color: '#fbbf24' }}>⚠️ Firebase Configuration Required</h1>
+          <h1 style={{ fontSize: '24px', marginBottom: '16px', color: '#8a4200' }}>Add your Firebase settings first</h1>
           <p style={{ fontSize: '16px', marginBottom: '24px', opacity: 0.9 }}>
-            The app requires Firebase configuration to run. Please check your <code style={{ background: 'rgba(255,255,255,0.1)', padding: '2px 6px', borderRadius: '4px' }}>.env.local</code> file.
+            Pose Prompter needs them to start. Put them in <code style={{ background: 'rgba(60, 6, 22, 0.09)', padding: '2px 6px', borderRadius: '4px' }}>.env.local</code> file.
           </p>
-          <div style={{ background: 'rgba(255,255,255,0.05)', padding: '20px', borderRadius: '8px', textAlign: 'left', fontSize: '14px' }}>
+          <div style={{ background: 'rgba(60, 6, 22, 0.045)', padding: '20px', borderRadius: '8px', textAlign: 'left', fontSize: '14px' }}>
             <p style={{ marginBottom: '12px' }}>Required environment variables:</p>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
               <li style={{ marginBottom: '8px' }}>• VITE_FIREBASE_API_KEY</li>
@@ -332,7 +206,7 @@ const App = () => {
               <li style={{ marginBottom: '8px' }}>• VITE_FIREBASE_MESSAGING_SENDER_ID</li>
               <li style={{ marginBottom: '8px' }}>• VITE_FIREBASE_APP_ID</li>
             </ul>
-            <p style={{ marginTop: '16px', fontSize: '12px', opacity: 0.7 }}>
+            <p style={{ marginTop: '16px', fontSize: '14px', opacity: 0.7 }}>
               After adding these variables, restart the dev server.
             </p>
           </div>

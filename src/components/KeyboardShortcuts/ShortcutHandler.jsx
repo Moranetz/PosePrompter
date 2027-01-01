@@ -188,7 +188,7 @@ const ShortcutHandler = ({
             left: 0,
             right: 0,
             bottom: 0,
-            background: 'rgba(0, 0, 0, 0.7)',
+            background: 'rgba(150, 0, 74, 0.72)',
             zIndex: 10001,
             display: 'flex',
             alignItems: 'center',
@@ -202,13 +202,13 @@ const ShortcutHandler = ({
             exit={{ scale: 0.9, y: 20 }}
             onClick={(e) => e.stopPropagation()}
             style={{
-              background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)',
+              background: 'linear-gradient(135deg, #fff1dc 0%, #ff5aa5 100%)',
               borderRadius: '20px',
               padding: '32px',
               maxWidth: '500px',
               width: '100%',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
+              border: '1px solid #e0b488',
+              boxShadow: '0 20px 60px rgba(60, 6, 22, 0.23)',
               position: 'relative',
             }}
           >
@@ -220,7 +220,7 @@ const ShortcutHandler = ({
                 right: '16px',
                 background: 'transparent',
                 border: 'none',
-                color: 'rgba(255, 255, 255, 0.5)',
+                color: '#74283f',
                 cursor: 'pointer',
                 padding: '8px',
                 borderRadius: '8px',
@@ -233,8 +233,8 @@ const ShortcutHandler = ({
             </button>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
-              <Keyboard size={24} color="#8b5cf6" />
-              <h2 style={{ fontSize: '24px', fontWeight: '700', color: '#ffffff', margin: 0 }}>
+              <Keyboard size={24} color="#b00055" />
+              <h2 style={{ fontSize: '24px', fontWeight: '700', color: '#3c0616', margin: 0 }}>
                 Keyboard Shortcuts
               </h2>
             </div>
@@ -248,21 +248,21 @@ const ShortcutHandler = ({
                     justifyContent: 'space-between',
                     alignItems: 'center',
                     padding: '12px',
-                    background: 'rgba(255, 255, 255, 0.05)',
+                    background: 'rgba(60, 6, 22, 0.045)',
                     borderRadius: '8px',
                   }}
                 >
-                  <span style={{ color: 'rgba(255, 255, 255, 0.8)', fontSize: '14px' }}>
+                  <span style={{ color: '#3c0616', fontSize: '14px' }}>
                     {item.label}
                   </span>
                   <kbd
                     style={{
-                      background: 'rgba(139, 92, 246, 0.2)',
-                      border: '1px solid rgba(139, 92, 246, 0.4)',
+                      background: 'rgba(255, 74, 156, 0.38)',
+                      border: '1px solid #b00055',
                       borderRadius: '6px',
                       padding: '4px 8px',
-                      fontSize: '12px',
-                      color: '#a78bfa',
+                      fontSize: '14px',
+                      color: '#b00055',
                       fontFamily: 'monospace',
                     }}
                   >
@@ -276,13 +276,13 @@ const ShortcutHandler = ({
               style={{
                 marginTop: '24px',
                 padding: '12px',
-                background: 'rgba(139, 92, 246, 0.1)',
+                background: 'rgba(255, 74, 156, 0.22)',
                 borderRadius: '8px',
-                fontSize: '12px',
-                color: 'rgba(255, 255, 255, 0.6)',
+                fontSize: '14px',
+                color: '#3c0616',
               }}
             >
-              Press <kbd style={{ padding: '2px 6px', background: 'rgba(139, 92, 246, 0.2)', borderRadius: '4px' }}>?</kbd> anytime to see this help
+              Press <kbd style={{ padding: '2px 6px', background: 'rgba(255, 74, 156, 0.38)', borderRadius: '4px' }}>?</kbd> anytime to see this help
             </div>
           </motion.div>
         </motion.div>

@@ -117,7 +117,7 @@ const ErrorReports = () => {
       <div style={{
         padding: '24px',
         textAlign: 'center',
-        color: '#ffffff',
+        color: '#3c0616',
       }}>
         <p>Please sign in to view error reports</p>
       </div>
@@ -129,7 +129,7 @@ const ErrorReports = () => {
       minHeight: '100vh',
       background: 'var(--bg-primary)',
       padding: '24px',
-      color: '#ffffff',
+      color: '#3c0616',
     }}>
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
         {/* Back button */}
@@ -141,10 +141,10 @@ const ErrorReports = () => {
             gap: '8px',
             padding: '7px 14px',
             background: 'transparent',
-            border: '1px solid rgba(255, 255, 255, 0.07)',
+            border: '1px solid #e0b488',
             borderRadius: '8px',
             color: 'var(--text-muted)',
-            fontSize: '13px',
+            fontSize: '14px',
             fontWeight: '450',
             letterSpacing: '-0.01em',
             cursor: 'pointer',
@@ -152,14 +152,14 @@ const ErrorReports = () => {
             transition: 'all 0.2s ease'
           }}
           onMouseEnter={(e) => {
-            e.target.style.background = 'rgba(139, 92, 246, 0.08)';
-            e.target.style.color = '#e4dbfa';
-            e.target.style.borderColor = 'rgba(139, 92, 246, 0.2)';
+            e.target.style.background = 'rgba(255, 74, 156, 0.19)';
+            e.target.style.color = '#b00055';
+            e.target.style.borderColor = '#b00055';
           }}
           onMouseLeave={(e) => {
             e.target.style.background = 'transparent';
             e.target.style.color = 'var(--text-muted)';
-            e.target.style.borderColor = 'rgba(255, 255, 255, 0.07)';
+            e.target.style.borderColor = '#e0b488';
           }}
         >
           <ArrowLeft size={14} />
@@ -180,9 +180,6 @@ const ErrorReports = () => {
               fontSize: '32px',
               fontWeight: '700',
               marginBottom: '8px',
-              background: 'linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
             }}>
               Error Reports
             </h1>
@@ -200,10 +197,10 @@ const ErrorReports = () => {
               onClick={() => setFilter('all')}
               style={{
                 padding: '8px 16px',
-                background: filter === 'all' ? 'rgba(139, 92, 246, 0.3)' : 'rgba(255, 255, 255, 0.05)',
-                border: `1px solid ${filter === 'all' ? '#8b5cf6' : 'rgba(139, 92, 246, 0.3)'}`,
+                background: filter === 'all' ? 'rgba(60, 6, 22, 0.14)' : 'rgba(60, 6, 22, 0.02)',
+                border: `1px solid ${filter === 'all' ? 'rgba(60, 6, 22, 0.3)' : 'rgba(60, 6, 22, 0.14)'}`,
                 borderRadius: '8px',
-                color: '#ffffff',
+                color: '#3c0616',
                 cursor: 'pointer',
                 fontSize: '14px',
                 fontWeight: '600',
@@ -215,10 +212,10 @@ const ErrorReports = () => {
               onClick={() => setFilter('unresolved')}
               style={{
                 padding: '8px 16px',
-                background: filter === 'unresolved' ? 'rgba(239, 68, 68, 0.3)' : 'rgba(255, 255, 255, 0.05)',
-                border: `1px solid ${filter === 'unresolved' ? '#ef4444' : 'rgba(239, 68, 68, 0.3)'}`,
+                background: filter === 'unresolved' ? 'rgba(60, 6, 22, 0.14)' : 'rgba(60, 6, 22, 0.02)',
+                border: `1px solid ${filter === 'unresolved' ? 'rgba(60, 6, 22, 0.3)' : 'rgba(60, 6, 22, 0.14)'}`,
                 borderRadius: '8px',
-                color: '#ffffff',
+                color: '#3c0616',
                 cursor: 'pointer',
                 fontSize: '14px',
                 fontWeight: '600',
@@ -230,10 +227,10 @@ const ErrorReports = () => {
               onClick={() => setFilter('resolved')}
               style={{
                 padding: '8px 16px',
-                background: filter === 'resolved' ? 'rgba(34, 197, 94, 0.3)' : 'rgba(255, 255, 255, 0.05)',
-                border: `1px solid ${filter === 'resolved' ? '#22c55e' : 'rgba(34, 197, 94, 0.3)'}`,
+                background: filter === 'resolved' ? 'rgba(60, 6, 22, 0.14)' : 'rgba(60, 6, 22, 0.02)',
+                border: `1px solid ${filter === 'resolved' ? 'rgba(60, 6, 22, 0.3)' : 'rgba(60, 6, 22, 0.14)'}`,
                 borderRadius: '8px',
-                color: '#ffffff',
+                color: '#3c0616',
                 cursor: 'pointer',
                 fontSize: '14px',
                 fontWeight: '600',
@@ -248,10 +245,10 @@ const ErrorReports = () => {
         {error && (
           <div style={{
             padding: '16px',
-            background: 'rgba(239, 68, 68, 0.2)',
-            border: '1px solid rgba(239, 68, 68, 0.4)',
+            background: 'rgba(216, 50, 74, 0.38)',
+            border: '1px solid #d8324a',
             borderRadius: '8px',
-            color: '#fca5a5',
+            color: '#b3001f',
             marginBottom: '24px',
             display: 'flex',
             alignItems: 'center',
@@ -270,7 +267,7 @@ const ErrorReports = () => {
             alignItems: 'center',
             padding: '48px',
           }}>
-            <Loader2 size={32} style={{ animation: 'spin 1s linear infinite', color: '#8b5cf6' }} />
+            <Loader2 size={32} style={{ animation: 'spin 1s linear infinite', color: '#b00055' }} />
             <style>{`
               @keyframes spin {
                 from { transform: rotate(0deg); }
@@ -285,15 +282,15 @@ const ErrorReports = () => {
           <div style={{
             padding: '48px',
             textAlign: 'center',
-            background: 'rgba(255, 255, 255, 0.05)',
+            background: 'rgba(60, 6, 22, 0.045)',
             borderRadius: '16px',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
+            border: '1px solid #e0b488',
           }}>
-            <CheckCircle size={48} style={{ color: '#22c55e', marginBottom: '16px' }} />
-            <p style={{ fontSize: '18px', color: 'rgba(255, 255, 255, 0.7)' }}>
+            <CheckCircle size={48} style={{ color: '#1d6630', marginBottom: '16px' }} />
+            <p style={{ fontSize: '18px', color: '#3c0616' }}>
               No error reports found
             </p>
-            <p style={{ fontSize: '14px', color: 'rgba(255, 255, 255, 0.5)', marginTop: '8px' }}>
+            <p style={{ fontSize: '14px', color: '#74283f', marginTop: '8px' }}>
               {filter === 'all' 
                 ? 'Errors will appear here when they occur'
                 : `No ${filter} errors found`}
@@ -307,9 +304,9 @@ const ErrorReports = () => {
               <div
                 key={report.id}
                 style={{
-                  background: 'rgba(255, 255, 255, 0.05)',
+                  background: 'rgba(60, 6, 22, 0.045)',
                   borderRadius: '12px',
-                  border: `1px solid ${report.resolved ? 'rgba(34, 197, 94, 0.3)' : 'rgba(239, 68, 68, 0.3)'}`,
+                  border: `1px solid ${report.resolved ? '#3f9a4a' : '#d8324a'}`,
                   padding: '20px',
                   transition: 'all 0.2s ease',
                 }}
@@ -328,7 +325,7 @@ const ErrorReports = () => {
                         background: `${getErrorTypeColor(report.errorType)}20`,
                         border: `1px solid ${getErrorTypeColor(report.errorType)}`,
                         borderRadius: '6px',
-                        fontSize: '12px',
+                        fontSize: '14px',
                         fontWeight: '600',
                         color: getErrorTypeColor(report.errorType),
                       }}>
@@ -337,12 +334,12 @@ const ErrorReports = () => {
                       {report.resolved && (
                         <span style={{
                           padding: '4px 12px',
-                          background: 'rgba(34, 197, 94, 0.2)',
-                          border: '1px solid rgba(34, 197, 94, 0.4)',
+                          background: 'rgba(95, 190, 80, 0.38)',
+                          border: '1px solid #3f9a4a',
                           borderRadius: '6px',
-                          fontSize: '12px',
+                          fontSize: '14px',
                           fontWeight: '600',
-                          color: '#22c55e',
+                          color: '#1d6630',
                           display: 'flex',
                           alignItems: 'center',
                           gap: '4px',
@@ -354,12 +351,12 @@ const ErrorReports = () => {
                       {report.requestId && (
                         <span style={{
                           padding: '4px 12px',
-                          background: 'rgba(139, 92, 246, 0.2)',
-                          border: '1px solid rgba(139, 92, 246, 0.4)',
+                          background: 'rgba(255, 74, 156, 0.38)',
+                          border: '1px solid #b00055',
                           borderRadius: '6px',
-                          fontSize: '11px',
+                          fontSize: '14px',
                           fontFamily: 'monospace',
-                          color: '#a78bfa',
+                          color: '#b00055',
                           display: 'flex',
                           alignItems: 'center',
                           gap: '6px',
@@ -371,7 +368,7 @@ const ErrorReports = () => {
                             style={{
                               background: 'none',
                               border: 'none',
-                              color: '#a78bfa',
+                              color: '#b00055',
                               cursor: 'pointer',
                               padding: '0',
                               display: 'flex',
@@ -385,7 +382,7 @@ const ErrorReports = () => {
                       )}
                     </div>
                     <p style={{
-                      color: 'rgba(255, 255, 255, 0.9)',
+                      color: '#3c0616',
                       fontSize: '14px',
                       marginBottom: '8px',
                       wordBreak: 'break-word',
@@ -396,8 +393,8 @@ const ErrorReports = () => {
                       display: 'flex',
                       alignItems: 'center',
                       gap: '16px',
-                      fontSize: '12px',
-                      color: 'rgba(255, 255, 255, 0.5)',
+                      fontSize: '14px',
+                      color: '#74283f',
                     }}>
                       <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                         <Calendar size={14} />
@@ -417,12 +414,12 @@ const ErrorReports = () => {
                         onClick={() => handleResolve(report.id)}
                         style={{
                           padding: '6px 12px',
-                          background: 'rgba(34, 197, 94, 0.2)',
-                          border: '1px solid rgba(34, 197, 94, 0.4)',
+                          background: 'rgba(95, 190, 80, 0.38)',
+                          border: '1px solid #3f9a4a',
                           borderRadius: '6px',
-                          color: '#22c55e',
+                          color: '#1d6630',
                           cursor: 'pointer',
-                          fontSize: '12px',
+                          fontSize: '14px',
                           fontWeight: '600',
                           display: 'flex',
                           alignItems: 'center',
@@ -437,12 +434,12 @@ const ErrorReports = () => {
                       onClick={() => setExpandedReport(expandedReport === report.id ? null : report.id)}
                       style={{
                         padding: '6px 12px',
-                        background: 'rgba(255, 255, 255, 0.05)',
-                        border: '1px solid rgba(255, 255, 255, 0.1)',
+                        background: 'rgba(60, 6, 22, 0.045)',
+                        border: '1px solid #e0b488',
                         borderRadius: '6px',
-                        color: '#ffffff',
+                        color: '#3c0616',
                         cursor: 'pointer',
-                        fontSize: '12px',
+                        fontSize: '14px',
                       }}
                     >
                       {expandedReport === report.id ? 'Hide' : 'Details'}
@@ -455,17 +452,17 @@ const ErrorReports = () => {
                   <div style={{
                     marginTop: '16px',
                     padding: '16px',
-                    background: 'rgba(0, 0, 0, 0.3)',
+                    background: 'rgba(60, 6, 22, 0.075)',
                     borderRadius: '8px',
-                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                    border: '1px solid #e0b488',
                   }}>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                       {report.requestId && (
                         <div>
                           <div style={{
-                            fontSize: '12px',
+                            fontSize: '14px',
                             fontWeight: '600',
-                            color: 'rgba(255, 255, 255, 0.7)',
+                            color: '#3c0616',
                             marginBottom: '4px',
                             display: 'flex',
                             alignItems: 'center',
@@ -476,11 +473,11 @@ const ErrorReports = () => {
                           </div>
                           <div style={{
                             padding: '8px',
-                            background: 'rgba(0, 0, 0, 0.3)',
+                            background: 'rgba(60, 6, 22, 0.075)',
                             borderRadius: '4px',
                             fontFamily: 'monospace',
-                            fontSize: '12px',
-                            color: '#a78bfa',
+                            fontSize: '14px',
+                            color: '#b00055',
                             display: 'flex',
                             justifyContent: 'space-between',
                             alignItems: 'center',
@@ -491,7 +488,7 @@ const ErrorReports = () => {
                               style={{
                                 background: 'none',
                                 border: 'none',
-                                color: '#a78bfa',
+                                color: '#b00055',
                                 cursor: 'pointer',
                                 padding: '4px',
                                 display: 'flex',
@@ -508,20 +505,20 @@ const ErrorReports = () => {
                       {report.errorCode && (
                         <div>
                           <div style={{
-                            fontSize: '12px',
+                            fontSize: '14px',
                             fontWeight: '600',
-                            color: 'rgba(255, 255, 255, 0.7)',
+                            color: '#3c0616',
                             marginBottom: '4px',
                           }}>
                             Error Code
                           </div>
                           <div style={{
                             padding: '8px',
-                            background: 'rgba(0, 0, 0, 0.3)',
+                            background: 'rgba(60, 6, 22, 0.075)',
                             borderRadius: '4px',
                             fontFamily: 'monospace',
-                            fontSize: '12px',
-                            color: '#f59e0b',
+                            fontSize: '14px',
+                            color: '#8a4200',
                           }}>
                             {report.errorCode}
                           </div>
@@ -531,20 +528,20 @@ const ErrorReports = () => {
                       {report.statusCode && (
                         <div>
                           <div style={{
-                            fontSize: '12px',
+                            fontSize: '14px',
                             fontWeight: '600',
-                            color: 'rgba(255, 255, 255, 0.7)',
+                            color: '#3c0616',
                             marginBottom: '4px',
                           }}>
                             Status Code
                           </div>
                           <div style={{
                             padding: '8px',
-                            background: 'rgba(0, 0, 0, 0.3)',
+                            background: 'rgba(60, 6, 22, 0.075)',
                             borderRadius: '4px',
                             fontFamily: 'monospace',
-                            fontSize: '12px',
-                            color: '#ef4444',
+                            fontSize: '14px',
+                            color: '#b3001f',
                           }}>
                             {report.statusCode}
                           </div>
@@ -554,20 +551,20 @@ const ErrorReports = () => {
                       {report.stack && (
                         <div>
                           <div style={{
-                            fontSize: '12px',
+                            fontSize: '14px',
                             fontWeight: '600',
-                            color: 'rgba(255, 255, 255, 0.7)',
+                            color: '#3c0616',
                             marginBottom: '4px',
                           }}>
                             Stack Trace
                           </div>
                           <pre style={{
                             padding: '8px',
-                            background: 'rgba(0, 0, 0, 0.3)',
+                            background: 'rgba(60, 6, 22, 0.075)',
                             borderRadius: '4px',
                             fontFamily: 'monospace',
-                            fontSize: '11px',
-                            color: 'rgba(255, 255, 255, 0.7)',
+                            fontSize: '14px',
+                            color: '#3c0616',
                             overflow: 'auto',
                             maxHeight: '200px',
                             whiteSpace: 'pre-wrap',
@@ -581,9 +578,9 @@ const ErrorReports = () => {
                       {report.context && (
                         <div>
                           <div style={{
-                            fontSize: '12px',
+                            fontSize: '14px',
                             fontWeight: '600',
-                            color: 'rgba(255, 255, 255, 0.7)',
+                            color: '#3c0616',
                             marginBottom: '4px',
                             display: 'flex',
                             alignItems: 'center',
@@ -594,11 +591,11 @@ const ErrorReports = () => {
                           </div>
                           <pre style={{
                             padding: '8px',
-                            background: 'rgba(0, 0, 0, 0.3)',
+                            background: 'rgba(60, 6, 22, 0.075)',
                             borderRadius: '4px',
                             fontFamily: 'monospace',
-                            fontSize: '11px',
-                            color: 'rgba(255, 255, 255, 0.7)',
+                            fontSize: '14px',
+                            color: '#3c0616',
                             overflow: 'auto',
                             maxHeight: '150px',
                             whiteSpace: 'pre-wrap',

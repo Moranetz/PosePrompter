@@ -83,11 +83,11 @@ const AchievementNotification = ({ achievement, onClose }) => {
             position: 'fixed',
             top: '32px',
             right: '32px',
-            background: 'linear-gradient(135deg, var(--bg-elevated, #16161b) 0%, #16213e 100%)',
-            border: '2px solid rgba(251, 191, 36, 0.4)',
+            background: 'linear-gradient(135deg, var(--bg-elevated, #fff1dc) 0%, #ff5aa5 100%)',
+            border: '2px solid #d98a1c',
             borderRadius: '16px',
             padding: '20px 24px',
-            boxShadow: '0 12px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(251, 191, 36, 0.1)',
+            boxShadow: '0 12px 40px rgba(60, 6, 22, 0.23), 0 0 0 1px rgba(60, 6, 22, 0.05)',
             zIndex: 10000,
             maxWidth: '360px',
             minWidth: '300px',
@@ -108,7 +108,7 @@ const AchievementNotification = ({ achievement, onClose }) => {
             right: '12px',
             background: 'transparent',
             border: 'none',
-            color: 'rgba(255, 255, 255, 0.5)',
+            color: '#74283f',
             cursor: 'pointer',
             padding: '4px',
             display: 'flex',
@@ -117,8 +117,8 @@ const AchievementNotification = ({ achievement, onClose }) => {
             borderRadius: '4px',
             transition: 'color 200ms',
           }}
-          onHoverStart={(e) => e.currentTarget.style.color = 'rgba(255, 255, 255, 0.8)'}
-          onHoverEnd={(e) => e.currentTarget.style.color = 'rgba(255, 255, 255, 0.5)'}
+          onHoverStart={(e) => e.currentTarget.style.color = '#3c0616'}
+          onHoverEnd={(e) => e.currentTarget.style.color = '#74283f'}
         >
           <X size={16} />
         </motion.button>
@@ -136,13 +136,13 @@ const AchievementNotification = ({ achievement, onClose }) => {
           style={{
             width: '56px',
             height: '56px',
-            background: 'linear-gradient(135deg, rgba(251, 191, 36, 0.2) 0%, rgba(251, 191, 36, 0.1) 100%)',
+            background: 'linear-gradient(135deg, rgba(255, 178, 45, 0.38) 0%, rgba(255, 178, 45, 0.22) 100%)',
             borderRadius: '50%',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             marginBottom: '16px',
-            border: '2px solid rgba(251, 191, 36, 0.3)',
+            border: '2px solid #d98a1c',
           }}
         >
           <motion.div
@@ -150,7 +150,7 @@ const AchievementNotification = ({ achievement, onClose }) => {
             animate={{ scale: 1 }}
             transition={{ delay: 0.3, type: 'spring', stiffness: 500 }}
           >
-            <Trophy size={28} color="#fbbf24" strokeWidth={2.5} />
+            <Trophy size={28} color="#8a4200" strokeWidth={2.5} />
           </motion.div>
         </motion.div>
 
@@ -164,7 +164,7 @@ const AchievementNotification = ({ achievement, onClose }) => {
             style={{
               fontSize: '18px',
               fontWeight: '700',
-              color: '#ffffff',
+              color: '#3c0616',
               margin: 0,
               marginBottom: '6px',
               letterSpacing: '-0.3px',
@@ -176,7 +176,7 @@ const AchievementNotification = ({ achievement, onClose }) => {
             style={{
               fontSize: '16px',
               fontWeight: '600',
-              color: '#fbbf24',
+              color: '#8a4200',
               margin: 0,
               marginBottom: '8px',
             }}
@@ -185,8 +185,8 @@ const AchievementNotification = ({ achievement, onClose }) => {
           </motion.p>
           <motion.p
             style={{
-              fontSize: '13px',
-              color: 'rgba(255, 255, 255, 0.6)',
+              fontSize: '14px',
+              color: '#3c0616',
               margin: 0,
               lineHeight: '1.5',
             }}
@@ -223,7 +223,7 @@ const AchievementNotification = ({ achievement, onClose }) => {
               top: '50%',
               width: '4px',
               height: '4px',
-              background: '#fbbf24',
+              background: '#ffc24d',
               borderRadius: '50%',
               pointerEvents: 'none',
             }}

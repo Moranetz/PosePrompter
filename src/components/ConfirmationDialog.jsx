@@ -25,7 +25,7 @@ const ConfirmationDialog = ({
         left: 0,
         right: 0,
         bottom: 0,
-        backgroundColor: 'rgba(0, 0, 0, 0.75)',
+        backgroundColor: 'rgba(150, 0, 74, 0.72)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -38,14 +38,14 @@ const ConfirmationDialog = ({
       <div
         className="modal-content"
         style={{
-          background: 'linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%)',
+          background: 'linear-gradient(135deg, #fff1dc 0%, #fff1dc 100%)',
           borderRadius: '20px',
           padding: '32px',
           maxWidth: '450px',
           width: '100%',
-          boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(139, 92, 246, 0.2)',
+          boxShadow: '0 20px 60px rgba(60, 6, 22, 0.23), 0 0 0 1px rgba(60, 6, 22, 0.09)',
           position: 'relative',
-          border: `1px solid ${isDanger ? 'rgba(239, 68, 68, 0.3)' : 'rgba(139, 92, 246, 0.3)'}`,
+          border: `1px solid ${isDanger ? '#d8324a' : '#b00055'}`,
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -57,7 +57,7 @@ const ConfirmationDialog = ({
             position: 'absolute',
             top: '16px',
             right: '16px',
-            background: 'rgba(255, 255, 255, 0.1)',
+            background: 'rgba(60, 6, 22, 0.09)',
             border: 'none',
             borderRadius: '8px',
             width: '32px',
@@ -66,18 +66,18 @@ const ConfirmationDialog = ({
             alignItems: 'center',
             justifyContent: 'center',
             cursor: loading ? 'not-allowed' : 'pointer',
-            color: '#ffffff',
+            color: '#3c0616',
             transition: 'all 0.2s ease',
             opacity: loading ? 0.5 : 1,
           }}
           onMouseEnter={(e) => {
             if (!loading) {
-              e.target.style.background = 'rgba(255, 255, 255, 0.2)';
+              e.target.style.background = 'rgba(60, 6, 22, 0.18)';
             }
           }}
           onMouseLeave={(e) => {
             if (!loading) {
-              e.target.style.background = 'rgba(255, 255, 255, 0.1)';
+              e.target.style.background = 'rgba(60, 6, 22, 0.09)';
             }
           }}
         >
@@ -95,7 +95,7 @@ const ConfirmationDialog = ({
           <AlertTriangle
             size={48}
             style={{
-              color: isDanger ? '#ef4444' : '#f59e0b',
+              color: isDanger ? '#b3001f' : '#8a4200',
             }}
           />
         </div>
@@ -106,7 +106,7 @@ const ConfirmationDialog = ({
             margin: 0,
             fontSize: '24px',
             fontWeight: '700',
-            color: '#ffffff',
+            color: '#3c0616',
             textAlign: 'center',
             marginBottom: '12px',
           }}
@@ -119,7 +119,7 @@ const ConfirmationDialog = ({
           style={{
             margin: 0,
             fontSize: '15px',
-            color: 'rgba(255, 255, 255, 0.7)',
+            color: '#3c0616',
             textAlign: 'center',
             marginBottom: '24px',
             lineHeight: '1.6',
@@ -141,10 +141,10 @@ const ConfirmationDialog = ({
             style={{
               flex: 1,
               padding: '12px 24px',
-              background: 'rgba(255, 255, 255, 0.05)',
-              border: '1px solid rgba(139, 92, 246, 0.3)',
+              background: 'rgba(60, 6, 22, 0.045)',
+              border: '1px solid #b00055',
               borderRadius: '10px',
-              color: '#ffffff',
+              color: '#3c0616',
               fontSize: '15px',
               fontWeight: '600',
               cursor: loading ? 'not-allowed' : 'pointer',
@@ -153,14 +153,14 @@ const ConfirmationDialog = ({
             }}
             onMouseEnter={(e) => {
               if (!loading) {
-                e.target.style.background = 'rgba(255, 255, 255, 0.1)';
-                e.target.style.borderColor = '#8b5cf6';
+                e.target.style.background = 'rgba(60, 6, 22, 0.09)';
+                e.target.style.borderColor = '#b00055';
               }
             }}
             onMouseLeave={(e) => {
               if (!loading) {
-                e.target.style.background = 'rgba(255, 255, 255, 0.05)';
-                e.target.style.borderColor = 'rgba(139, 92, 246, 0.3)';
+                e.target.style.background = 'rgba(60, 6, 22, 0.045)';
+                e.target.style.borderColor = '#b00055';
               }
             }}
           >
@@ -173,13 +173,13 @@ const ConfirmationDialog = ({
               flex: 1,
               padding: '12px 24px',
               background: loading
-                ? 'rgba(239, 68, 68, 0.5)'
+                ? 'rgba(216, 50, 74, 0.86)'
                 : isDanger
-                ? 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)'
-                : 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
+                ? 'linear-gradient(135deg, #ff9d84 0%, #ff9d84 100%)'
+                : 'linear-gradient(135deg, #ffc24d 0%, #ffc24d 100%)',
               border: 'none',
               borderRadius: '10px',
-              color: '#ffffff',
+              color: '#3c0616',
               fontSize: '15px',
               fontWeight: '600',
               cursor: loading ? 'not-allowed' : 'pointer',
@@ -187,23 +187,23 @@ const ConfirmationDialog = ({
               boxShadow: loading
                 ? 'none'
                 : isDanger
-                ? '0 4px 12px rgba(239, 68, 68, 0.4)'
-                : '0 4px 12px rgba(245, 158, 11, 0.4)',
+                ? '0 4px 12px rgba(60, 6, 22, 0.18)'
+                : '0 4px 12px rgba(60, 6, 22, 0.18)',
             }}
             onMouseEnter={(e) => {
               if (!loading) {
                 e.target.style.transform = 'translateY(-1px)';
                 e.target.style.boxShadow = isDanger
-                  ? '0 6px 16px rgba(239, 68, 68, 0.5)'
-                  : '0 6px 16px rgba(245, 158, 11, 0.5)';
+                  ? '0 6px 16px rgba(60, 6, 22, 0.23)'
+                  : '0 6px 16px rgba(60, 6, 22, 0.23)';
               }
             }}
             onMouseLeave={(e) => {
               if (!loading) {
                 e.target.style.transform = 'translateY(0)';
                 e.target.style.boxShadow = isDanger
-                  ? '0 4px 12px rgba(239, 68, 68, 0.4)'
-                  : '0 4px 12px rgba(245, 158, 11, 0.4)';
+                  ? '0 4px 12px rgba(60, 6, 22, 0.18)'
+                  : '0 4px 12px rgba(60, 6, 22, 0.18)';
               }
             }}
           >

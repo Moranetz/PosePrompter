@@ -61,7 +61,7 @@ const EngagementStats = ({ userId, isOpen, onClose }) => {
             left: 0,
             right: 0,
             bottom: 0,
-            background: 'rgba(0, 0, 0, 0.7)',
+            background: 'rgba(150, 0, 74, 0.72)',
             zIndex: 10000,
             display: 'flex',
             alignItems: 'center',
@@ -75,13 +75,13 @@ const EngagementStats = ({ userId, isOpen, onClose }) => {
             exit={{ scale: 0.9, y: 20 }}
             onClick={(e) => e.stopPropagation()}
             style={{
-              background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)',
+              background: 'linear-gradient(135deg, #fff1dc 0%, #ff5aa5 100%)',
               borderRadius: '20px',
               padding: '32px',
               maxWidth: '500px',
               width: '100%',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
+              border: '1px solid #e0b488',
+              boxShadow: '0 20px 60px rgba(60, 6, 22, 0.23)',
               position: 'relative',
             }}
           >
@@ -94,7 +94,7 @@ const EngagementStats = ({ userId, isOpen, onClose }) => {
               right: '16px',
               background: 'transparent',
               border: 'none',
-              color: 'rgba(255, 255, 255, 0.5)',
+              color: '#74283f',
               cursor: 'pointer',
               padding: '8px',
               borderRadius: '8px',
@@ -104,12 +104,12 @@ const EngagementStats = ({ userId, isOpen, onClose }) => {
               transition: 'all 200ms',
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.background = 'rgba(255, 255, 255, 0.1)';
-              e.currentTarget.style.color = 'rgba(255, 255, 255, 0.9)';
+              e.currentTarget.style.background = 'rgba(60, 6, 22, 0.09)';
+              e.currentTarget.style.color = '#3c0616';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.background = 'transparent';
-              e.currentTarget.style.color = 'rgba(255, 255, 255, 0.5)';
+              e.currentTarget.style.color = '#74283f';
             }}
           >
             <X size={20} />
@@ -118,7 +118,7 @@ const EngagementStats = ({ userId, isOpen, onClose }) => {
           <h2 style={{
             fontSize: '24px',
             fontWeight: '700',
-            color: '#ffffff',
+            color: '#3c0616',
             margin: 0,
             marginBottom: '24px',
           }}>
@@ -126,7 +126,7 @@ const EngagementStats = ({ userId, isOpen, onClose }) => {
           </h2>
 
           {loading ? (
-            <div style={{ textAlign: 'center', padding: '40px', color: 'rgba(255, 255, 255, 0.5)' }}>
+            <div style={{ textAlign: 'center', padding: '40px', color: '#74283f' }}>
               Loading...
             </div>
           ) : (
@@ -141,46 +141,46 @@ const EngagementStats = ({ userId, isOpen, onClose }) => {
                   icon={<Copy size={20} />}
                   label="Prompts Generated"
                   value={userStats.promptsGenerated || 0}
-                  color="#22c55e"
+                  color="#1d6630"
                 />
                 <StatCard
                   icon={<Copy size={20} />}
                   label="Prompts Copied"
                   value={userStats.promptsCopied || 0}
-                  color="#3b82f6"
+                  color="#b00055"
                 />
                 <StatCard
                   icon={<Calendar size={20} />}
                   label="Current Streak"
-                  value={`${userStats.currentStreak || 0} days`}
-                  color="#f59e0b"
+                  value={`${userStats.currentStreak || 0} ${userStats.currentStreak === 1 ? 'day' : 'days'}`}
+                  color="#8a4200"
                 />
                 <StatCard
                   icon={<Award size={20} />}
                   label="Achievements"
                   value={`${achievements.unlocked?.length || 0} unlocked`}
-                  color="#8b5cf6"
+                  color="#b00055"
                 />
               </div>
 
               {/* Longest Streak */}
               {userStats.longestStreak > 0 && (
                 <div style={{
-                  background: 'rgba(251, 191, 36, 0.1)',
-                  border: '1px solid rgba(251, 191, 36, 0.2)',
+                  background: 'rgba(255, 178, 45, 0.22)',
+                  border: '1px solid #d98a1c',
                   borderRadius: '12px',
                   padding: '16px',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '12px',
                 }}>
-                  <TrendingUp size={24} color="#fbbf24" />
+                  <TrendingUp size={24} color="#8a4200" />
                   <div>
-                    <div style={{ fontSize: '14px', color: 'rgba(255, 255, 255, 0.6)', marginBottom: '4px' }}>
+                    <div style={{ fontSize: '14px', color: '#3c0616', marginBottom: '4px' }}>
                       Longest Streak
                     </div>
-                    <div style={{ fontSize: '20px', fontWeight: '700', color: '#fbbf24' }}>
-                      {userStats.longestStreak} days
+                    <div style={{ fontSize: '20px', fontWeight: '700', color: '#8a4200' }}>
+                      {userStats.longestStreak} {userStats.longestStreak === 1 ? 'day' : 'days'}
                     </div>
                   </div>
                 </div>
@@ -192,7 +192,7 @@ const EngagementStats = ({ userId, isOpen, onClose }) => {
                   <h3 style={{
                     fontSize: '14px',
                     fontWeight: '600',
-                    color: 'rgba(255, 255, 255, 0.7)',
+                    color: '#3c0616',
                     marginBottom: '12px',
                     textTransform: 'uppercase',
                     letterSpacing: '0.5px',
@@ -206,16 +206,16 @@ const EngagementStats = ({ userId, isOpen, onClose }) => {
                         alignItems: 'center',
                         gap: '12px',
                         padding: '12px',
-                        background: 'rgba(251, 191, 36, 0.1)',
-                        border: '1px solid rgba(251, 191, 36, 0.2)',
+                        background: 'rgba(255, 178, 45, 0.22)',
+                        border: '1px solid #d98a1c',
                         borderRadius: '8px',
                       }}>
-                        <Trophy size={20} color="#fbbf24" />
+                        <Trophy size={20} color="#8a4200" />
                         <div style={{ flex: 1 }}>
-                          <div style={{ color: '#fbbf24', fontSize: '14px', fontWeight: '600', marginBottom: '2px' }}>
+                          <div style={{ color: '#8a4200', fontSize: '14px', fontWeight: '600', marginBottom: '2px' }}>
                             {achievement.name}
                           </div>
-                          <div style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '12px' }}>
+                          <div style={{ color: '#3c0616', fontSize: '14px' }}>
                             {achievement.description}
                           </div>
                         </div>
@@ -231,7 +231,7 @@ const EngagementStats = ({ userId, isOpen, onClose }) => {
                   <h3 style={{
                     fontSize: '14px',
                     fontWeight: '600',
-                    color: 'rgba(255, 255, 255, 0.7)',
+                    color: '#3c0616',
                     marginBottom: '12px',
                     textTransform: 'uppercase',
                     letterSpacing: '0.5px',
@@ -248,13 +248,13 @@ const EngagementStats = ({ userId, isOpen, onClose }) => {
                           justifyContent: 'space-between',
                           alignItems: 'center',
                           padding: '8px 12px',
-                          background: 'rgba(255, 255, 255, 0.05)',
+                          background: 'rgba(60, 6, 22, 0.045)',
                           borderRadius: '8px',
                         }}>
-                          <span style={{ color: 'rgba(255, 255, 255, 0.8)', fontSize: '14px' }}>
+                          <span style={{ color: '#3c0616', fontSize: '14px' }}>
                             {category}
                           </span>
-                          <span style={{ color: 'rgba(255, 255, 255, 0.5)', fontSize: '13px' }}>
+                          <span style={{ color: '#74283f', fontSize: '14px' }}>
                             {count} times
                           </span>
                         </div>
@@ -273,8 +273,8 @@ const EngagementStats = ({ userId, isOpen, onClose }) => {
 
 const StatCard = ({ icon, label, value, color }) => (
   <div style={{
-    background: 'rgba(255, 255, 255, 0.05)',
-    border: '1px solid rgba(255, 255, 255, 0.1)',
+    background: 'rgba(60, 6, 22, 0.045)',
+    border: '1px solid #e0b488',
     borderRadius: '12px',
     padding: '16px',
     display: 'flex',
@@ -284,10 +284,10 @@ const StatCard = ({ icon, label, value, color }) => (
     <div style={{ color, display: 'flex', alignItems: 'center' }}>
       {icon}
     </div>
-    <div style={{ fontSize: '24px', fontWeight: '700', color: '#ffffff' }}>
+    <div style={{ fontSize: '24px', fontWeight: '700', color: '#3c0616' }}>
       {value}
     </div>
-    <div style={{ fontSize: '12px', color: 'rgba(255, 255, 255, 0.5)' }}>
+    <div style={{ fontSize: '14px', color: '#74283f' }}>
       {label}
     </div>
   </div>

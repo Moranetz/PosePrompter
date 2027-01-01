@@ -28,7 +28,7 @@ const PricingPage = ({ onClose }) => {
     <div style={{
       minHeight: '100vh',
       background: 'var(--bg-primary)',
-      color: '#ffffff',
+      color: '#3c0616',
       position: 'relative'
     }}>
       <Header />
@@ -49,10 +49,10 @@ const PricingPage = ({ onClose }) => {
             gap: '8px',
             padding: '7px 14px',
             background: 'transparent',
-            border: '1px solid rgba(255, 255, 255, 0.07)',
+            border: '1px solid #e0b488',
             borderRadius: '8px',
             color: 'var(--text-muted)',
-            fontSize: '13px',
+            fontSize: '14px',
             fontWeight: '450',
             letterSpacing: '-0.01em',
             cursor: 'pointer',
@@ -60,14 +60,14 @@ const PricingPage = ({ onClose }) => {
             transition: 'all 0.2s ease'
           }}
           onMouseEnter={(e) => {
-            e.target.style.background = 'rgba(139, 92, 246, 0.08)';
-            e.target.style.color = '#e4dbfa';
-            e.target.style.borderColor = 'rgba(139, 92, 246, 0.2)';
+            e.target.style.background = 'rgba(255, 74, 156, 0.19)';
+            e.target.style.color = '#b00055';
+            e.target.style.borderColor = '#b00055';
           }}
           onMouseLeave={(e) => {
             e.target.style.background = 'transparent';
             e.target.style.color = 'var(--text-muted)';
-            e.target.style.borderColor = 'rgba(255, 255, 255, 0.07)';
+            e.target.style.borderColor = '#e0b488';
           }}
         >
           <ArrowLeft size={14} />
@@ -107,8 +107,8 @@ const PricingPage = ({ onClose }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
             style={{
-              background: 'rgba(255, 255, 255, 0.03)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
+              background: 'rgba(60, 6, 22, 0.027)',
+              border: '1px solid #e0b488',
               borderRadius: '12px',
               padding: '24px',
               marginBottom: '40px'
@@ -128,14 +128,14 @@ const PricingPage = ({ onClose }) => {
               ].map((benefit, i) => (
                 <li key={i} style={{
                   fontSize: '14px',
-                  color: 'rgba(255, 255, 255, 0.7)',
+                  color: '#3c0616',
                   display: 'flex',
                   alignItems: 'flex-start',
                   gap: '10px',
                   lineHeight: '1.6'
                 }}>
                   <span style={{
-                    color: '#22c55e',
+                    color: '#1d6630',
                     marginTop: '4px',
                     flexShrink: 0
                   }}>✓</span>
@@ -160,8 +160,8 @@ const PricingPage = ({ onClose }) => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 * index }}
               style={{
-                background: 'rgba(255, 255, 255, 0.03)',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                background: 'rgba(60, 6, 22, 0.027)',
+                border: '1px solid #e0b488',
                 borderRadius: '12px',
                 padding: '24px',
                 position: 'relative',
@@ -169,13 +169,13 @@ const PricingPage = ({ onClose }) => {
                 transition: 'all 0.3s ease'
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
-                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.15)';
+                e.currentTarget.style.background = 'rgba(60, 6, 22, 0.045)';
+                e.currentTarget.style.borderColor = '#e0b488';
                 e.currentTarget.style.transform = 'translateY(-4px)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.03)';
-                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                e.currentTarget.style.background = 'rgba(60, 6, 22, 0.027)';
+                e.currentTarget.style.borderColor = '#e0b488';
                 e.currentTarget.style.transform = 'translateY(0)';
               }}
             >
@@ -186,7 +186,7 @@ const PricingPage = ({ onClose }) => {
                 right: '-50px',
                 width: '150px',
                 height: '150px',
-                background: 'radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%)',
+                background: 'radial-gradient(circle, rgba(60, 6, 22, 0.045) 0%, transparent 70%)',
                 borderRadius: '50%',
                 pointerEvents: 'none'
               }} />
@@ -198,10 +198,10 @@ const PricingPage = ({ onClose }) => {
                   top: '16px',
                   right: '16px',
                   padding: '4px 8px',
-                  background: 'rgba(255, 255, 255, 0.1)',
+                  background: 'rgba(60, 6, 22, 0.09)',
                   borderRadius: '4px',
-                  fontSize: '11px',
-                  color: 'rgba(255, 255, 255, 0.7)',
+                  fontSize: '14px',
+                  color: '#3c0616',
                   fontWeight: '500'
                 }}>
                   Suggested
@@ -213,7 +213,7 @@ const PricingPage = ({ onClose }) => {
                 <h3 style={{
                   fontSize: '28px',
                   fontWeight: '700',
-                  color: '#ffffff',
+                  color: '#3c0616',
                   margin: 0,
                   marginBottom: '4px',
                   display: 'flex',
@@ -223,7 +223,7 @@ const PricingPage = ({ onClose }) => {
                   <Gem 
                     size={28} 
                     style={{ 
-                      color: '#fbbf24',
+                      color: '#8a4200',
                       flexShrink: 0
                     }} 
                   />
@@ -232,8 +232,8 @@ const PricingPage = ({ onClose }) => {
                 {/* Value proposition based on package size */}
                 {pkg.gems === 50 && (
                   <p style={{
-                    fontSize: '12px',
-                    color: 'rgba(255, 255, 255, 0.5)',
+                    fontSize: '14px',
+                    color: '#74283f',
                     margin: '4px 0 0 0',
                     fontStyle: 'italic'
                   }}>
@@ -242,8 +242,8 @@ const PricingPage = ({ onClose }) => {
                 )}
                 {pkg.gems === 100 && (
                   <p style={{
-                    fontSize: '12px',
-                    color: 'rgba(255, 255, 255, 0.5)',
+                    fontSize: '14px',
+                    color: '#74283f',
                     margin: '4px 0 0 0',
                     fontStyle: 'italic'
                   }}>
@@ -252,8 +252,8 @@ const PricingPage = ({ onClose }) => {
                 )}
                 {pkg.gems === 200 && (
                   <p style={{
-                    fontSize: '12px',
-                    color: 'rgba(255, 255, 255, 0.5)',
+                    fontSize: '14px',
+                    color: '#74283f',
                     margin: '4px 0 0 0',
                     fontStyle: 'italic'
                   }}>
@@ -262,8 +262,8 @@ const PricingPage = ({ onClose }) => {
                 )}
                 {pkg.gems === 420 && (
                   <p style={{
-                    fontSize: '12px',
-                    color: 'rgba(255, 255, 255, 0.5)',
+                    fontSize: '14px',
+                    color: '#74283f',
                     margin: '4px 0 0 0',
                     fontStyle: 'italic'
                   }}>
@@ -272,18 +272,18 @@ const PricingPage = ({ onClose }) => {
                 )}
                 {pkg.gems === 1100 && (
                   <p style={{
-                    fontSize: '12px',
-                    color: 'rgba(255, 255, 255, 0.5)',
+                    fontSize: '14px',
+                    color: '#74283f',
                     margin: '4px 0 0 0',
                     fontStyle: 'italic'
                   }}>
-                    Stop counting credits, start creating
+                    A hundred extra gems
                   </p>
                 )}
                 {pkg.gems === 2300 && (
                   <p style={{
-                    fontSize: '12px',
-                    color: 'rgba(255, 255, 255, 0.5)',
+                    fontSize: '14px',
+                    color: '#74283f',
                     margin: '4px 0 0 0',
                     fontStyle: 'italic'
                   }}>
@@ -292,21 +292,21 @@ const PricingPage = ({ onClose }) => {
                 )}
                 {pkg.bonus && (
                   <p style={{
-                    fontSize: '12px',
+                    fontSize: '14px',
                     margin: '4px 0 0 0',
                     marginBottom: '8px',
                     display: 'flex',
                     alignItems: 'center',
                     gap: '6px'
                   }}>
-                    <span style={{ color: 'rgba(255, 255, 255, 0.5)' }}>
+                    <span style={{ color: '#74283f' }}>
                       Total {pkg.bonus.total.toLocaleString()} +
                     </span>
                     <span style={{
-                      color: '#fbbf24',
+                      color: '#8a4200',
                       fontWeight: '600'
                     }}>
-                      🎁 {pkg.bonus.bonus} Bonus
+                      {pkg.bonus.bonus} Bonus
                     </span>
                   </p>
                 )}
@@ -317,14 +317,14 @@ const PricingPage = ({ onClose }) => {
                 <span style={{
                   fontSize: '32px',
                   fontWeight: '700',
-                  color: '#ffffff'
+                  color: '#3c0616'
                 }}>
                   ${pkg.price}
                 </span>
                 {pkg.gems === 420 && (
                   <p style={{
-                    fontSize: '11px',
-                    color: 'rgba(34, 197, 94, 0.8)',
+                    fontSize: '14px',
+                    color: '#1d6630',
                     margin: '4px 0 0 0',
                     fontWeight: '500'
                   }}>
@@ -333,8 +333,8 @@ const PricingPage = ({ onClose }) => {
                 )}
                 {pkg.gems === 2300 && (
                   <p style={{
-                    fontSize: '11px',
-                    color: 'rgba(34, 197, 94, 0.8)',
+                    fontSize: '14px',
+                    color: '#1d6630',
                     margin: '4px 0 0 0',
                     fontWeight: '500'
                   }}>
@@ -349,17 +349,15 @@ const PricingPage = ({ onClose }) => {
                 style={{
                   width: '100%',
                   padding: '12px 24px',
-                  background: 'rgba(255, 255, 255, 0.1)',
+                  background: '#ffc24d',
                   border: 'none',
                   borderRadius: '8px',
-                  color: '#ffffff',
-                  fontSize: '14px',
-                  fontWeight: '500',
+                  color: '#3c0616',
+                  fontSize: '17px',
+                  fontWeight: '700',
                   cursor: 'pointer',
                   transition: 'all 0.2s ease'
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.15)'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.1)'; }}
               >
                 Get gems
               </button>

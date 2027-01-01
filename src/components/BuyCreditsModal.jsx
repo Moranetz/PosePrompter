@@ -23,7 +23,8 @@ import Confetti from './Animations/Confetti';
 import { TOUCH_TARGETS, SPACING, TYPOGRAPHY, PATTERNS } from '../config/uxDesignSystem';
 
 // Load Stripe for nested Elements
-const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY || '');
+// Without a key Stripe throws and takes the page down, so leave payments off instead.
+const stripePromise = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY ? loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY) : null;
 
 // Credit packages configuration (must match server)
 const CREDIT_PACKAGES = [
@@ -31,7 +32,7 @@ const CREDIT_PACKAGES = [
   { id: '100', credits: 100, price: 12, label: 'Build your first gallery' },
   { id: '200', credits: 200, price: 24, label: 'Room for a few projects', popular: true },
   { id: '420', credits: 420, price: 48, label: 'Never run out mid-project', bonus: { total: 400, bonus: 20 } },
-  { id: '1100', credits: 1100, price: 120, label: 'Stop counting credits, start creating', bonus: { total: 1000, bonus: 100 } },
+  { id: '1100', credits: 1100, price: 120, label: 'A hundred extra gems', bonus: { total: 1000, bonus: 100 } },
   { id: '2300', credits: 2300, price: 240, label: 'For serious creators', bonus: { total: 2000, bonus: 300 } },
 ];
 
@@ -150,8 +151,8 @@ const PaymentForm = ({ selectedPackage, clientSecret, paymentIntentId, onSuccess
       <div style={{ marginBottom: SPACING[3] }}>
         <div
           style={{
-            background: 'rgba(255, 255, 255, 0.03)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
+            background: 'rgba(60, 6, 22, 0.027)',
+            border: '1px solid #e0b488',
             borderRadius: '12px',
             padding: '16px',
             marginBottom: '20px',
@@ -165,11 +166,11 @@ const PaymentForm = ({ selectedPackage, clientSecret, paymentIntentId, onSuccess
               marginBottom: SPACING.MD,
             }}
           >
-            <span style={{ fontSize: '16px', color: 'rgba(255, 255, 255, 0.7)' }}>
+            <span style={{ fontSize: '16px', color: '#3c0616' }}>
               Package:
             </span>
-            <span style={{ fontSize: TYPOGRAPHY.LG, fontWeight: TYPOGRAPHY.SEMIBOLD, color: '#ffffff' }}>
-              {selectedPackage.credits} Credits
+            <span style={{ fontSize: TYPOGRAPHY.LG, fontWeight: TYPOGRAPHY.SEMIBOLD, color: '#3c0616' }}>
+              {selectedPackage.credits} gems
             </span>
           </div>
           <div
@@ -179,14 +180,14 @@ const PaymentForm = ({ selectedPackage, clientSecret, paymentIntentId, onSuccess
               alignItems: 'center',
             }}
           >
-            <span style={{ fontSize: '16px', color: 'rgba(255, 255, 255, 0.7)' }}>
+            <span style={{ fontSize: '16px', color: '#3c0616' }}>
               Total:
             </span>
             <span
               style={{
                 fontSize: '24px',
                 fontWeight: '700',
-                color: '#fbbf24',
+                color: '#8a4200',
               }}
             >
               ${selectedPackage.price}
@@ -200,8 +201,8 @@ const PaymentForm = ({ selectedPackage, clientSecret, paymentIntentId, onSuccess
       {error && (
         <div
           style={{
-            background: 'rgba(239, 68, 68, 0.1)',
-            border: '1px solid rgba(239, 68, 68, 0.3)',
+            background: 'rgba(216, 50, 74, 0.22)',
+            border: '1px solid #d8324a',
             borderRadius: '8px',
             padding: '12px 16px',
             marginBottom: '20px',
@@ -210,11 +211,11 @@ const PaymentForm = ({ selectedPackage, clientSecret, paymentIntentId, onSuccess
             gap: '12px',
           }}
         >
-          <AlertCircle size={20} color="#ef4444" />
+          <AlertCircle size={20} color="#b3001f" />
           <p
             style={{
               fontSize: '14px',
-              color: '#ffffff',
+              color: '#3c0616',
               margin: 0,
               flex: 1,
             }}
@@ -227,20 +228,20 @@ const PaymentForm = ({ selectedPackage, clientSecret, paymentIntentId, onSuccess
       {success && (
         <div
           style={{
-            background: 'rgba(34, 197, 94, 0.1)',
-            border: '1px solid rgba(34, 197, 94, 0.3)',
+            background: 'rgba(95, 190, 80, 0.22)',
+            border: '1px solid #3f9a4a',
             borderRadius: '12px',
             padding: '24px',
             textAlign: 'center',
             marginBottom: '20px',
           }}
         >
-          <Check size={48} color="#22c55e" style={{ marginBottom: '16px' }} />
+          <Check size={48} color="#1d6630" style={{ marginBottom: '16px' }} />
           <h3
             style={{
               fontSize: '20px',
               fontWeight: '600',
-              color: '#ffffff',
+              color: '#3c0616',
               margin: 0,
               marginBottom: '8px',
             }}
@@ -248,8 +249,8 @@ const PaymentForm = ({ selectedPackage, clientSecret, paymentIntentId, onSuccess
             Payment Successful!
           </h3>
           {creditsDelayed && (
-            <p style={{ fontSize: '14px', color: 'rgba(255, 255, 255, 0.7)', margin: 0 }}>
-              Your credits are on their way. If they aren't here in a few minutes, write to support and don't pay again.
+            <p style={{ fontSize: '14px', color: '#3c0616', margin: 0 }}>
+              Your gems are on their way. If they aren't here in a few minutes, write to support and don't pay again.
             </p>
           )}
           {oldCredits !== null && (
@@ -257,7 +258,7 @@ const PaymentForm = ({ selectedPackage, clientSecret, paymentIntentId, onSuccess
               style={{
                 marginTop: '16px',
                 padding: '16px',
-                background: 'rgba(255, 255, 255, 0.05)',
+                background: 'rgba(60, 6, 22, 0.045)',
                 borderRadius: '8px',
               }}
             >
@@ -269,11 +270,11 @@ const PaymentForm = ({ selectedPackage, clientSecret, paymentIntentId, onSuccess
                   marginBottom: '8px',
                 }}
               >
-                <span style={{ fontSize: '14px', color: 'rgba(255, 255, 255, 0.6)' }}>
+                <span style={{ fontSize: '14px', color: '#3c0616' }}>
                   Previous Balance:
                 </span>
-                <span style={{ fontSize: '16px', fontWeight: '600', color: '#ffffff' }}>
-                  {oldCredits.toLocaleString()} credits
+                <span style={{ fontSize: '16px', fontWeight: '600', color: '#3c0616' }}>
+                  {oldCredits.toLocaleString()} gems
                 </span>
               </div>
               <div
@@ -284,10 +285,10 @@ const PaymentForm = ({ selectedPackage, clientSecret, paymentIntentId, onSuccess
                   marginBottom: '8px',
                 }}
               >
-                <span style={{ fontSize: '14px', color: 'rgba(255, 255, 255, 0.6)' }}>
-                  {creditsDelayed ? 'Credits Bought:' : 'Credits Added:'}
+                <span style={{ fontSize: '14px', color: '#3c0616' }}>
+                  {creditsDelayed ? 'Gems bought:' : 'Gems added:'}
                 </span>
-                <span style={{ fontSize: '16px', fontWeight: '600', color: '#22c55e' }}>
+                <span style={{ fontSize: '16px', fontWeight: '600', color: '#1d6630' }}>
                   +{selectedPackage.credits.toLocaleString()}
                   {selectedPackage.bonus && ` (${selectedPackage.bonus.total} + ${selectedPackage.bonus.bonus} bonus)`}
                 </span>
@@ -300,20 +301,20 @@ const PaymentForm = ({ selectedPackage, clientSecret, paymentIntentId, onSuccess
                       justifyContent: 'space-between',
                       alignItems: 'center',
                       paddingTop: '12px',
-                      borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+                      borderTop: '1px solid #e0b488',
                     }}
                   >
-                    <span style={{ fontSize: '16px', fontWeight: '600', color: '#ffffff' }}>
+                    <span style={{ fontSize: '16px', fontWeight: '600', color: '#3c0616' }}>
                       New Balance:
                     </span>
                     <span
                       style={{
                         fontSize: '24px',
                         fontWeight: '700',
-                        color: '#fbbf24',
+                        color: '#8a4200',
                       }}
                     >
-                      {newCredits.toLocaleString()} credits
+                      {newCredits.toLocaleString()} gems
                     </span>
                   </div>
                 );
@@ -324,12 +325,12 @@ const PaymentForm = ({ selectedPackage, clientSecret, paymentIntentId, onSuccess
             <p
               style={{
                 fontSize: '14px',
-                color: 'rgba(255, 255, 255, 0.7)',
+                color: '#3c0616',
                 margin: 0,
                 marginTop: '8px',
               }}
             >
-              Your credits have been added to your account.
+              Your gems are in your account.
             </p>
           )}
         </div>
@@ -343,11 +344,11 @@ const PaymentForm = ({ selectedPackage, clientSecret, paymentIntentId, onSuccess
           padding: '14px 24px',
           minHeight: '48px',
           background: isProcessing || success
-            ? 'rgba(255, 255, 255, 0.1)'
-            : 'rgba(139, 92, 246, 0.8)',
+            ? 'rgba(60, 6, 22, 0.09)'
+            : 'rgba(255, 74, 156, 1)',
           border: 'none',
           borderRadius: '8px',
-          color: '#ffffff',
+          color: '#3c0616',
           fontSize: '16px',
           fontWeight: '600',
           cursor: isProcessing || !stripe || success ? 'not-allowed' : 'pointer',
@@ -360,12 +361,12 @@ const PaymentForm = ({ selectedPackage, clientSecret, paymentIntentId, onSuccess
         }}
         onMouseEnter={(e) => {
           if (!isProcessing && stripe && !success) {
-            e.currentTarget.style.background = 'rgba(139, 92, 246, 1)';
+            e.currentTarget.style.background = '#ff5aa5';
           }
         }}
         onMouseLeave={(e) => {
           if (!isProcessing && stripe && !success) {
-            e.currentTarget.style.background = 'rgba(139, 92, 246, 0.8)';
+            e.currentTarget.style.background = 'rgba(255, 74, 156, 1)';
           }
         }}
       >
@@ -528,7 +529,7 @@ const BuyCreditsModal = ({ isOpen, onClose, onSuccess }) => {
           left: 0,
           right: 0,
           bottom: 0,
-          background: 'rgba(0, 0, 0, 0.8)',
+          background: 'rgba(150, 0, 74, 0.72)',
           backdropFilter: 'blur(4px)',
           zIndex: 10002,
           display: 'flex',
@@ -548,15 +549,15 @@ const BuyCreditsModal = ({ isOpen, onClose, onSuccess }) => {
           exit={{ scale: 0.9, opacity: 0 }}
           onClick={(e) => e.stopPropagation()}
           style={{
-            background: '#12121a',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
+            background: '#fff1dc',
+            border: '1px solid #e0b488',
             borderRadius: '16px',
             width: '100%',
             maxWidth: '600px',
             maxHeight: '90vh',
             overflow: 'auto',
             position: 'relative',
-            boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5)',
+            boxShadow: '0 20px 60px rgba(60, 6, 22, 0.23)',
           }}
         >
           {/* Close button */}
@@ -566,7 +567,7 @@ const BuyCreditsModal = ({ isOpen, onClose, onSuccess }) => {
               position: 'absolute',
               top: '16px',
               right: '16px',
-              background: 'rgba(255, 255, 255, 0.05)',
+              background: 'rgba(60, 6, 22, 0.045)',
               border: 'none',
               borderRadius: '8px',
               width: `${TOUCH_TARGETS.MEDIUM}px`,
@@ -575,17 +576,17 @@ const BuyCreditsModal = ({ isOpen, onClose, onSuccess }) => {
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer',
-              color: 'rgba(255, 255, 255, 0.7)',
+              color: '#3c0616',
               transition: 'all 0.2s ease',
               zIndex: 1,
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.background = 'rgba(255, 255, 255, 0.1)';
-              e.currentTarget.style.color = '#ffffff';
+              e.currentTarget.style.background = 'rgba(60, 6, 22, 0.09)';
+              e.currentTarget.style.color = '#3c0616';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
-              e.currentTarget.style.color = 'rgba(255, 255, 255, 0.7)';
+              e.currentTarget.style.background = 'rgba(60, 6, 22, 0.045)';
+              e.currentTarget.style.color = '#3c0616';
             }}
           aria-label="Close"
           >
@@ -599,7 +600,7 @@ const BuyCreditsModal = ({ isOpen, onClose, onSuccess }) => {
                 style={{
                   fontSize: '28px',
                   fontWeight: '700',
-                  color: '#ffffff',
+                  color: '#3c0616',
                   margin: 0,
                   marginBottom: '8px',
                   display: 'flex',
@@ -607,13 +608,13 @@ const BuyCreditsModal = ({ isOpen, onClose, onSuccess }) => {
                   gap: '12px',
                 }}
               >
-                <Gem size={28} style={{ color: '#fbbf24' }} />
-                Buy Credits
+                <Gem size={28} style={{ color: '#8a4200' }} />
+                Get gems
               </h2>
               <p
                 style={{
                   fontSize: '14px',
-                  color: 'rgba(255, 255, 255, 0.6)',
+                  color: '#3c0616',
                   margin: 0,
                 }}
               >
@@ -627,8 +628,8 @@ const BuyCreditsModal = ({ isOpen, onClose, onSuccess }) => {
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 style={{
-                  background: 'rgba(239, 68, 68, 0.1)',
-                  border: '1px solid rgba(239, 68, 68, 0.3)',
+                  background: 'rgba(216, 50, 74, 0.22)',
+                  border: '1px solid #d8324a',
                   borderRadius: '8px',
                   padding: '12px 16px',
                   marginBottom: '24px',
@@ -637,11 +638,11 @@ const BuyCreditsModal = ({ isOpen, onClose, onSuccess }) => {
                   gap: '12px',
                 }}
               >
-                <AlertCircle size={20} color="#ef4444" />
+                <AlertCircle size={20} color="#b3001f" />
                 <p
                   style={{
                     fontSize: '14px',
-                    color: '#ffffff',
+                    color: '#3c0616',
                     margin: 0,
                     flex: 1,
                   }}
@@ -657,11 +658,11 @@ const BuyCreditsModal = ({ isOpen, onClose, onSuccess }) => {
                 <p
                   style={{
                     fontSize: '14px',
-                    color: 'rgba(255, 255, 255, 0.7)',
+                    color: '#3c0616',
                     marginBottom: '20px',
                   }}
                 >
-                  Select a credit package:
+                  How many?
                 </p>
                 <div
                   style={{
@@ -678,11 +679,11 @@ const BuyCreditsModal = ({ isOpen, onClose, onSuccess }) => {
                       style={{
                         position: 'relative',
                         background: pkg.popular
-                          ? 'rgba(139, 92, 246, 0.1)'
-                          : 'rgba(255, 255, 255, 0.05)',
+                          ? 'rgba(255, 74, 156, 0.22)'
+                          : 'rgba(60, 6, 22, 0.045)',
                         border: pkg.popular
-                          ? '2px solid rgba(139, 92, 246, 0.5)'
-                          : '1px solid rgba(255, 255, 255, 0.1)',
+                          ? '2px solid #b00055'
+                          : '1px solid #e0b488',
                         borderRadius: '12px',
                         padding: '16px',
                         minHeight: '120px', // Card-specific height
@@ -696,19 +697,19 @@ const BuyCreditsModal = ({ isOpen, onClose, onSuccess }) => {
                       onMouseEnter={(e) => {
                         if (!isProcessing) {
                           // Instant color change - no transition on colors
-                          e.currentTarget.style.background = 'rgba(255, 255, 255, 0.08)';
-                          e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+                          e.currentTarget.style.background = 'rgba(60, 6, 22, 0.072)';
+                          e.currentTarget.style.borderColor = '#e0b488';
                         }
                       }}
                       onMouseLeave={(e) => {
                         if (!isProcessing) {
                           // Instant color change
                           e.currentTarget.style.background = pkg.popular
-                            ? 'rgba(139, 92, 246, 0.1)'
-                            : 'rgba(255, 255, 255, 0.05)';
+                            ? 'rgba(255, 74, 156, 0.22)'
+                            : 'rgba(60, 6, 22, 0.045)';
                           e.currentTarget.style.borderColor = pkg.popular
-                            ? 'rgba(139, 92, 246, 0.5)'
-                            : 'rgba(255, 255, 255, 0.1)';
+                            ? '#b00055'
+                            : '#e0b488';
                         }
                       }}
                     >
@@ -719,12 +720,12 @@ const BuyCreditsModal = ({ isOpen, onClose, onSuccess }) => {
                             top: '10px',
                             right: '10px',
                             padding: '4px 8px',
-                            background: 'rgba(245, 158, 11, 0.2)',
-                            border: '1px solid rgba(245, 158, 11, 0.5)',
+                            background: 'rgba(255, 178, 45, 0.38)',
+                            border: '1px solid #d98a1c',
                             borderRadius: '999px',
-                            fontSize: '10px',
+                            fontSize: '14px',
                             fontWeight: '600',
-                            color: '#fbbf24',
+                            color: '#8a4200',
                             textTransform: 'uppercase',
                             letterSpacing: '0.06em'
                           }}
@@ -736,17 +737,17 @@ const BuyCreditsModal = ({ isOpen, onClose, onSuccess }) => {
                         style={{
                           fontSize: '20px',
                           fontWeight: '700',
-                          color: '#ffffff',
+                          color: '#3c0616',
                           marginBottom: '4px',
                         }}
                       >
-                        {pkg.credits}
+                        {pkg.credits} gems
                       </div>
                       <div
                         style={{
                           fontSize: '18px',
                           fontWeight: '600',
-                          color: '#fbbf24',
+                          color: '#8a4200',
                           marginBottom: '4px',
                         }}
                       >
@@ -755,8 +756,8 @@ const BuyCreditsModal = ({ isOpen, onClose, onSuccess }) => {
                       {pkg.bonus && (
                         <div
                           style={{
-                            fontSize: '11px',
-                            color: 'rgba(255, 255, 255, 0.5)',
+                            fontSize: '14px',
+                            color: '#74283f',
                             marginTop: '4px',
                           }}
                         >
@@ -773,13 +774,13 @@ const BuyCreditsModal = ({ isOpen, onClose, onSuccess }) => {
                 options={{
                   clientSecret: clientSecret,
                   appearance: {
-                    theme: 'night',
+                    theme: 'stripe',
                     variables: {
-                      colorPrimary: '#8b5cf6',
-                      colorBackground: '#12121a',
-                      colorText: '#ffffff',
-                      colorDanger: '#ef4444',
-                      fontFamily: 'system-ui, sans-serif',
+                      colorPrimary: '#b00055',
+                      colorBackground: '#ffffff',
+                      colorText: '#3c0616',
+                      colorDanger: '#b3001f',
+                      fontFamily: 'inherit',
                       spacingUnit: '4px',
                       borderRadius: '8px',
                     },
@@ -812,11 +813,11 @@ const BuyCreditsModal = ({ isOpen, onClose, onSuccess }) => {
                   size={32}
                   style={{
                     animation: 'spin 1s linear infinite',
-                    color: '#8b5cf6',
+                    color: '#b00055',
                     marginBottom: '16px',
                   }}
                 />
-                <p style={{ color: 'rgba(255, 255, 255, 0.7)', margin: 0 }}>
+                <p style={{ color: '#3c0616', margin: 0 }}>
                   Initializing payment...
                 </p>
               </div>

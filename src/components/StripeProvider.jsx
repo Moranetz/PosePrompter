@@ -10,7 +10,8 @@ import { loadStripe } from '@stripe/stripe-js';
 import { Elements } from '@stripe/react-stripe-js';
 
 // Load Stripe publishable key from environment variable
-const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY || '');
+// Without a key Stripe throws and takes the page down, so leave payments off instead.
+const stripePromise = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY ? loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY) : null;
 
 /**
  * StripeProvider Component
@@ -35,13 +36,13 @@ const StripeProvider = ({ children }) => {
       stripe={stripePromise}
       options={{
         appearance: {
-          theme: 'night',
+          theme: 'stripe',
           variables: {
-            colorPrimary: '#8b5cf6',
-            colorBackground: '#12121a',
-            colorText: '#ffffff',
-            colorDanger: '#ef4444',
-            fontFamily: 'system-ui, sans-serif',
+            colorPrimary: '#b00055',
+            colorBackground: '#ffffff',
+            colorText: '#3c0616',
+            colorDanger: '#b3001f',
+            fontFamily: 'inherit',
             spacingUnit: '4px',
             borderRadius: '8px',
           },

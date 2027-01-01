@@ -286,7 +286,7 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
 
       switch (type) {
         case 'credits':
-          setError('Insufficient credits. Please purchase more credits to continue.');
+          setError("You don't have enough gems for this picture.");
           break;
         case 'rate_limit': {
           setError('Too many requests. Please wait a moment before trying again.');
@@ -434,22 +434,22 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
                 gap: '8px',
                 padding: `${SPACING.MD} ${SPACING.LG}`,
                 minHeight: `${TOUCH_TARGETS.MEDIUM}px`,
-                background: 'rgba(255, 255, 255, 0.05)',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                background: 'rgba(60, 6, 22, 0.045)',
+                border: '1px solid #e0b488',
                 borderRadius: '8px',
-                color: 'rgba(255, 255, 255, 0.8)',
+                color: '#3c0616',
                 fontSize: '14px',
                 fontWeight: '500',
                 cursor: 'pointer',
                 transition: 'all 0.2s ease'
               }}
               onMouseEnter={(e) => {
-                e.target.style.background = 'rgba(255, 255, 255, 0.08)';
-                e.target.style.color = '#ffffff';
+                e.target.style.background = 'rgba(60, 6, 22, 0.072)';
+                e.target.style.color = '#3c0616';
               }}
               onMouseLeave={(e) => {
-                e.target.style.background = 'rgba(255, 255, 255, 0.05)';
-                e.target.style.color = 'rgba(255, 255, 255, 0.8)';
+                e.target.style.background = 'rgba(60, 6, 22, 0.045)';
+                e.target.style.color = '#3c0616';
               }}
             >
               <ArrowLeft size={16} />
@@ -461,8 +461,8 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
             animate={{ opacity: 1, y: 0 }}
             style={{
               padding: `${SPACING[8]} ${SPACING.XL}`,
-              background: 'rgba(255, 255, 255, 0.03)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
+              background: 'rgba(60, 6, 22, 0.027)',
+              border: '1px solid #e0b488',
               borderRadius: '12px'
             }}
           >
@@ -470,13 +470,13 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
               fontSize: '24px',
               fontWeight: '600',
               marginBottom: '12px',
-              color: '#ffffff'
+              color: '#3c0616'
             }}>
               Sign In Required
             </h2>
             <p style={{
               fontSize: '16px',
-              color: 'rgba(255, 255, 255, 0.6)',
+              color: '#3c0616',
               marginBottom: '24px'
             }}>
               Please sign in to use the AI Image Generator
@@ -506,10 +506,10 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
             gap: '8px',
             padding: '10px 18px',
             minHeight: '44px',
-            background: 'rgba(255, 255, 255, 0.05)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
+            background: 'rgba(60, 6, 22, 0.045)',
+            border: '1px solid #e0b488',
             borderRadius: '8px',
-            color: 'rgba(255, 255, 255, 0.8)',
+            color: '#3c0616',
             fontSize: '14px',
             fontWeight: '500',
             cursor: 'pointer',
@@ -517,12 +517,12 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
             transition: 'all 0.2s ease'
           }}
           onMouseEnter={(e) => {
-            e.target.style.background = 'rgba(255, 255, 255, 0.08)';
-            e.target.style.color = '#ffffff';
+            e.target.style.background = 'rgba(60, 6, 22, 0.072)';
+            e.target.style.color = '#3c0616';
           }}
           onMouseLeave={(e) => {
-            e.target.style.background = 'rgba(255, 255, 255, 0.05)';
-            e.target.style.color = 'rgba(255, 255, 255, 0.8)';
+            e.target.style.background = 'rgba(60, 6, 22, 0.045)';
+            e.target.style.color = '#3c0616';
           }}
         >
           <ArrowLeft size={16} />
@@ -539,14 +539,14 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
           fontSize: 'clamp(32px, 5vw, 48px)',
           fontWeight: '700',
           marginBottom: '12px',
-          color: '#ffffff',
+          color: '#3c0616',
           letterSpacing: '-1px'
         }}>
           AI Image Generator
         </h1>
         <p style={{
           fontSize: '16px',
-          color: 'rgba(255, 255, 255, 0.6)',
+          color: '#3c0616',
           lineHeight: '1.6'
         }}>
           Turn your prompt into a picture.{CREDIT_COSTS[selectedModel] ? ` Each one costs ${CREDIT_COSTS[selectedModel]} gems.` : ''}
@@ -563,10 +563,10 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
             style={{
               marginBottom: '24px',
               padding: '14px 16px',
-              background: 'rgba(239, 68, 68, 0.1)',
-              border: '1px solid rgba(239, 68, 68, 0.3)',
+              background: 'rgba(216, 50, 74, 0.22)',
+              border: '1px solid #d8324a',
               borderRadius: '8px',
-              color: '#fca5a5',
+              color: '#b3001f',
               fontSize: '14px',
             }}
           >
@@ -576,12 +576,12 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
                 <span>{error}</span>
                 {/* Actionable suggestions based on error type */}
                 {errorType === 'rate_limit' && retryCountdown > 0 && (
-                  <div style={{ marginTop: '8px', fontSize: '12px', color: 'rgba(252, 165, 165, 0.7)' }}>
+                  <div style={{ marginTop: '8px', fontSize: '14px', color: '#b3001f' }}>
                     You can retry in {retryCountdown}s...
                   </div>
                 )}
                 {(errorType === 'server' || errorType === 'timeout') && (
-                  <div style={{ marginTop: '8px', fontSize: '12px', color: 'rgba(252, 165, 165, 0.7)' }}>
+                  <div style={{ marginTop: '8px', fontSize: '14px', color: '#b3001f' }}>
                     Try switching to{' '}
                     {MODELS.filter(m => m.id !== selectedModel).slice(0, 2).map((m, i, arr) => (
                       <span key={m.id}>
@@ -590,10 +590,10 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
                           style={{
                             background: 'none',
                             border: 'none',
-                            color: '#a78bfa',
+                            color: '#b00055',
                             cursor: 'pointer',
                             padding: 0,
-                            fontSize: '12px',
+                            fontSize: '14px',
                             textDecoration: 'underline',
                           }}
                         >
@@ -618,11 +618,11 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
                     style={{
                       marginTop: '10px',
                       padding: '6px 14px',
-                      background: 'rgba(139, 92, 246, 0.15)',
-                      border: '1px solid rgba(139, 92, 246, 0.3)',
+                      background: 'rgba(255, 74, 156, 0.3)',
+                      border: '1px solid #b00055',
                       borderRadius: '6px',
-                      color: '#a78bfa',
-                      fontSize: '12px',
+                      color: '#b00055',
+                      fontSize: '14px',
                       fontWeight: '500',
                       cursor: (errorType === 'rate_limit' && retryCountdown > 0) ? 'not-allowed' : 'pointer',
                       opacity: (errorType === 'rate_limit' && retryCountdown > 0) ? 0.5 : 1,
@@ -644,7 +644,7 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
                 style={{
                   background: 'transparent',
                   border: 'none',
-                  color: '#fca5a5',
+                  color: '#b3001f',
                   cursor: 'pointer',
                   padding: '4px',
                   display: 'flex',
@@ -666,10 +666,10 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
             style={{
               marginBottom: '24px',
               padding: '12px 16px',
-              background: 'rgba(34, 197, 94, 0.1)',
-              border: '1px solid rgba(34, 197, 94, 0.3)',
+              background: 'rgba(95, 190, 80, 0.22)',
+              border: '1px solid #3f9a4a',
               borderRadius: '8px',
-              color: '#86efac',
+              color: '#1d6630',
               fontSize: '14px',
               display: 'flex',
               alignItems: 'center',
@@ -690,8 +690,8 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
         style={{
           marginBottom: '12px',
           padding: '12px 16px',
-          background: 'rgba(255, 255, 255, 0.02)',
-          border: '1px solid rgba(255, 255, 255, 0.06)',
+          background: 'rgba(60, 6, 22, 0.018)',
+          border: '1px solid #e0b488',
           borderRadius: '8px',
           minHeight: '100px',
           maxHeight: '400px',
@@ -699,14 +699,14 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
         }}
         onFocus={(e) => {
           if (e.currentTarget.contains(e.target)) {
-            e.currentTarget.style.borderColor = 'rgba(139, 92, 246, 0.4)';
-            e.currentTarget.style.background = 'rgba(255, 255, 255, 0.04)';
+            e.currentTarget.style.borderColor = '#b00055';
+            e.currentTarget.style.background = 'rgba(60, 6, 22, 0.036)';
           }
         }}
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget)) {
-            e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.06)';
-            e.currentTarget.style.background = 'rgba(255, 255, 255, 0.02)';
+            e.currentTarget.style.borderColor = '#e0b488';
+            e.currentTarget.style.background = 'rgba(60, 6, 22, 0.018)';
           }
         }}
       >
@@ -735,8 +735,8 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
             padding: 0,
             background: 'transparent',
             border: 'none',
-            color: 'rgba(255, 255, 255, 0.8)',
-            fontSize: '13px',
+            color: '#3c0616',
+            fontSize: '14px',
             fontFamily: 'inherit',
             resize: 'none',
             outline: 'none',
@@ -759,24 +759,24 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
           display: 'flex',
           alignItems: 'center',
           gap: '8px',
-          background: 'rgba(255, 255, 255, 0.02)',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
+          background: 'rgba(60, 6, 22, 0.018)',
+          border: '1px solid #e0b488',
           borderRadius: '20px',
           padding: '6px 8px',
           transition: 'all 0.15s ease',
-          boxShadow: '0 1px 3px rgba(0, 0, 0, 0.1)',
+          boxShadow: '0 1px 3px rgba(60, 6, 22, 0.05)',
           minHeight: '44px'
         }}
         onFocus={(e) => {
           if (e.currentTarget.contains(e.target)) {
-            e.currentTarget.style.borderColor = 'rgba(139, 92, 246, 0.4)';
-            e.currentTarget.style.background = 'rgba(255, 255, 255, 0.04)';
+            e.currentTarget.style.borderColor = '#b00055';
+            e.currentTarget.style.background = 'rgba(60, 6, 22, 0.036)';
           }
         }}
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget)) {
-            e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.08)';
-            e.currentTarget.style.background = 'rgba(255, 255, 255, 0.02)';
+            e.currentTarget.style.borderColor = '#e0b488';
+            e.currentTarget.style.background = 'rgba(60, 6, 22, 0.018)';
           }
         }}
         >
@@ -791,11 +791,11 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
                 gap: '6px',
                 padding: '8px 14px',
                 minHeight: '44px',
-                background: 'rgba(255, 255, 255, 0.05)',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                background: 'rgba(60, 6, 22, 0.045)',
+                border: '1px solid #e0b488',
                 borderRadius: '16px',
-                color: '#ffffff',
-                fontSize: '12px',
+                color: '#3c0616',
+                fontSize: '14px',
                 fontWeight: '500',
                 cursor: generating ? 'not-allowed' : 'pointer',
                 whiteSpace: 'nowrap',
@@ -804,13 +804,13 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
               }}
               onMouseEnter={(e) => {
                 if (!generating) {
-                  e.target.style.background = 'rgba(255, 255, 255, 0.08)';
-                  e.target.style.borderColor = 'rgba(255, 255, 255, 0.15)';
+                  e.target.style.background = 'rgba(60, 6, 22, 0.072)';
+                  e.target.style.borderColor = '#e0b488';
                 }
               }}
               onMouseLeave={(e) => {
-                e.target.style.background = 'rgba(255, 255, 255, 0.05)';
-                e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                e.target.style.background = 'rgba(60, 6, 22, 0.045)';
+                e.target.style.borderColor = '#e0b488';
               }}
             >
               {(() => {
@@ -818,10 +818,10 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
                 const Icon = selectedModelData?.icon || Zap;
                 return (
                   <>
-                    <Icon size={14} style={{ color: 'rgba(139, 92, 246, 0.9)' }} />
-                    <span style={{ fontSize: '12px' }}>{selectedModelData?.name || 'Model'}</span>
+                    <Icon size={14} style={{ color: '#b00055' }} />
+                    <span style={{ fontSize: '14px' }}>{selectedModelData?.name || 'Model'}</span>
                     <ChevronDown size={11} style={{ 
-                      color: 'rgba(255, 255, 255, 0.5)',
+                      color: '#74283f',
                       transform: modelDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)',
                       transition: 'transform 0.15s ease'
                     }} />
@@ -843,10 +843,10 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
                     left: 0,
                     marginTop: '4px',
                     minWidth: '200px',
-                    background: 'var(--bg-elevated, #16161b)',
-                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                    background: 'var(--bg-elevated, #fff1dc)',
+                    border: '1px solid #e0b488',
                     borderRadius: '8px',
-                    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)',
+                    boxShadow: '0 4px 12px rgba(60, 6, 22, 0.14)',
                     zIndex: 1000,
                     overflow: 'hidden'
                   }}
@@ -875,10 +875,10 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
                           padding: '12px 16px',
                           minHeight: `${TOUCH_TARGETS.MEDIUM}px`,
                           background: isSelected 
-                            ? 'rgba(139, 92, 246, 0.15)' 
+                            ? 'rgba(255, 74, 156, 0.3)' 
                             : 'transparent',
                           border: 'none',
-                          color: isAvailable ? '#ffffff' : 'rgba(255, 255, 255, 0.4)',
+                          color: isAvailable ? '#3c0616' : '#74283f',
                           fontSize: '14px',
                           cursor: isAvailable && !generating ? 'pointer' : 'not-allowed',
                           textAlign: 'left',
@@ -888,26 +888,26 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
                         onMouseEnter={(e) => {
                           if (isAvailable && !generating) {
                             e.target.style.background = isSelected 
-                              ? 'rgba(139, 92, 246, 0.2)' 
-                              : 'rgba(255, 255, 255, 0.05)';
+                              ? 'rgba(255, 74, 156, 0.38)' 
+                              : 'rgba(60, 6, 22, 0.045)';
                           }
                         }}
                         onMouseLeave={(e) => {
                           e.target.style.background = isSelected 
-                            ? 'rgba(139, 92, 246, 0.15)' 
+                            ? 'rgba(255, 74, 156, 0.3)' 
                             : 'transparent';
                         }}
                       >
                         <Icon size={16} style={{ 
-                          color: isSelected ? '#8b5cf6' : 'rgba(255, 255, 255, 0.6)'
+                          color: isSelected ? '#b00055' : '#3c0616'
                         }} />
                         <span style={{ flex: 1 }}>{model.name}</span>
-                        <span style={{ fontSize: '12px', color: 'rgba(255, 255, 255, 0.6)' }}>{CREDIT_COSTS[model.id]} gems</span>
+                        <span style={{ fontSize: '14px', color: '#3c0616' }}>{CREDIT_COSTS[model.id]} gems</span>
                         {isSelected && (
-                          <CheckCircle2 size={16} style={{ color: '#8b5cf6' }} />
+                          <CheckCircle2 size={16} style={{ color: '#b00055' }} />
                         )}
                         {!isAvailable && (
-                          <span style={{ fontSize: '11px', color: 'rgba(239, 68, 68, 0.7)' }}>
+                          <span style={{ fontSize: '14px', color: '#b3001f' }}>
                             Unavailable
                           </span>
                         )}
@@ -932,11 +932,11 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
               gap: '4px',
               padding: '8px 14px',
               minHeight: '44px',
-              background: 'rgba(255, 255, 255, 0.05)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
+              background: 'rgba(60, 6, 22, 0.045)',
+              border: '1px solid #e0b488',
               borderRadius: '16px',
-              color: '#ffffff',
-              fontSize: '12px',
+              color: '#3c0616',
+              fontSize: '14px',
               fontWeight: '500',
               cursor: generating ? 'not-allowed' : 'pointer',
               whiteSpace: 'nowrap',
@@ -945,17 +945,17 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
             }}
             onMouseEnter={(e) => {
               if (!generating) {
-                e.target.style.background = 'rgba(255, 255, 255, 0.08)';
-                e.target.style.borderColor = 'rgba(255, 255, 255, 0.15)';
+                e.target.style.background = 'rgba(60, 6, 22, 0.072)';
+                e.target.style.borderColor = '#e0b488';
               }
             }}
             onMouseLeave={(e) => {
-              e.target.style.background = 'rgba(255, 255, 255, 0.05)';
-              e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+              e.target.style.background = 'rgba(60, 6, 22, 0.045)';
+              e.target.style.borderColor = '#e0b488';
             }}
           >
-            <span style={{ fontSize: '12px' }}>×{numVariations}</span>
-            <ChevronDown size={11} style={{ color: 'rgba(255, 255, 255, 0.5)' }} />
+            <span style={{ fontSize: '14px' }}>×{numVariations}</span>
+            <ChevronDown size={11} style={{ color: '#74283f' }} />
           </button>
 
           {/* Generation Status */}
@@ -965,8 +965,8 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
               alignItems: 'center',
               gap: '8px',
               padding: '0 12px',
-              fontSize: '12px',
-              color: 'rgba(139, 92, 246, 0.8)'
+              fontSize: '14px',
+              color: '#b00055'
             }}>
               <Loader2 size={14} style={{ animation: 'spin 1s linear infinite' }} />
               <span>{generatingCount}/{numVariations}</span>
@@ -985,13 +985,13 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
               height: '44px',
               padding: 0,
               background: (!prompt || prompt.trim() === '' || generating || !selectedModel)
-                ? 'rgba(255, 255, 255, 0.05)'
-                : 'rgba(139, 92, 246, 0.9)',
+                ? 'rgba(60, 6, 22, 0.045)'
+                : 'rgba(255, 74, 156, 1)',
               border: 'none',
               borderRadius: '50%',
               color: (!prompt || prompt.trim() === '' || generating || !selectedModel)
-                ? 'rgba(255, 255, 255, 0.3)'
-                : '#ffffff',
+                ? '#74283f'
+                : '#3c0616',
               cursor: (!prompt || prompt.trim() === '' || generating || !selectedModel)
                 ? 'not-allowed'
                 : 'pointer',
@@ -1000,13 +1000,13 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
             }}
             onMouseEnter={(e) => {
               if (!(!prompt || prompt.trim() === '' || generating || !selectedModel)) {
-                e.target.style.background = 'rgba(139, 92, 246, 1)';
+                e.target.style.background = '#ff5aa5';
                 e.target.style.transform = 'scale(1.05)';
               }
             }}
             onMouseLeave={(e) => {
               if (!(!prompt || prompt.trim() === '' || generating || !selectedModel)) {
-                e.target.style.background = 'rgba(139, 92, 246, 0.9)';
+                e.target.style.background = 'rgba(255, 74, 156, 1)';
                 e.target.style.transform = 'scale(1)';
               }
             }}
@@ -1047,27 +1047,27 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
             exit={{ opacity: 0, y: 20 }}
             style={{
               padding: '40px',
-              background: 'rgba(255, 255, 255, 0.03)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
+              background: 'rgba(60, 6, 22, 0.027)',
+              border: '1px solid #e0b488',
               borderRadius: '12px',
               textAlign: 'center'
             }}
           >
             <Loader2 size={48} style={{
               animation: 'spin 1s linear infinite',
-              color: '#8b5cf6',
+              color: '#b00055',
               marginBottom: '16px'
             }} />
             <p style={{
               fontSize: '16px',
-              color: 'rgba(255, 255, 255, 0.8)',
+              color: '#3c0616',
               marginBottom: '8px'
             }}>
               Generating with {MODELS.find(m => m.id === selectedModel)?.name || 'AI'}...
             </p>
             <p style={{
               fontSize: '14px',
-              color: 'rgba(255, 255, 255, 0.5)'
+              color: '#74283f'
             }}>
               This usually takes 10-30 seconds
             </p>
@@ -1091,8 +1091,8 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
                 }} />
               </div>
               <p style={{
-                fontSize: '12px',
-                color: 'rgba(255, 255, 255, 0.6)',
+                fontSize: '14px',
+                color: '#3c0616',
                 marginTop: '8px'
               }}>
                 Progress: {generatingCount}/{numVariations}
@@ -1108,8 +1108,8 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
             exit={{ opacity: 0, y: 20 }}
             style={{
               padding: '24px',
-              background: 'rgba(255, 255, 255, 0.03)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
+              background: 'rgba(60, 6, 22, 0.027)',
+              border: '1px solid #e0b488',
               borderRadius: '12px'
             }}
           >
@@ -1122,7 +1122,7 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
               <h3 style={{
                 fontSize: '18px',
                 fontWeight: '600',
-                color: '#ffffff',
+                color: '#3c0616',
                 margin: 0
               }}>
                 {generatedImages.length > 1 ? `Generated Images (${generatedImages.length})` : 'Generated Image'}
@@ -1136,10 +1136,10 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
                   style={{
                     padding: '10px 16px',
                     minHeight: '44px',
-                    background: 'rgba(255, 255, 255, 0.05)',
-                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                    background: 'rgba(60, 6, 22, 0.045)',
+                    border: '1px solid #e0b488',
                     borderRadius: '6px',
-                    color: '#ffffff',
+                    color: '#3c0616',
                     fontSize: '14px',
                     cursor: 'pointer',
                     display: 'flex',
@@ -1148,10 +1148,10 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
                     transition: 'all 0.2s ease'
                   }}
                   onMouseEnter={(e) => {
-                    e.target.style.background = 'rgba(255, 255, 255, 0.08)';
+                    e.target.style.background = 'rgba(60, 6, 22, 0.072)';
                   }}
                   onMouseLeave={(e) => {
-                    e.target.style.background = 'rgba(255, 255, 255, 0.05)';
+                    e.target.style.background = 'rgba(60, 6, 22, 0.045)';
                   }}
                 >
                   <Download size={16} />
@@ -1163,10 +1163,10 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
                   style={{
                     padding: '10px 16px',
                     minHeight: '44px',
-                    background: 'rgba(139, 92, 246, 0.1)',
-                    border: '1px solid rgba(139, 92, 246, 0.3)',
+                    background: 'rgba(255, 74, 156, 0.22)',
+                    border: '1px solid #b00055',
                     borderRadius: '6px',
-                    color: '#ffffff',
+                    color: '#3c0616',
                     fontSize: '14px',
                     cursor: generating ? 'not-allowed' : 'pointer',
                     display: 'flex',
@@ -1177,12 +1177,12 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
                   }}
                   onMouseEnter={(e) => {
                     if (!generating) {
-                      e.target.style.background = 'rgba(139, 92, 246, 0.15)';
+                      e.target.style.background = 'rgba(255, 74, 156, 0.3)';
                     }
                   }}
                   onMouseLeave={(e) => {
                     if (!generating) {
-                      e.target.style.background = 'rgba(139, 92, 246, 0.1)';
+                      e.target.style.background = 'rgba(255, 74, 156, 0.22)';
                     }
                   }}
                 >
@@ -1194,10 +1194,10 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
                   style={{
                     padding: '10px 16px',
                     minHeight: '44px',
-                    background: 'rgba(255, 255, 255, 0.05)',
-                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                    background: 'rgba(60, 6, 22, 0.045)',
+                    border: '1px solid #e0b488',
                     borderRadius: '6px',
-                    color: '#ffffff',
+                    color: '#3c0616',
                     fontSize: '14px',
                     cursor: 'pointer',
                     display: 'flex',
@@ -1206,10 +1206,10 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
                     transition: 'all 0.2s ease'
                   }}
                   onMouseEnter={(e) => {
-                    e.target.style.background = 'rgba(255, 255, 255, 0.08)';
+                    e.target.style.background = 'rgba(60, 6, 22, 0.072)';
                   }}
                   onMouseLeave={(e) => {
-                    e.target.style.background = 'rgba(255, 255, 255, 0.05)';
+                    e.target.style.background = 'rgba(60, 6, 22, 0.045)';
                   }}
                 >
                   <Share2 size={16} />
@@ -1235,10 +1235,10 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
                   transition={{ delay: index * 0.1 }}
                   style={{
                     position: 'relative',
-                    background: 'rgba(0, 0, 0, 0.2)',
+                    background: 'rgba(60, 6, 22, 0.05)',
                     borderRadius: '8px',
                     overflow: 'hidden',
-                    border: '1px solid rgba(255, 255, 255, 0.1)'
+                    border: '1px solid #e0b488'
                   }}
                 >
                   <img
@@ -1257,10 +1257,10 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
                       top: '8px',
                       left: '8px',
                       padding: '4px 8px',
-                      background: 'rgba(0, 0, 0, 0.7)',
+                      background: 'rgba(150, 0, 74, 0.72)',
                       borderRadius: '4px',
-                      fontSize: '11px',
-                      color: 'rgba(255, 255, 255, 0.8)',
+                      fontSize: '14px',
+                      color: '#3c0616',
                       fontWeight: '500'
                     }}>
                       Variation {index + 1}
@@ -1308,11 +1308,11 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
                         padding: '8px 12px',
                         minWidth: '36px',
                         minHeight: '36px',
-                        background: 'rgba(0, 0, 0, 0.7)',
-                        border: '1px solid rgba(255, 255, 255, 0.2)',
+                        background: 'rgba(150, 0, 74, 0.72)',
+                        border: '1px solid #e0b488',
                         borderRadius: '6px',
-                        color: '#ffffff',
-                        fontSize: '12px',
+                        color: '#3c0616',
+                        fontSize: '14px',
                         cursor: 'pointer',
                         display: 'flex',
                         alignItems: 'center',
@@ -1320,10 +1320,10 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
                         transition: 'all 0.2s ease'
                       }}
                       onMouseEnter={(e) => {
-                        e.target.style.background = 'rgba(0, 0, 0, 0.9)';
+                        e.target.style.background = 'rgba(150, 0, 74, 0.72)';
                       }}
                       onMouseLeave={(e) => {
-                        e.target.style.background = 'rgba(0, 0, 0, 0.7)';
+                        e.target.style.background = 'rgba(150, 0, 74, 0.72)';
                       }}
                     >
                       <Download size={12} />
@@ -1348,7 +1348,7 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
             fontSize: '20px',
             fontWeight: '600',
             marginBottom: '16px',
-            color: '#ffffff'
+            color: '#3c0616'
           }}>
             Recent Generations
           </h2>
@@ -1363,8 +1363,8 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
                 whileHover={{ scale: 1.02 }}
                 style={{
                   position: 'relative',
-                  background: 'rgba(255, 255, 255, 0.03)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  background: 'rgba(60, 6, 22, 0.027)',
+                  border: '1px solid #e0b488',
                   borderRadius: '8px',
                   overflow: 'hidden',
                   cursor: 'pointer',
@@ -1387,8 +1387,8 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
                 />
                 <div style={{
                   padding: '12px',
-                  fontSize: '12px',
-                  color: 'rgba(255, 255, 255, 0.6)'
+                  fontSize: '14px',
+                  color: '#3c0616'
                 }}>
                   {item.prompt.substring(0, 50)}...
                 </div>

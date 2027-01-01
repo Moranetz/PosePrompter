@@ -445,7 +445,7 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
           left: 0,
           right: 0,
           bottom: 0,
-          backgroundColor: 'rgba(0, 0, 0, 0.75)',
+          backgroundColor: 'rgba(150, 0, 74, 0.72)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -458,34 +458,34 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
         <div
           className="modal-content"
           style={{
-            background: 'var(--bg-primary, #09090b)',
+            background: 'var(--bg-primary, #fff1dc)',
             borderRadius: '16px',
             padding: '32px',
             maxWidth: '420px',
             width: '100%',
-            boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(239, 68, 68, 0.2)',
-            border: '1px solid rgba(239, 68, 68, 0.3)',
+            boxShadow: '0 20px 60px rgba(60, 6, 22, 0.23), 0 0 0 1px rgba(60, 6, 22, 0.09)',
+            border: '1px solid #d8324a',
             textAlign: 'center'
           }}
           onClick={(e) => e.stopPropagation()}
         >
-          <h2 style={{ color: '#ffffff', marginBottom: '16px', fontSize: '24px' }}>
+          <h2 style={{ color: '#3c0616', marginBottom: '16px', fontSize: '24px' }}>
             Configuration Required
           </h2>
-          <p style={{ color: 'rgba(255, 255, 255, 0.7)', marginBottom: '24px', lineHeight: '1.6' }}>
-            Firebase authentication is not configured. Please check your <code style={{ background: 'rgba(255, 255, 255, 0.1)', padding: '2px 6px', borderRadius: '4px' }}>.env.local</code> file and ensure all Firebase environment variables are set.
+          <p style={{ color: '#3c0616', marginBottom: '24px', lineHeight: '1.6' }}>
+            Firebase authentication is not configured. Please check your <code style={{ background: 'rgba(60, 6, 22, 0.09)', padding: '2px 6px', borderRadius: '4px' }}>.env.local</code> file and ensure all Firebase environment variables are set.
           </p>
-          <p style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '14px', marginBottom: '24px' }}>
-            See <code style={{ background: 'rgba(255, 255, 255, 0.1)', padding: '2px 6px', borderRadius: '4px' }}>GET_FIREBASE_CONFIG.md</code> for instructions.
+          <p style={{ color: '#3c0616', fontSize: '14px', marginBottom: '24px' }}>
+            See <code style={{ background: 'rgba(60, 6, 22, 0.09)', padding: '2px 6px', borderRadius: '4px' }}>GET_FIREBASE_CONFIG.md</code> for instructions.
           </p>
           <button
             onClick={onClose}
             style={{
               padding: '12px 24px',
-              background: 'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)',
+              background: 'linear-gradient(135deg, #ff5aa5 0%, #ff5aa5 100%)',
               border: 'none',
               borderRadius: '10px',
-              color: '#ffffff',
+              color: '#3c0616',
               fontSize: '16px',
               fontWeight: '600',
               cursor: 'pointer',
@@ -508,7 +508,7 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
         left: 0,
         right: 0,
         bottom: 0,
-        backgroundColor: 'rgba(0, 0, 0, 0.75)',
+        backgroundColor: 'rgba(150, 0, 74, 0.72)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -521,16 +521,16 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
       <div
         className="modal-content"
         style={{
-          background: 'var(--bg-primary, #09090b)',
+          background: 'var(--bg-primary, #fff1dc)',
           borderRadius: '16px',
           padding: '0',
           maxWidth: '420px',
           width: '100%',
           maxHeight: '90vh',
           overflow: 'auto',
-          boxShadow: '0 24px 64px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(139, 92, 246, 0.15)',
+          boxShadow: '0 24px 64px rgba(60, 6, 22, 0.27), 0 0 0 1px rgba(60, 6, 22, 0.07)',
           position: 'relative',
-          border: '1px solid rgba(139, 92, 246, 0.2)'
+          border: '1px solid #b00055'
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -541,7 +541,7 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
             position: 'absolute',
             top: '16px',
             right: '16px',
-            background: 'rgba(255, 255, 255, 0.1)',
+            background: 'rgba(60, 6, 22, 0.09)',
             border: 'none',
             borderRadius: '8px',
             width: '32px',
@@ -550,15 +550,15 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
             alignItems: 'center',
             justifyContent: 'center',
             cursor: 'pointer',
-            color: '#ffffff',
+            color: '#3c0616',
             transition: 'all 0.2s ease',
             zIndex: 10
           }}
           onMouseEnter={(e) => {
-            e.target.style.background = 'rgba(255, 255, 255, 0.2)';
+            e.target.style.background = 'rgba(60, 6, 22, 0.18)';
           }}
           onMouseLeave={(e) => {
-            e.target.style.background = 'rgba(255, 255, 255, 0.1)';
+            e.target.style.background = 'rgba(60, 6, 22, 0.09)';
           }}
         >
           <X size={18} />
@@ -577,15 +577,15 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
               alignItems: 'center',
               gap: '6px',
               padding: '5px 12px',
-              background: 'rgba(139, 92, 246, 0.1)',
-              border: '1px solid rgba(139, 92, 246, 0.2)',
+              background: 'rgba(255, 74, 156, 0.22)',
+              border: '1px solid #b00055',
               borderRadius: '100px',
-              fontSize: '11px',
+              fontSize: '14px',
               fontWeight: '500',
               letterSpacing: '0.02em',
-              color: 'rgba(167, 139, 250, 0.9)'
+              color: '#b00055'
             }}>
-              <span style={{ fontSize: '12px' }}>✓</span>
+              <span style={{ fontSize: '14px' }}>✓</span>
               30+ prompt categories included
             </div>
           </div>
@@ -595,7 +595,7 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
               margin: 0,
               fontSize: '22px',
               fontWeight: '650',
-              color: 'var(--text-primary, #ededef)',
+              color: 'var(--text-primary, #3c0616)',
               textAlign: 'center',
               marginBottom: '8px',
               letterSpacing: '-0.03em'
@@ -606,8 +606,8 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
           <p
             style={{
               margin: 0,
-              fontSize: '13px',
-              color: 'var(--text-muted, #636370)',
+              fontSize: '14px',
+              color: 'var(--text-muted, #74283f)',
               textAlign: 'center',
               lineHeight: '1.5'
             }}
@@ -620,7 +620,7 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
         <div
           style={{
             display: 'flex',
-            borderBottom: '1px solid rgba(139, 92, 246, 0.2)',
+            borderBottom: '1px solid #b00055',
             padding: '0 32px'
           }}
         >
@@ -631,8 +631,8 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
               padding: '14px',
               background: 'transparent',
               border: 'none',
-              borderBottom: activeTab === 'signin' ? '2px solid #8b5cf6' : '2px solid transparent',
-              color: activeTab === 'signin' ? '#ffffff' : 'rgba(255, 255, 255, 0.5)',
+              borderBottom: activeTab === 'signin' ? '2px solid #b00055' : '2px solid transparent',
+              color: activeTab === 'signin' ? '#3c0616' : '#74283f',
               fontSize: '14px',
               fontWeight: activeTab === 'signin' ? '600' : '400',
               cursor: 'pointer',
@@ -648,8 +648,8 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
               padding: '14px',
               background: 'transparent',
               border: 'none',
-              borderBottom: activeTab === 'signup' ? '2px solid #8b5cf6' : '2px solid transparent',
-              color: activeTab === 'signup' ? '#ffffff' : 'rgba(255, 255, 255, 0.5)',
+              borderBottom: activeTab === 'signup' ? '2px solid #b00055' : '2px solid transparent',
+              color: activeTab === 'signup' ? '#3c0616' : '#74283f',
               fontSize: '14px',
               fontWeight: activeTab === 'signup' ? '600' : '400',
               cursor: 'pointer',
@@ -667,10 +667,10 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
             <div
               style={{
                 padding: '12px 16px',
-                background: 'rgba(239, 68, 68, 0.2)',
-                border: '1px solid rgba(239, 68, 68, 0.4)',
+                background: 'rgba(216, 50, 74, 0.38)',
+                border: '1px solid #d8324a',
                 borderRadius: '8px',
-                color: '#fca5a5',
+                color: '#b3001f',
                 fontSize: '14px',
                 marginBottom: '20px'
               }}
@@ -684,10 +684,10 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
             <div
               style={{
                 padding: '12px 16px',
-                background: 'rgba(34, 197, 94, 0.2)',
-                border: '1px solid rgba(34, 197, 94, 0.4)',
+                background: 'rgba(95, 190, 80, 0.38)',
+                border: '1px solid #3f9a4a',
                 borderRadius: '8px',
-                color: '#86efac',
+                color: '#1d6630',
                 fontSize: '14px',
                 marginBottom: '20px'
               }}
@@ -707,7 +707,7 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                     marginBottom: '8px',
                     fontSize: '14px',
                     fontWeight: '500',
-                    color: '#ffffff'
+                    color: '#3c0616'
                   }}
                 >
                   Email
@@ -720,7 +720,7 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                       left: '12px',
                       top: '50%',
                       transform: 'translateY(-50%)',
-                      color: 'rgba(255, 255, 255, 0.5)'
+                      color: '#74283f'
                     }}
                   />
                   <input
@@ -733,22 +733,22 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                     style={{
                       width: '100%',
                       padding: '12px 12px 12px 40px',
-                      background: 'rgba(255, 255, 255, 0.05)',
-                      border: '1px solid rgba(139, 92, 246, 0.3)',
+                      background: 'rgba(60, 6, 22, 0.045)',
+                      border: '1px solid #b00055',
                       borderRadius: '10px',
-                      color: '#ffffff',
+                      color: '#3c0616',
                       fontSize: '15px',
                       outline: 'none',
                       transition: 'all 0.2s ease',
                       boxSizing: 'border-box'
                     }}
                     onFocus={(e) => {
-                      e.target.style.borderColor = '#8b5cf6';
-                      e.target.style.background = 'rgba(255, 255, 255, 0.08)';
+                      e.target.style.borderColor = '#b00055';
+                      e.target.style.background = 'rgba(60, 6, 22, 0.072)';
                     }}
                     onBlur={(e) => {
-                      e.target.style.borderColor = 'rgba(139, 92, 246, 0.3)';
-                      e.target.style.background = 'rgba(255, 255, 255, 0.05)';
+                      e.target.style.borderColor = '#b00055';
+                      e.target.style.background = 'rgba(60, 6, 22, 0.045)';
                     }}
                   />
                 </div>
@@ -762,7 +762,7 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                     marginBottom: '8px',
                     fontSize: '14px',
                     fontWeight: '500',
-                    color: '#ffffff'
+                    color: '#3c0616'
                   }}
                 >
                   Password
@@ -775,7 +775,7 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                       left: '12px',
                       top: '50%',
                       transform: 'translateY(-50%)',
-                      color: 'rgba(255, 255, 255, 0.5)',
+                      color: '#74283f',
                       pointerEvents: 'none',
                       zIndex: 1
                     }}
@@ -790,22 +790,22 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                     style={{
                       width: '100%',
                       padding: '12px 40px 12px 40px',
-                      background: 'rgba(255, 255, 255, 0.05)',
-                      border: '1px solid rgba(139, 92, 246, 0.3)',
+                      background: 'rgba(60, 6, 22, 0.045)',
+                      border: '1px solid #b00055',
                       borderRadius: '10px',
-                      color: '#ffffff',
+                      color: '#3c0616',
                       fontSize: '15px',
                       outline: 'none',
                       transition: 'all 0.2s ease',
                       boxSizing: 'border-box'
                     }}
                     onFocus={(e) => {
-                      e.target.style.borderColor = '#8b5cf6';
-                      e.target.style.background = 'rgba(255, 255, 255, 0.08)';
+                      e.target.style.borderColor = '#b00055';
+                      e.target.style.background = 'rgba(60, 6, 22, 0.072)';
                     }}
                     onBlur={(e) => {
-                      e.target.style.borderColor = 'rgba(139, 92, 246, 0.3)';
-                      e.target.style.background = 'rgba(255, 255, 255, 0.05)';
+                      e.target.style.borderColor = '#b00055';
+                      e.target.style.background = 'rgba(60, 6, 22, 0.045)';
                     }}
                   />
                   <button
@@ -824,17 +824,17 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: 'rgba(255, 255, 255, 0.5)',
+                      color: '#74283f',
                       transition: 'color 0.2s ease',
                       zIndex: 1
                     }}
                     onMouseEnter={(e) => {
                       if (!loading) {
-                        e.target.style.color = 'rgba(255, 255, 255, 0.8)';
+                        e.target.style.color = '#3c0616';
                       }
                     }}
                     onMouseLeave={(e) => {
-                      e.target.style.color = 'rgba(255, 255, 255, 0.5)';
+                      e.target.style.color = '#74283f';
                     }}
                   >
                     {showSignInPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -851,7 +851,7 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                   style={{
                     background: 'transparent',
                     border: 'none',
-                    color: '#8b5cf6',
+                    color: '#b00055',
                     fontSize: '14px',
                     cursor: loading ? 'not-allowed' : 'pointer',
                     textDecoration: 'underline',
@@ -860,11 +860,11 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                   }}
                   onMouseEnter={(e) => {
                     if (!loading) {
-                      e.target.style.color = '#a78bfa';
+                      e.target.style.color = '#b00055';
                     }
                   }}
                   onMouseLeave={(e) => {
-                    e.target.style.color = '#8b5cf6';
+                    e.target.style.color = '#b00055';
                   }}
                 >
                   Forgot Password?
@@ -879,11 +879,11 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                   width: '100%',
                   padding: '14px',
                   background: loading
-                    ? 'rgba(139, 92, 246, 0.5)'
-                    : 'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)',
+                    ? 'rgba(255, 74, 156, 0.86)'
+                    : 'linear-gradient(135deg, #ff5aa5 0%, #ff5aa5 100%)',
                   border: 'none',
                   borderRadius: '10px',
-                  color: '#ffffff',
+                  color: '#3c0616',
                   fontSize: '16px',
                   fontWeight: '600',
                   cursor: loading ? 'not-allowed' : 'pointer',
@@ -895,18 +895,18 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                   gap: '8px',
                   boxShadow: loading
                     ? 'none'
-                    : '0 4px 12px rgba(139, 92, 246, 0.4)'
+                    : '0 4px 12px rgba(60, 6, 22, 0.18)'
                 }}
                 onMouseEnter={(e) => {
                   if (!loading) {
                     e.target.style.transform = 'translateY(-1px)';
-                    e.target.style.boxShadow = '0 6px 16px rgba(139, 92, 246, 0.5)';
+                    e.target.style.boxShadow = '0 6px 16px rgba(60, 6, 22, 0.23)';
                   }
                 }}
                 onMouseLeave={(e) => {
                   if (!loading) {
                     e.target.style.transform = 'translateY(0)';
-                    e.target.style.boxShadow = '0 4px 12px rgba(139, 92, 246, 0.4)';
+                    e.target.style.boxShadow = '0 4px 12px rgba(60, 6, 22, 0.18)';
                   }
                 }}
               >
@@ -927,21 +927,21 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                 gap: '12px',
                 margin: '16px 0'
               }}>
-                <div style={{ flex: 1, height: '1px', background: 'rgba(255,255,255,0.1)' }} />
-                <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.3)' }}>or</span>
-                <div style={{ flex: 1, height: '1px', background: 'rgba(255,255,255,0.1)' }} />
+                <div style={{ flex: 1, height: '1px', background: 'rgba(60, 6, 22, 0.09)' }} />
+                <span style={{ fontSize: '14px', color: '#74283f' }}>or</span>
+                <div style={{ flex: 1, height: '1px', background: 'rgba(60, 6, 22, 0.09)' }} />
               </div>
 
               {/* Embedded browser warning */}
               {isEmbedded && (
                 <div style={{
                   padding: '10px 12px',
-                  background: 'rgba(251, 191, 36, 0.15)',
-                  border: '1px solid rgba(251, 191, 36, 0.3)',
+                  background: 'rgba(255, 178, 45, 0.3)',
+                  border: '1px solid #d98a1c',
                   borderRadius: '8px',
                   marginBottom: '12px',
-                  fontSize: '12px',
-                  color: 'rgba(251, 191, 36, 0.9)',
+                  fontSize: '14px',
+                  color: '#8a4200',
                   lineHeight: '1.4'
                 }}>
                   You're using an embedded browser. Google sign-in may not work - use email/password instead, or open in Chrome.
@@ -956,10 +956,10 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                 style={{
                   width: '100%',
                   padding: '14px',
-                  background: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid rgba(139, 92, 246, 0.3)',
+                  background: 'rgba(60, 6, 22, 0.045)',
+                  border: '1px solid #b00055',
                   borderRadius: '10px',
-                  color: '#ffffff',
+                  color: '#3c0616',
                   fontSize: '16px',
                   fontWeight: '500',
                   cursor: loading ? 'not-allowed' : 'pointer',
@@ -972,14 +972,14 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                 }}
                 onMouseEnter={(e) => {
                   if (!loading) {
-                    e.target.style.background = 'rgba(255, 255, 255, 0.1)';
-                    e.target.style.borderColor = '#8b5cf6';
+                    e.target.style.background = 'rgba(60, 6, 22, 0.09)';
+                    e.target.style.borderColor = '#b00055';
                   }
                 }}
                 onMouseLeave={(e) => {
                   if (!loading) {
-                    e.target.style.background = 'rgba(255, 255, 255, 0.05)';
-                    e.target.style.borderColor = 'rgba(139, 92, 246, 0.3)';
+                    e.target.style.background = 'rgba(60, 6, 22, 0.045)';
+                    e.target.style.borderColor = '#b00055';
                   }
                 }}
               >
@@ -990,19 +990,19 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                   style={{ marginRight: '4px' }}
                 >
                   <path
-                    fill="#ffffff"
+                    fill="#3c0616"
                     d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
                   />
                   <path
-                    fill="#ffffff"
+                    fill="#3c0616"
                     d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
                   />
                   <path
-                    fill="#ffffff"
+                    fill="#3c0616"
                     d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
                   />
                   <path
-                    fill="#ffffff"
+                    fill="#3c0616"
                     d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
                   />
                 </svg>
@@ -1012,8 +1012,8 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
               {/* Reassurance */}
               <p style={{
                 margin: '16px 0 0',
-                fontSize: '12px',
-                color: 'rgba(255, 255, 255, 0.35)',
+                fontSize: '14px',
+                color: '#74283f',
                 textAlign: 'center'
               }}>
                 Free forever. No credit card needed.
@@ -1032,7 +1032,7 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                     marginBottom: '8px',
                     fontSize: '14px',
                     fontWeight: '500',
-                    color: '#ffffff'
+                    color: '#3c0616'
                   }}
                 >
                   Display Name
@@ -1045,7 +1045,7 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                       left: '12px',
                       top: '50%',
                       transform: 'translateY(-50%)',
-                      color: 'rgba(255, 255, 255, 0.5)'
+                      color: '#74283f'
                     }}
                   />
                   <input
@@ -1057,22 +1057,22 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                     style={{
                       width: '100%',
                       padding: '12px 12px 12px 40px',
-                      background: 'rgba(255, 255, 255, 0.05)',
-                      border: '1px solid rgba(139, 92, 246, 0.3)',
+                      background: 'rgba(60, 6, 22, 0.045)',
+                      border: '1px solid #b00055',
                       borderRadius: '10px',
-                      color: '#ffffff',
+                      color: '#3c0616',
                       fontSize: '15px',
                       outline: 'none',
                       transition: 'all 0.2s ease',
                       boxSizing: 'border-box'
                     }}
                     onFocus={(e) => {
-                      e.target.style.borderColor = '#8b5cf6';
-                      e.target.style.background = 'rgba(255, 255, 255, 0.08)';
+                      e.target.style.borderColor = '#b00055';
+                      e.target.style.background = 'rgba(60, 6, 22, 0.072)';
                     }}
                     onBlur={(e) => {
-                      e.target.style.borderColor = 'rgba(139, 92, 246, 0.3)';
-                      e.target.style.background = 'rgba(255, 255, 255, 0.05)';
+                      e.target.style.borderColor = '#b00055';
+                      e.target.style.background = 'rgba(60, 6, 22, 0.045)';
                     }}
                   />
                 </div>
@@ -1086,7 +1086,7 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                     marginBottom: '8px',
                     fontSize: '14px',
                     fontWeight: '500',
-                    color: '#ffffff'
+                    color: '#3c0616'
                   }}
                 >
                   Email
@@ -1099,7 +1099,7 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                       left: '12px',
                       top: '50%',
                       transform: 'translateY(-50%)',
-                      color: 'rgba(255, 255, 255, 0.5)'
+                      color: '#74283f'
                     }}
                   />
                   <input
@@ -1112,22 +1112,22 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                     style={{
                       width: '100%',
                       padding: '12px 12px 12px 40px',
-                      background: 'rgba(255, 255, 255, 0.05)',
-                      border: '1px solid rgba(139, 92, 246, 0.3)',
+                      background: 'rgba(60, 6, 22, 0.045)',
+                      border: '1px solid #b00055',
                       borderRadius: '10px',
-                      color: '#ffffff',
+                      color: '#3c0616',
                       fontSize: '15px',
                       outline: 'none',
                       transition: 'all 0.2s ease',
                       boxSizing: 'border-box'
                     }}
                     onFocus={(e) => {
-                      e.target.style.borderColor = '#8b5cf6';
-                      e.target.style.background = 'rgba(255, 255, 255, 0.08)';
+                      e.target.style.borderColor = '#b00055';
+                      e.target.style.background = 'rgba(60, 6, 22, 0.072)';
                     }}
                     onBlur={(e) => {
-                      e.target.style.borderColor = 'rgba(139, 92, 246, 0.3)';
-                      e.target.style.background = 'rgba(255, 255, 255, 0.05)';
+                      e.target.style.borderColor = '#b00055';
+                      e.target.style.background = 'rgba(60, 6, 22, 0.045)';
                     }}
                   />
                 </div>
@@ -1141,7 +1141,7 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                     marginBottom: '8px',
                     fontSize: '14px',
                     fontWeight: '500',
-                    color: '#ffffff'
+                    color: '#3c0616'
                   }}
                 >
                   Password
@@ -1154,7 +1154,7 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                       left: '12px',
                       top: '50%',
                       transform: 'translateY(-50%)',
-                      color: 'rgba(255, 255, 255, 0.5)',
+                      color: '#74283f',
                       pointerEvents: 'none',
                       zIndex: 1
                     }}
@@ -1169,22 +1169,22 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                     style={{
                       width: '100%',
                       padding: '12px 40px 12px 40px',
-                      background: 'rgba(255, 255, 255, 0.05)',
-                      border: '1px solid rgba(139, 92, 246, 0.3)',
+                      background: 'rgba(60, 6, 22, 0.045)',
+                      border: '1px solid #b00055',
                       borderRadius: '10px',
-                      color: '#ffffff',
+                      color: '#3c0616',
                       fontSize: '15px',
                       outline: 'none',
                       transition: 'all 0.2s ease',
                       boxSizing: 'border-box'
                     }}
                     onFocus={(e) => {
-                      e.target.style.borderColor = '#8b5cf6';
-                      e.target.style.background = 'rgba(255, 255, 255, 0.08)';
+                      e.target.style.borderColor = '#b00055';
+                      e.target.style.background = 'rgba(60, 6, 22, 0.072)';
                     }}
                     onBlur={(e) => {
-                      e.target.style.borderColor = 'rgba(139, 92, 246, 0.3)';
-                      e.target.style.background = 'rgba(255, 255, 255, 0.05)';
+                      e.target.style.borderColor = '#b00055';
+                      e.target.style.background = 'rgba(60, 6, 22, 0.045)';
                     }}
                   />
                   <button
@@ -1203,17 +1203,17 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: 'rgba(255, 255, 255, 0.5)',
+                      color: '#74283f',
                       transition: 'color 0.2s ease',
                       zIndex: 1
                     }}
                     onMouseEnter={(e) => {
                       if (!loading) {
-                        e.target.style.color = 'rgba(255, 255, 255, 0.8)';
+                        e.target.style.color = '#3c0616';
                       }
                     }}
                     onMouseLeave={(e) => {
-                      e.target.style.color = 'rgba(255, 255, 255, 0.5)';
+                      e.target.style.color = '#74283f';
                     }}
                   >
                     {showSignUpPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -1229,7 +1229,7 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                     marginBottom: '8px',
                     fontSize: '14px',
                     fontWeight: '500',
-                    color: '#ffffff'
+                    color: '#3c0616'
                   }}
                 >
                   Confirm Password
@@ -1242,7 +1242,7 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                       left: '12px',
                       top: '50%',
                       transform: 'translateY(-50%)',
-                      color: 'rgba(255, 255, 255, 0.5)',
+                      color: '#74283f',
                       pointerEvents: 'none',
                       zIndex: 1
                     }}
@@ -1257,22 +1257,22 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                     style={{
                       width: '100%',
                       padding: '12px 40px 12px 40px',
-                      background: 'rgba(255, 255, 255, 0.05)',
-                      border: '1px solid rgba(139, 92, 246, 0.3)',
+                      background: 'rgba(60, 6, 22, 0.045)',
+                      border: '1px solid #b00055',
                       borderRadius: '10px',
-                      color: '#ffffff',
+                      color: '#3c0616',
                       fontSize: '15px',
                       outline: 'none',
                       transition: 'all 0.2s ease',
                       boxSizing: 'border-box'
                     }}
                     onFocus={(e) => {
-                      e.target.style.borderColor = '#8b5cf6';
-                      e.target.style.background = 'rgba(255, 255, 255, 0.08)';
+                      e.target.style.borderColor = '#b00055';
+                      e.target.style.background = 'rgba(60, 6, 22, 0.072)';
                     }}
                     onBlur={(e) => {
-                      e.target.style.borderColor = 'rgba(139, 92, 246, 0.3)';
-                      e.target.style.background = 'rgba(255, 255, 255, 0.05)';
+                      e.target.style.borderColor = '#b00055';
+                      e.target.style.background = 'rgba(60, 6, 22, 0.045)';
                     }}
                   />
                   <button
@@ -1291,17 +1291,17 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: 'rgba(255, 255, 255, 0.5)',
+                      color: '#74283f',
                       transition: 'color 0.2s ease',
                       zIndex: 1
                     }}
                     onMouseEnter={(e) => {
                       if (!loading) {
-                        e.target.style.color = 'rgba(255, 255, 255, 0.8)';
+                        e.target.style.color = '#3c0616';
                       }
                     }}
                     onMouseLeave={(e) => {
-                      e.target.style.color = 'rgba(255, 255, 255, 0.5)';
+                      e.target.style.color = '#74283f';
                     }}
                   >
                     {showSignUpConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -1317,11 +1317,11 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                   width: '100%',
                   padding: '14px',
                   background: loading
-                    ? 'rgba(139, 92, 246, 0.5)'
-                    : 'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)',
+                    ? 'rgba(255, 74, 156, 0.86)'
+                    : 'linear-gradient(135deg, #ff5aa5 0%, #ff5aa5 100%)',
                   border: 'none',
                   borderRadius: '10px',
-                  color: '#ffffff',
+                  color: '#3c0616',
                   fontSize: '16px',
                   fontWeight: '600',
                   cursor: loading ? 'not-allowed' : 'pointer',
@@ -1333,18 +1333,18 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                   gap: '8px',
                   boxShadow: loading
                     ? 'none'
-                    : '0 4px 12px rgba(139, 92, 246, 0.4)'
+                    : '0 4px 12px rgba(60, 6, 22, 0.18)'
                 }}
                 onMouseEnter={(e) => {
                   if (!loading) {
                     e.target.style.transform = 'translateY(-1px)';
-                    e.target.style.boxShadow = '0 6px 16px rgba(139, 92, 246, 0.5)';
+                    e.target.style.boxShadow = '0 6px 16px rgba(60, 6, 22, 0.23)';
                   }
                 }}
                 onMouseLeave={(e) => {
                   if (!loading) {
                     e.target.style.transform = 'translateY(0)';
-                    e.target.style.boxShadow = '0 4px 12px rgba(139, 92, 246, 0.4)';
+                    e.target.style.boxShadow = '0 4px 12px rgba(60, 6, 22, 0.18)';
                   }
                 }}
               >
@@ -1365,21 +1365,21 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                 gap: '12px',
                 margin: '16px 0'
               }}>
-                <div style={{ flex: 1, height: '1px', background: 'rgba(255,255,255,0.1)' }} />
-                <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.3)' }}>or</span>
-                <div style={{ flex: 1, height: '1px', background: 'rgba(255,255,255,0.1)' }} />
+                <div style={{ flex: 1, height: '1px', background: 'rgba(60, 6, 22, 0.09)' }} />
+                <span style={{ fontSize: '14px', color: '#74283f' }}>or</span>
+                <div style={{ flex: 1, height: '1px', background: 'rgba(60, 6, 22, 0.09)' }} />
               </div>
 
               {/* Embedded browser warning */}
               {isEmbedded && (
                 <div style={{
                   padding: '10px 12px',
-                  background: 'rgba(251, 191, 36, 0.15)',
-                  border: '1px solid rgba(251, 191, 36, 0.3)',
+                  background: 'rgba(255, 178, 45, 0.3)',
+                  border: '1px solid #d98a1c',
                   borderRadius: '8px',
                   marginBottom: '12px',
-                  fontSize: '12px',
-                  color: 'rgba(251, 191, 36, 0.9)',
+                  fontSize: '14px',
+                  color: '#8a4200',
                   lineHeight: '1.4'
                 }}>
                   You're using an embedded browser. Google sign-in may not work - use email/password instead, or open in Chrome.
@@ -1394,10 +1394,10 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                 style={{
                   width: '100%',
                   padding: '14px',
-                  background: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid rgba(139, 92, 246, 0.3)',
+                  background: 'rgba(60, 6, 22, 0.045)',
+                  border: '1px solid #b00055',
                   borderRadius: '10px',
-                  color: '#ffffff',
+                  color: '#3c0616',
                   fontSize: '16px',
                   fontWeight: '500',
                   cursor: loading ? 'not-allowed' : 'pointer',
@@ -1410,14 +1410,14 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                 }}
                 onMouseEnter={(e) => {
                   if (!loading) {
-                    e.target.style.background = 'rgba(255, 255, 255, 0.1)';
-                    e.target.style.borderColor = '#8b5cf6';
+                    e.target.style.background = 'rgba(60, 6, 22, 0.09)';
+                    e.target.style.borderColor = '#b00055';
                   }
                 }}
                 onMouseLeave={(e) => {
                   if (!loading) {
-                    e.target.style.background = 'rgba(255, 255, 255, 0.05)';
-                    e.target.style.borderColor = 'rgba(139, 92, 246, 0.3)';
+                    e.target.style.background = 'rgba(60, 6, 22, 0.045)';
+                    e.target.style.borderColor = '#b00055';
                   }
                 }}
               >
@@ -1428,19 +1428,19 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                   style={{ marginRight: '4px' }}
                 >
                   <path
-                    fill="#ffffff"
+                    fill="#3c0616"
                     d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
                   />
                   <path
-                    fill="#ffffff"
+                    fill="#3c0616"
                     d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
                   />
                   <path
-                    fill="#ffffff"
+                    fill="#3c0616"
                     d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
                   />
                   <path
-                    fill="#ffffff"
+                    fill="#3c0616"
                     d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
                   />
                 </svg>
@@ -1450,8 +1450,8 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
               {/* Reassurance */}
               <p style={{
                 margin: '16px 0 0',
-                fontSize: '12px',
-                color: 'rgba(255, 255, 255, 0.35)',
+                fontSize: '14px',
+                color: '#74283f',
                 textAlign: 'center'
               }}>
                 Free forever. No credit card needed.

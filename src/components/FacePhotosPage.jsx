@@ -185,7 +185,7 @@ const FacePhotosPage = () => {
       <div style={{
         minHeight: '100vh',
         background: 'var(--bg-primary)',
-        color: '#ffffff',
+        color: '#3c0616',
         display: 'flex',
         flexDirection: 'column',
       }}>
@@ -213,10 +213,10 @@ const FacePhotosPage = () => {
                 gap: '6px',
                 padding: '7px 14px',
                 background: 'transparent',
-                border: '1px solid rgba(255, 255, 255, 0.07)',
+                border: '1px solid #e0b488',
                 borderRadius: '8px',
                 color: 'var(--text-muted)',
-                fontSize: '13px',
+                fontSize: '14px',
                 fontWeight: '450',
                 cursor: 'pointer',
                 marginBottom: '32px',
@@ -224,14 +224,14 @@ const FacePhotosPage = () => {
                 letterSpacing: '-0.01em',
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.background = 'rgba(139, 92, 246, 0.08)';
-                e.currentTarget.style.color = '#e4dbfa';
-                e.currentTarget.style.borderColor = 'rgba(139, 92, 246, 0.2)';
+                e.currentTarget.style.background = 'rgba(255, 74, 156, 0.19)';
+                e.currentTarget.style.color = '#b00055';
+                e.currentTarget.style.borderColor = '#b00055';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.background = 'transparent';
                 e.currentTarget.style.color = 'var(--text-muted)';
-                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.07)';
+                e.currentTarget.style.borderColor = '#e0b488';
               }}
             >
               <ArrowLeft size={14} />
@@ -241,14 +241,14 @@ const FacePhotosPage = () => {
               width: '64px',
               height: '64px',
               borderRadius: '16px',
-              background: 'rgba(139, 92, 246, 0.1)',
-              border: '1px solid rgba(139, 92, 246, 0.2)',
+              background: 'rgba(255, 74, 156, 0.22)',
+              border: '1px solid #b00055',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               margin: '0 auto 24px',
             }}>
-              <ImageIcon size={28} style={{ color: 'rgba(139, 92, 246, 0.7)' }} />
+              <ImageIcon size={28} style={{ color: '#b00055' }} />
             </div>
             <h2 style={{
               fontSize: '22px',
@@ -271,21 +271,21 @@ const FacePhotosPage = () => {
               onClick={() => window.location.hash = ''}
               style={{
                 padding: '10px 24px',
-                background: 'rgba(139, 92, 246, 0.12)',
-                border: '1px solid rgba(139, 92, 246, 0.3)',
+                background: 'rgba(255, 74, 156, 0.25)',
+                border: '1px solid #b00055',
                 borderRadius: '10px',
-                color: '#e4dbfa',
+                color: '#b00055',
                 fontSize: '14px',
                 fontWeight: '500',
                 cursor: 'pointer',
                 transition: 'all 120ms ease',
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.background = 'rgba(139, 92, 246, 0.2)';
-                e.currentTarget.style.boxShadow = '0 0 20px rgba(139, 92, 246, 0.15)';
+                e.currentTarget.style.background = 'rgba(255, 74, 156, 0.38)';
+                e.currentTarget.style.boxShadow = '0 0 20px rgba(60, 6, 22, 0.07)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.background = 'rgba(139, 92, 246, 0.12)';
+                e.currentTarget.style.background = 'rgba(255, 74, 156, 0.25)';
                 e.currentTarget.style.boxShadow = 'none';
               }}
             >
@@ -301,7 +301,7 @@ const FacePhotosPage = () => {
     <div style={{
       minHeight: '100vh',
       background: 'var(--bg-primary)',
-      color: '#ffffff',
+      color: '#3c0616',
       position: 'relative'
     }}>
       <Header />
@@ -322,10 +322,10 @@ const FacePhotosPage = () => {
             gap: '6px',
             padding: '7px 14px',
             background: 'transparent',
-            border: '1px solid rgba(255, 255, 255, 0.07)',
+            border: '1px solid #e0b488',
             borderRadius: '8px',
             color: 'var(--text-muted)',
-            fontSize: '13px',
+            fontSize: '14px',
             fontWeight: '450',
             cursor: 'pointer',
             marginBottom: '32px',
@@ -333,14 +333,14 @@ const FacePhotosPage = () => {
             letterSpacing: '-0.01em',
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.background = 'rgba(139, 92, 246, 0.08)';
-            e.currentTarget.style.color = '#e4dbfa';
-            e.currentTarget.style.borderColor = 'rgba(139, 92, 246, 0.2)';
+            e.currentTarget.style.background = 'rgba(255, 74, 156, 0.19)';
+            e.currentTarget.style.color = '#b00055';
+            e.currentTarget.style.borderColor = '#b00055';
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.background = 'transparent';
             e.currentTarget.style.color = 'var(--text-muted)';
-            e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.07)';
+            e.currentTarget.style.borderColor = '#e0b488';
           }}
         >
           <ArrowLeft size={14} />
@@ -386,10 +386,10 @@ const FacePhotosPage = () => {
               style={{
                 marginTop: '16px',
                 padding: '16px',
-                background: 'rgba(239, 68, 68, 0.15)',
-                border: '2px solid rgba(239, 68, 68, 0.4)',
+                background: 'rgba(216, 50, 74, 0.3)',
+                border: '2px solid #d8324a',
                 borderRadius: '8px',
-                color: '#fca5a5',
+                color: '#b3001f',
                 fontSize: '14px',
                 display: 'flex',
                 alignItems: 'flex-start',
@@ -398,7 +398,7 @@ const FacePhotosPage = () => {
               }}
             >
               <div style={{ flex: 1, lineHeight: '1.5' }}>
-                <strong style={{ display: 'block', marginBottom: '4px', color: '#ef4444' }}>
+                <strong style={{ display: 'block', marginBottom: '4px', color: '#b3001f' }}>
                   Something went wrong
                 </strong>
                 {error}
@@ -408,7 +408,7 @@ const FacePhotosPage = () => {
                 style={{
                   background: 'transparent',
                   border: 'none',
-                  color: '#fca5a5',
+                  color: '#b3001f',
                   cursor: 'pointer',
                   padding: '4px',
                   display: 'flex',
@@ -419,7 +419,7 @@ const FacePhotosPage = () => {
                   flexShrink: 0
                 }}
                 onMouseEnter={(e) => {
-                  e.target.style.background = 'rgba(239, 68, 68, 0.2)';
+                  e.target.style.background = 'rgba(216, 50, 74, 0.38)';
                 }}
                 onMouseLeave={(e) => {
                   e.target.style.background = 'transparent';
@@ -438,10 +438,10 @@ const FacePhotosPage = () => {
               style={{
                 marginTop: '16px',
                 padding: '12px 16px',
-                background: 'rgba(34, 197, 94, 0.1)',
-                border: '1px solid rgba(34, 197, 94, 0.3)',
+                background: 'rgba(95, 190, 80, 0.22)',
+                border: '1px solid #3f9a4a',
                 borderRadius: '8px',
-                color: '#86efac',
+                color: '#1d6630',
                 fontSize: '14px'
               }}
             >
@@ -460,8 +460,8 @@ const FacePhotosPage = () => {
             flexDirection: 'column',
             gap: '16px'
           }}>
-            <Loader2 size={48} style={{ animation: 'spin 1s linear infinite', color: '#8b5cf6' }} />
-            <p style={{ color: 'rgba(255, 255, 255, 0.6)' }}>Loading your photos...</p>
+            <Loader2 size={48} style={{ animation: 'spin 1s linear infinite', color: '#b00055' }} />
+            <p style={{ color: '#3c0616' }}>Loading your photos...</p>
           </div>
         ) : facePhotos.length === 0 ? (
           <motion.div
@@ -473,24 +473,24 @@ const FacePhotosPage = () => {
               alignItems: 'center',
               justifyContent: 'center',
               padding: '80px 20px',
-              background: 'rgba(255, 255, 255, 0.03)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
+              background: 'rgba(60, 6, 22, 0.027)',
+              border: '1px solid #e0b488',
               borderRadius: '12px',
               textAlign: 'center'
             }}
           >
-            <ImageIcon size={64} style={{ color: 'rgba(255, 255, 255, 0.3)', marginBottom: '16px' }} />
+            <ImageIcon size={64} style={{ color: '#74283f', marginBottom: '16px' }} />
             <p style={{
               fontSize: '18px',
               fontWeight: '500',
-              color: 'rgba(255, 255, 255, 0.8)',
+              color: '#3c0616',
               marginBottom: '8px'
             }}>
               No photos here
             </p>
             <p style={{
               fontSize: '14px',
-              color: 'rgba(255, 255, 255, 0.5)',
+              color: '#74283f',
             }}>
               There's nothing to delete.
             </p>
@@ -509,20 +509,20 @@ const FacePhotosPage = () => {
                 transition={{ delay: 0.05 * index }}
                 style={{
                   position: 'relative',
-                  background: 'rgba(255, 255, 255, 0.03)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  background: 'rgba(60, 6, 22, 0.027)',
+                  border: '1px solid #e0b488',
                   borderRadius: '12px',
                   overflow: 'hidden',
                   transition: 'all 0.3s ease'
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
-                  e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.15)';
+                  e.currentTarget.style.background = 'rgba(60, 6, 22, 0.045)';
+                  e.currentTarget.style.borderColor = '#e0b488';
                   e.currentTarget.style.transform = 'translateY(-4px)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.background = 'rgba(255, 255, 255, 0.03)';
-                  e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                  e.currentTarget.style.background = 'rgba(60, 6, 22, 0.027)';
+                  e.currentTarget.style.borderColor = '#e0b488';
                   e.currentTarget.style.transform = 'translateY(0)';
                 }}
               >
@@ -538,19 +538,19 @@ const FacePhotosPage = () => {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    background: 'rgba(0, 0, 0, 0.6)',
+                    background: 'rgba(150, 0, 74, 0.72)',
                     border: 'none',
                     borderRadius: '6px',
-                    color: '#ffffff',
+                    color: '#3c0616',
                     cursor: 'pointer',
                     zIndex: 10,
                     transition: 'all 0.2s ease'
                   }}
                   onMouseEnter={(e) => {
-                    e.target.style.background = 'rgba(239, 68, 68, 0.8)';
+                    e.target.style.background = 'rgba(216, 50, 74, 1)';
                   }}
                   onMouseLeave={(e) => {
-                    e.target.style.background = 'rgba(0, 0, 0, 0.6)';
+                    e.target.style.background = 'rgba(150, 0, 74, 0.72)';
                   }}
                 >
                   <X size={18} />
@@ -573,8 +573,8 @@ const FacePhotosPage = () => {
                   padding: '16px'
                 }}>
                   <p style={{
-                    fontSize: '12px',
-                    color: 'rgba(255, 255, 255, 0.5)',
+                    fontSize: '14px',
+                    color: '#74283f',
                     margin: 0,
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',

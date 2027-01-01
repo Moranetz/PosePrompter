@@ -119,7 +119,7 @@ class ErrorBoundary extends React.Component {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            background: 'linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%)',
+            background: 'linear-gradient(135deg, #fff1dc 0%, #fff1dc 100%)',
             padding: '20px',
           }}
         >
@@ -127,8 +127,8 @@ class ErrorBoundary extends React.Component {
             style={{
               maxWidth: '600px',
               width: '100%',
-              background: 'rgba(255, 255, 255, 0.05)',
-              border: '1px solid rgba(239, 68, 68, 0.3)',
+              background: 'rgba(60, 6, 22, 0.045)',
+              border: '1px solid #d8324a',
               borderRadius: '16px',
               padding: '32px',
               textAlign: 'center',
@@ -137,7 +137,7 @@ class ErrorBoundary extends React.Component {
             <AlertCircle
               size={64}
               style={{
-                color: '#ef4444',
+                color: '#b3001f',
                 margin: '0 auto 24px',
               }}
             />
@@ -145,7 +145,7 @@ class ErrorBoundary extends React.Component {
               style={{
                 fontSize: '24px',
                 fontWeight: '700',
-                color: '#ffffff',
+                color: '#3c0616',
                 marginBottom: '16px',
               }}
             >
@@ -154,7 +154,7 @@ class ErrorBoundary extends React.Component {
             <p
               style={{
                 fontSize: '16px',
-                color: 'rgba(255, 255, 255, 0.7)',
+                color: '#3c0616',
                 marginBottom: '24px',
                 lineHeight: '1.6',
               }}
@@ -169,11 +169,11 @@ class ErrorBoundary extends React.Component {
                 style={{
                   marginTop: '24px',
                   padding: '16px',
-                  background: 'rgba(0, 0, 0, 0.3)',
+                  background: 'rgba(60, 6, 22, 0.075)',
                   borderRadius: '8px',
                   textAlign: 'left',
-                  fontSize: '12px',
-                  color: 'rgba(255, 255, 255, 0.6)',
+                  fontSize: '14px',
+                  color: '#3c0616',
                   maxHeight: '300px',
                   overflow: 'auto',
                 }}
@@ -182,7 +182,7 @@ class ErrorBoundary extends React.Component {
                   style={{
                     cursor: 'pointer',
                     marginBottom: '12px',
-                    color: 'rgba(255, 255, 255, 0.8)',
+                    color: '#3c0616',
                   }}
                 >
                   Error Details (Development Only)
@@ -215,10 +215,10 @@ class ErrorBoundary extends React.Component {
                 }}
                 style={{
                   padding: '14px 28px',
-                  background: 'rgba(239, 68, 68, 0.3)',
-                  border: '2px solid rgba(239, 68, 68, 0.6)',
+                  background: 'rgba(216, 50, 74, 0.54)',
+                  border: '2px solid #d8324a',
                   borderRadius: '10px',
-                  color: '#ffffff',
+                  color: '#3c0616',
                   fontSize: '16px',
                   fontWeight: '700',
                   cursor: 'pointer',
@@ -227,26 +227,26 @@ class ErrorBoundary extends React.Component {
                   justifyContent: 'center',
                   gap: '10px',
                   transition: 'all 0.2s ease',
-                  boxShadow: '0 4px 12px rgba(239, 68, 68, 0.3)',
+                  boxShadow: '0 4px 12px rgba(60, 6, 22, 0.14)',
                 }}
                 onMouseEnter={(e) => {
-                  e.target.style.background = 'rgba(239, 68, 68, 0.4)';
-                  e.target.style.borderColor = 'rgba(239, 68, 68, 0.8)';
+                  e.target.style.background = 'rgba(216, 50, 74, 0.7)';
+                  e.target.style.borderColor = '#d8324a';
                   e.target.style.transform = 'translateY(-2px)';
-                  e.target.style.boxShadow = '0 6px 16px rgba(239, 68, 68, 0.4)';
+                  e.target.style.boxShadow = '0 6px 16px rgba(60, 6, 22, 0.18)';
                 }}
                 onMouseLeave={(e) => {
-                  e.target.style.background = 'rgba(239, 68, 68, 0.3)';
-                  e.target.style.borderColor = 'rgba(239, 68, 68, 0.6)';
+                  e.target.style.background = 'rgba(216, 50, 74, 0.54)';
+                  e.target.style.borderColor = '#d8324a';
                   e.target.style.transform = 'translateY(0)';
-                  e.target.style.boxShadow = '0 4px 12px rgba(239, 68, 68, 0.3)';
+                  e.target.style.boxShadow = '0 4px 12px rgba(60, 6, 22, 0.14)';
                 }}
               >
                 <LogOut size={20} />
                 Clear All Data & Reset
               </button>
               
-              <p style={{ fontSize: '13px', color: 'rgba(255, 255, 255, 0.6)', textAlign: 'center', margin: 0 }}>
+              <p style={{ fontSize: '14px', color: '#3c0616', textAlign: 'center', margin: 0 }}>
                 This will sign you out, clear all stored data, and reload the page
               </p>
               
@@ -260,10 +260,10 @@ class ErrorBoundary extends React.Component {
                   }}
                   style={{
                     padding: '12px 24px',
-                    background: 'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)',
+                    background: 'linear-gradient(135deg, #ff5aa5 0%, #ff5aa5 100%)',
                     border: 'none',
                     borderRadius: '10px',
-                    color: '#ffffff',
+                    color: '#3c0616',
                     fontSize: '16px',
                     fontWeight: '600',
                     cursor: 'pointer',
@@ -271,15 +271,15 @@ class ErrorBoundary extends React.Component {
                     alignItems: 'center',
                     gap: '8px',
                     transition: 'all 0.2s ease',
-                    boxShadow: '0 4px 12px rgba(139, 92, 246, 0.4)',
+                    boxShadow: '0 4px 12px rgba(60, 6, 22, 0.18)',
                   }}
                   onMouseEnter={(e) => {
                     e.target.style.transform = 'translateY(-1px)';
-                    e.target.style.boxShadow = '0 6px 16px rgba(139, 92, 246, 0.5)';
+                    e.target.style.boxShadow = '0 6px 16px rgba(60, 6, 22, 0.23)';
                   }}
                   onMouseLeave={(e) => {
                     e.target.style.transform = 'translateY(0)';
-                    e.target.style.boxShadow = '0 4px 12px rgba(139, 92, 246, 0.4)';
+                    e.target.style.boxShadow = '0 4px 12px rgba(60, 6, 22, 0.18)';
                   }}
                 >
                   <RefreshCw size={18} />

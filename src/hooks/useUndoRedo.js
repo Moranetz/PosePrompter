@@ -11,28 +11,28 @@ export default function useUndoRedo(initialState) {
   const historyRef = useRef([JSON.parse(JSON.stringify(initialState))]);
   const indexRef = useRef(0);
 
+  const current = useRef(initialState);
+
+  const show = (value) => { current.current = value; setStateInternal(value); return value; };
+
   const setState = useCallback((updater) => {
-    setStateInternal(prev => {
-      const next = typeof updater === 'function' ? updater(prev) : updater;
-      // Trim any future states when a new action is taken
-      const history = historyRef.current;
-      history.splice(indexRef.current + 1);
-      history.push(JSON.parse(JSON.stringify(next)));
-      if (history.length > MAX_HISTORY) {
-        history.shift();
-      } else {
-        indexRef.current++;
-      }
-      return next;
-    });
+    const prev = current.current;
+    const next = typeof updater === 'function' ? updater(prev) : updater;
+    if (Object.is(next, prev)) return;   // nothing changed, so there's nothing to undo
+    const history = historyRef.current;
+    // A new choice replaces anything that was undone.
+    history.splice(indexRef.current + 1);
+    history.push(JSON.parse(JSON.stringify(next)));
+    if (history.length > MAX_HISTORY) history.shift();
+    else indexRef.current++;
+    show(next);
   }, []);
 
   const undo = useCallback(() => {
     if (indexRef.current > 0) {
       indexRef.current--;
       const prev = JSON.parse(JSON.stringify(historyRef.current[indexRef.current]));
-      setStateInternal(prev);
-      return prev;
+      return show(prev);
     }
     return null;
   }, []);
@@ -41,8 +41,7 @@ export default function useUndoRedo(initialState) {
     if (indexRef.current < historyRef.current.length - 1) {
       indexRef.current++;
       const next = JSON.parse(JSON.stringify(historyRef.current[indexRef.current]));
-      setStateInternal(next);
-      return next;
+      return show(next);
     }
     return null;
   }, []);

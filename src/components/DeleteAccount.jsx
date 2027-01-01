@@ -37,7 +37,7 @@ const DeleteAccount = () => {
     <>
       <button
         onClick={() => setOpen(true)}
-        style={{ ...button, width: '100%', background: 'transparent', border: 'none', color: '#fca5a5', fontSize: '13px', textAlign: 'left' }}
+        style={{ ...button, width: '100%', background: 'transparent', border: 'none', color: '#b3001f', fontSize: '14px', textAlign: 'left' }}
       >
         Delete account
       </button>
@@ -46,18 +46,18 @@ const DeleteAccount = () => {
           // Stop here, or the account menu behind would treat this as a click outside it and close.
           onMouseDown={(e) => e.stopPropagation()}
           onClick={close}
-          style={{ position: 'fixed', inset: 0, zIndex: 3000, padding: '20px', background: 'rgba(0, 0, 0, 0.75)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+          style={{ position: 'fixed', inset: 0, zIndex: 3000, padding: '20px', background: 'rgba(150, 0, 74, 0.72)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="delete-account-title"
             onClick={(e) => e.stopPropagation()}
-            style={{ width: '100%', maxWidth: '420px', padding: '24px', borderRadius: '12px', background: '#18181b', border: '1px solid rgba(255, 255, 255, 0.14)', color: '#f4f4f5' }}
+            style={{ width: '100%', maxWidth: '420px', padding: '24px', borderRadius: '12px', background: '#fff1dc', border: '1px solid #e0b488', color: '#3c0616' }}
           >
             <h2 id="delete-account-title" style={{ fontSize: '20px', fontWeight: 600, margin: '0 0 12px' }}>Delete your account?</h2>
             <p style={{ fontSize: '15px', lineHeight: 1.5, margin: '0 0 12px' }}>
-              This deletes your photos, generated images, saved setups, packages and profile. Any credits you have left are lost. It can&apos;t be undone.
+              This deletes your photos, generated images, saved setups, packages and profile. Any gems you have left are lost. It can&apos;t be undone.
             </p>
             <label htmlFor="delete-account-check" style={{ display: 'block', fontSize: '15px', margin: '0 0 6px' }}>Type DELETE to confirm</label>
             <input
@@ -67,17 +67,17 @@ const DeleteAccount = () => {
               autoComplete="off"
               autoFocus
               disabled={busy}
-              style={{ width: '100%', boxSizing: 'border-box', minHeight: '44px', padding: '0 12px', fontSize: '16px', borderRadius: '8px', border: '1px solid rgba(255, 255, 255, 0.3)', background: '#0c0c10', color: '#f4f4f5' }}
+              style={{ width: '100%', boxSizing: 'border-box', minHeight: '44px', padding: '0 12px', fontSize: '16px', borderRadius: '8px', border: '1px solid #e0b488', background: '#fff1dc', color: '#3c0616' }}
             />
-            {error && <p role="alert" style={{ fontSize: '14px', color: '#fca5a5', margin: '12px 0 0' }}>{error}</p>}
+            {error && <p role="alert" style={{ fontSize: '14px', color: '#b3001f', margin: '12px 0 0' }}>{error}</p>}
             <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end', marginTop: '20px' }}>
-              <button onClick={close} disabled={busy} style={{ ...button, background: 'transparent', border: '1px solid rgba(255, 255, 255, 0.3)', color: '#f4f4f5' }}>
+              <button onClick={close} disabled={busy} style={{ ...button, background: 'transparent', border: '1px solid #e0b488', color: '#3c0616' }}>
                 Keep my account
               </button>
               <button
                 onClick={remove}
                 disabled={busy || typed.trim() !== 'DELETE'}
-                style={{ ...button, background: '#dc2626', border: 'none', color: '#fff', opacity: busy || typed.trim() !== 'DELETE' ? 0.45 : 1 }}
+                style={{ ...button, background: '#ff9d84', border: 'none', color: '#3c0616', opacity: busy || typed.trim() !== 'DELETE' ? 0.45 : 1 }}
               >
                 {busy ? 'Deleting…' : 'Delete account'}
               </button>

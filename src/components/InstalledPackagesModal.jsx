@@ -611,7 +611,7 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
         left: 0,
         right: 0,
         bottom: 0,
-        backgroundColor: 'rgba(0, 0, 0, 0.75)',
+        backgroundColor: 'rgba(150, 0, 74, 0.72)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -627,16 +627,16 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
         transition={{ duration: 0.2 }}
         style={{
-          background: 'linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%)',
+          background: 'linear-gradient(135deg, #fff1dc 0%, #fff1dc 100%)',
           borderRadius: '20px',
           padding: '0',
           maxWidth: '900px',
           width: '100%',
           maxHeight: '90vh',
           overflow: 'hidden',
-          boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(236, 72, 153, 0.2)',
+          boxShadow: '0 20px 60px rgba(60, 6, 22, 0.23), 0 0 0 1px rgba(60, 6, 22, 0.09)',
           position: 'relative',
-          border: '1px solid rgba(236, 72, 153, 0.3)',
+          border: '1px solid #b00055',
           display: 'flex',
           flexDirection: 'column',
         }}
@@ -649,7 +649,7 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
             position: 'absolute',
             top: '16px',
             right: '16px',
-            background: 'rgba(255, 255, 255, 0.1)',
+            background: 'rgba(60, 6, 22, 0.09)',
             border: 'none',
             borderRadius: '8px',
             width: '32px',
@@ -658,15 +658,15 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
             alignItems: 'center',
             justifyContent: 'center',
             cursor: 'pointer',
-            color: '#ffffff',
+            color: '#3c0616',
             transition: 'all 0.2s ease',
             zIndex: 10,
           }}
           onMouseEnter={(e) => {
-            e.target.style.background = 'rgba(255, 255, 255, 0.2)';
+            e.target.style.background = 'rgba(60, 6, 22, 0.18)';
           }}
           onMouseLeave={(e) => {
-            e.target.style.background = 'rgba(255, 255, 255, 0.1)';
+            e.target.style.background = 'rgba(60, 6, 22, 0.09)';
           }}
         >
           <X size={18} />
@@ -679,7 +679,7 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
               margin: 0,
               fontSize: '28px',
               fontWeight: '700',
-              color: '#ffffff',
+              color: '#3c0616',
               textAlign: 'center',
               marginBottom: '8px',
             }}
@@ -690,7 +690,7 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
             style={{
               margin: 0,
               fontSize: '14px',
-              color: 'rgba(255, 255, 255, 0.6)',
+              color: '#3c0616',
               textAlign: 'center',
               marginBottom: '24px',
             }}
@@ -704,15 +704,16 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
               onClick={() => setActiveTab('top')}
               style={{
                 flex: 1,
-                padding: '12px 20px',
+                padding: '12px 10px',
+                minWidth: 0,
                 background: activeTab === 'top' 
-                  ? 'linear-gradient(135deg, #ec4899 0%, #f472b6 100%)' 
-                  : 'rgba(255, 255, 255, 0.05)',
+                  ? 'linear-gradient(135deg, #ff5aa5 0%, #ff5aa5 100%)' 
+                  : 'rgba(60, 6, 22, 0.045)',
                 border: activeTab === 'top' 
                   ? 'none' 
-                  : '1px solid rgba(236, 72, 153, 0.3)',
+                  : '1px solid #b00055',
                 borderRadius: '10px',
-                color: '#ffffff',
+                color: '#3c0616',
                 fontSize: '14px',
                 fontWeight: '600',
                 cursor: 'pointer',
@@ -724,31 +725,32 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
               }}
               onMouseEnter={(e) => {
                 if (activeTab !== 'top') {
-                  e.currentTarget.style.background = 'rgba(255, 255, 255, 0.1)';
+                  e.currentTarget.style.background = 'rgba(60, 6, 22, 0.09)';
                 }
               }}
               onMouseLeave={(e) => {
                 if (activeTab !== 'top') {
-                  e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
+                  e.currentTarget.style.background = 'rgba(60, 6, 22, 0.045)';
                 }
               }}
             >
               <TrendingUp size={16} />
-              Top Packages
+              Top
             </button>
             <button
               onClick={() => setActiveTab('installed')}
               style={{
                 flex: 1,
-                padding: '12px 20px',
+                padding: '12px 10px',
+                minWidth: 0,
                 background: activeTab === 'installed' 
-                  ? 'linear-gradient(135deg, #ec4899 0%, #f472b6 100%)' 
-                  : 'rgba(255, 255, 255, 0.05)',
+                  ? 'linear-gradient(135deg, #ff5aa5 0%, #ff5aa5 100%)' 
+                  : 'rgba(60, 6, 22, 0.045)',
                 border: activeTab === 'installed' 
                   ? 'none' 
-                  : '1px solid rgba(236, 72, 153, 0.3)',
+                  : '1px solid #b00055',
                 borderRadius: '10px',
-                color: '#ffffff',
+                color: '#3c0616',
                 fontSize: '14px',
                 fontWeight: '600',
                 cursor: 'pointer',
@@ -760,23 +762,23 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
               }}
               onMouseEnter={(e) => {
                 if (activeTab !== 'installed') {
-                  e.currentTarget.style.background = 'rgba(255, 255, 255, 0.1)';
+                  e.currentTarget.style.background = 'rgba(60, 6, 22, 0.09)';
                 }
               }}
               onMouseLeave={(e) => {
                 if (activeTab !== 'installed') {
-                  e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
+                  e.currentTarget.style.background = 'rgba(60, 6, 22, 0.045)';
                 }
               }}
             >
               <Package size={16} />
-              Installed Packages
+              Installed
               <span style={{ 
                 marginLeft: '4px',
-                background: 'rgba(255, 255, 255, 0.2)',
+                background: 'rgba(60, 6, 22, 0.18)',
                 padding: '2px 8px',
                 borderRadius: '10px',
-                fontSize: '12px'
+                fontSize: '14px'
               }}>
                 {installedPackageIds.length}
               </span>
@@ -787,15 +789,16 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
               data-trash-tab="trashed-options"
               style={{
                 flex: 1,
-                padding: '12px 20px',
+                padding: '12px 10px',
+                minWidth: 0,
                 background: activeTab === 'trashed' 
-                  ? 'linear-gradient(135deg, #ef4444 0%, #f87171 100%)' 
-                  : 'rgba(255, 255, 255, 0.05)',
+                  ? 'linear-gradient(135deg, #ff9d84 0%, #ff9d84 100%)' 
+                  : 'rgba(60, 6, 22, 0.045)',
                 border: activeTab === 'trashed' 
                   ? 'none' 
-                  : '1px solid rgba(239, 68, 68, 0.3)',
+                  : '1px solid #d8324a',
                 borderRadius: '10px',
-                color: '#ffffff',
+                color: '#3c0616',
                 fontSize: '14px',
                 fontWeight: '600',
                 cursor: 'pointer',
@@ -807,12 +810,12 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
               }}
               onMouseEnter={(e) => {
                 if (activeTab !== 'trashed') {
-                  e.currentTarget.style.background = 'rgba(255, 255, 255, 0.1)';
+                  e.currentTarget.style.background = 'rgba(60, 6, 22, 0.09)';
                 }
               }}
               onMouseLeave={(e) => {
                 if (activeTab !== 'trashed') {
-                  e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
+                  e.currentTarget.style.background = 'rgba(60, 6, 22, 0.045)';
                 }
               }}
             >
@@ -823,10 +826,10 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
                 return totalTrashed > 0 ? (
                   <span style={{ 
                     marginLeft: '4px',
-                    background: 'rgba(255, 255, 255, 0.2)',
+                    background: 'rgba(60, 6, 22, 0.18)',
                     padding: '2px 8px',
                     borderRadius: '10px',
-                    fontSize: '12px'
+                    fontSize: '14px'
                   }}>
                     {totalTrashed}
                   </span>
@@ -844,7 +847,7 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
               <h3 style={{ 
                 fontSize: '14px', 
                 fontWeight: '600', 
-                color: 'rgba(255, 255, 255, 0.5)',
+                color: '#74283f',
                 textTransform: 'uppercase',
                 letterSpacing: '0.5px',
                 marginBottom: '12px'
@@ -859,10 +862,10 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
             <div
               style={{
                 padding: '12px 16px',
-                background: 'rgba(239, 68, 68, 0.2)',
-                border: '1px solid rgba(239, 68, 68, 0.4)',
+                background: 'rgba(216, 50, 74, 0.38)',
+                border: '1px solid #d8324a',
                 borderRadius: '8px',
-                color: '#fca5a5',
+                color: '#b3001f',
                 fontSize: '14px',
                 display: 'flex',
                 alignItems: 'center',
@@ -878,19 +881,19 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
           {/* Loading State */}
           {loading && activeTab !== 'trashed' ? (
             <div style={{ display: 'flex', justifyContent: 'center', padding: '60px' }}>
-              <Loader2 size={32} style={{ animation: 'spin 1s linear infinite', color: '#ec4899' }} />
+              <Loader2 size={32} style={{ animation: 'spin 1s linear infinite', color: '#b00055' }} />
             </div>
           ) : activeTab === 'trashed' ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {loading ? (
                 <div style={{ display: 'flex', justifyContent: 'center', padding: '40px' }}>
-                  <Loader2 size={24} className="spinning" style={{ color: '#ec4899' }} />
+                  <Loader2 size={24} className="spinning" style={{ color: '#b00055' }} />
                 </div>
               ) : Object.keys(trashedOptions).length === 0 ? (
                 <div style={{ 
                   textAlign: 'center', 
                   padding: '60px 20px',
-                  color: 'rgba(255, 255, 255, 0.5)'
+                  color: '#74283f'
                 }}>
                   <Trash2 size={48} style={{ margin: '0 auto 16px', opacity: 0.3 }} />
                   <p style={{ fontSize: '16px', margin: 0 }}>No trashed options</p>
@@ -912,8 +915,8 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
                         transition={{ duration: 0.2, delay: categoryIndex * 0.05 }}
                         style={{
                           padding: '20px',
-                          background: 'rgba(239, 68, 68, 0.1)',
-                          border: '1px solid rgba(239, 68, 68, 0.3)',
+                          background: 'rgba(216, 50, 74, 0.22)',
+                          border: '1px solid #d8324a',
                           borderRadius: '12px',
                         }}
                       >
@@ -921,20 +924,20 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
                           margin: '0 0 16px 0',
                           fontSize: '18px',
                           fontWeight: '600',
-                          color: '#ffffff',
+                          color: '#3c0616',
                           display: 'flex',
                           alignItems: 'center',
                           gap: '8px'
                         }}>
-                          <Trash2 size={18} style={{ color: '#ef4444' }} />
+                          <Trash2 size={18} style={{ color: '#b3001f' }} />
                           {category}
                           <span style={{
                             marginLeft: '8px',
-                            background: 'rgba(239, 68, 68, 0.2)',
+                            background: 'rgba(216, 50, 74, 0.38)',
                             padding: '2px 8px',
                             borderRadius: '10px',
-                            fontSize: '12px',
-                            color: '#fca5a5'
+                            fontSize: '14px',
+                            color: '#b3001f'
                           }}>
                             {optionIds.length} {optionIds.length === 1 ? 'option' : 'options'}
                           </span>
@@ -952,14 +955,14 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
                                   alignItems: 'center',
                                   justifyContent: 'space-between',
                                   padding: '12px 16px',
-                                  background: 'rgba(0, 0, 0, 0.2)',
+                                  background: 'rgba(60, 6, 22, 0.05)',
                                   borderRadius: '8px',
-                                  border: '1px solid rgba(239, 68, 68, 0.2)',
+                                  border: '1px solid #d8324a',
                                 }}
                               >
                                 <span style={{
                                   fontSize: '14px',
-                                  color: 'rgba(255, 255, 255, 0.8)',
+                                  color: '#3c0616',
                                   flex: 1
                                 }}>
                                   {optionName}
@@ -970,12 +973,12 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
                                   style={{
                                     padding: '6px 12px',
                                     background: isRestoring 
-                                      ? 'rgba(34, 197, 94, 0.3)' 
-                                      : 'rgba(34, 197, 94, 0.2)',
-                                    border: '1px solid rgba(34, 197, 94, 0.4)',
+                                      ? 'rgba(95, 190, 80, 0.54)' 
+                                      : 'rgba(95, 190, 80, 0.38)',
+                                    border: '1px solid #3f9a4a',
                                     borderRadius: '6px',
-                                    color: '#22c55e',
-                                    fontSize: '13px',
+                                    color: '#1d6630',
+                                    fontSize: '14px',
                                     fontWeight: '500',
                                     cursor: isRestoring ? 'not-allowed' : 'pointer',
                                     display: 'flex',
@@ -986,14 +989,14 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
                                   }}
                                   onMouseEnter={(e) => {
                                     if (!isRestoring) {
-                                      e.currentTarget.style.background = 'rgba(34, 197, 94, 0.3)';
-                                      e.currentTarget.style.borderColor = 'rgba(34, 197, 94, 0.6)';
+                                      e.currentTarget.style.background = 'rgba(95, 190, 80, 0.54)';
+                                      e.currentTarget.style.borderColor = '#3f9a4a';
                                     }
                                   }}
                                   onMouseLeave={(e) => {
                                     if (!isRestoring) {
-                                      e.currentTarget.style.background = 'rgba(34, 197, 94, 0.2)';
-                                      e.currentTarget.style.borderColor = 'rgba(34, 197, 94, 0.4)';
+                                      e.currentTarget.style.background = 'rgba(95, 190, 80, 0.38)';
+                                      e.currentTarget.style.borderColor = '#3f9a4a';
                                     }
                                   }}
                                 >
@@ -1020,7 +1023,7 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
               )}
             </div>
           ) : currentPackages.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '60px', color: 'rgba(255, 255, 255, 0.5)' }}>
+            <div style={{ textAlign: 'center', padding: '60px', color: '#74283f' }}>
               <Package size={48} style={{ marginBottom: '16px', opacity: 0.3 }} />
               <p style={{ fontSize: '18px', marginBottom: '8px' }}>
                 {activeTab === 'installed' ? 'No community packages installed yet' : 'No community packages yet'}
@@ -1036,10 +1039,10 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
                   style={{
                     marginTop: '16px',
                     padding: '12px 24px',
-                    background: 'linear-gradient(135deg, #ec4899 0%, #f472b6 100%)',
+                    background: 'linear-gradient(135deg, #ff5aa5 0%, #ff5aa5 100%)',
                     border: 'none',
                     borderRadius: '8px',
-                    color: '#ffffff',
+                    color: '#3c0616',
                     fontSize: '14px',
                     fontWeight: '600',
                     cursor: 'pointer',
@@ -1098,30 +1101,30 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
                       style={{
                         padding: '20px',
                         background: isOfficial 
-                          ? 'linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%)'
-                          : 'rgba(255, 255, 255, 0.05)',
+                          ? 'linear-gradient(135deg, rgba(255, 74, 156, 0.22) 0%, rgba(255, 74, 156, 0.22) 100%)'
+                          : 'rgba(60, 6, 22, 0.045)',
                         border: isOfficial
-                          ? '1px solid rgba(139, 92, 246, 0.3)'
-                          : '1px solid rgba(236, 72, 153, 0.2)',
+                          ? '1px solid #b00055'
+                          : '1px solid #b00055',
                         borderRadius: '12px',
                         transition: 'all 0.2s ease',
                       }}
                       onMouseEnter={(e) => {
                         if (isOfficial) {
-                          e.currentTarget.style.background = 'linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(124, 58, 237, 0.15) 100%)';
-                          e.currentTarget.style.borderColor = 'rgba(139, 92, 246, 0.5)';
+                          e.currentTarget.style.background = 'linear-gradient(135deg, rgba(255, 74, 156, 0.3) 0%, rgba(255, 74, 156, 0.3) 100%)';
+                          e.currentTarget.style.borderColor = '#b00055';
                         } else {
-                          e.currentTarget.style.background = 'rgba(255, 255, 255, 0.08)';
-                          e.currentTarget.style.borderColor = 'rgba(236, 72, 153, 0.4)';
+                          e.currentTarget.style.background = 'rgba(60, 6, 22, 0.072)';
+                          e.currentTarget.style.borderColor = '#b00055';
                         }
                       }}
                       onMouseLeave={(e) => {
                         if (isOfficial) {
-                          e.currentTarget.style.background = 'linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%)';
-                          e.currentTarget.style.borderColor = 'rgba(139, 92, 246, 0.3)';
+                          e.currentTarget.style.background = 'linear-gradient(135deg, rgba(255, 74, 156, 0.22) 0%, rgba(255, 74, 156, 0.22) 100%)';
+                          e.currentTarget.style.borderColor = '#b00055';
                         } else {
-                          e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
-                          e.currentTarget.style.borderColor = 'rgba(236, 72, 153, 0.2)';
+                          e.currentTarget.style.background = 'rgba(60, 6, 22, 0.045)';
+                          e.currentTarget.style.borderColor = '#b00055';
                         }
                       }}
                     >
@@ -1134,29 +1137,29 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
                                 style={{
                                   padding: '4px 10px',
                                   background: index < 3 
-                                    ? 'linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%)'
-                                    : 'rgba(255, 255, 255, 0.1)',
+                                    ? 'linear-gradient(135deg, #ffc24d 0%, #ffc24d 100%)'
+                                    : 'rgba(60, 6, 22, 0.09)',
                                   borderRadius: '6px',
-                                  color: index < 3 ? '#000' : '#fff',
-                                  fontSize: '12px',
+                                  color: index < 3 ? '#3c0616' : '#3c0616',
+                                  fontSize: '14px',
                                   fontWeight: '700',
                                 }}
                               >
                                 #{index + 1}
                               </span>
                             )}
-                            <h3 style={{ fontSize: '18px', fontWeight: '600', margin: 0, color: '#ffffff' }}>
+                            <h3 style={{ fontSize: '18px', fontWeight: '600', margin: 0, color: '#3c0616' }}>
                               {pkg.name}
                             </h3>
                             {hasUpdate && (
                               <span
                                 style={{
                                   padding: '4px 10px',
-                                  background: 'rgba(251, 191, 36, 0.2)',
-                                  border: '1px solid rgba(251, 191, 36, 0.4)',
+                                  background: 'rgba(255, 178, 45, 0.38)',
+                                  border: '1px solid #d98a1c',
                                   borderRadius: '6px',
-                                  color: '#fbbf24',
-                                  fontSize: '11px',
+                                  color: '#8a4200',
+                                  fontSize: '14px',
                                   fontWeight: '600',
                                   textTransform: 'uppercase',
                                   display: 'flex',
@@ -1172,11 +1175,11 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
                               <span
                                 style={{
                                   padding: '4px 10px',
-                                  background: 'rgba(34, 197, 94, 0.2)',
-                                  border: '1px solid rgba(34, 197, 94, 0.4)',
+                                  background: 'rgba(95, 190, 80, 0.38)',
+                                  border: '1px solid #3f9a4a',
                                   borderRadius: '6px',
-                                  color: '#22c55e',
-                                  fontSize: '11px',
+                                  color: '#1d6630',
+                                  fontSize: '14px',
                                   fontWeight: '600',
                                   textTransform: 'uppercase',
                                 }}
@@ -1188,11 +1191,11 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
                               <span
                                 style={{
                                   padding: '4px 10px',
-                                  background: 'rgba(34, 197, 94, 0.2)',
-                                  border: '1px solid rgba(34, 197, 94, 0.4)',
+                                  background: 'rgba(95, 190, 80, 0.38)',
+                                  border: '1px solid #3f9a4a',
                                   borderRadius: '6px',
-                                  color: '#22c55e',
-                                  fontSize: '11px',
+                                  color: '#1d6630',
+                                  fontSize: '14px',
                                   fontWeight: '600',
                                   display: 'flex',
                                   alignItems: 'center',
@@ -1208,7 +1211,7 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
                           {pkg.description && (
                             <p style={{ 
                               fontSize: '14px', 
-                              color: 'rgba(255, 255, 255, 0.6)',
+                              color: '#3c0616',
                               margin: '0 0 8px 0',
                               lineHeight: '1.5'
                             }}>
@@ -1222,8 +1225,8 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
                               alignItems: 'center', 
                               gap: '8px', 
                               marginTop: '8px',
-                              fontSize: '13px',
-                              color: isOfficial ? 'rgba(139, 92, 246, 0.8)' : 'rgba(255, 255, 255, 0.6)'
+                              fontSize: '14px',
+                              color: isOfficial ? '#b00055' : '#3c0616'
                             }}>
                               {pkg.author.avatar && (
                                 <img
@@ -1257,11 +1260,11 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
                               style={{
                                 padding: '10px 16px',
                                 background: isStarred 
-                                  ? 'rgba(251, 191, 36, 0.2)' 
-                                  : 'rgba(255, 255, 255, 0.05)',
-                                border: `1px solid ${isStarred ? 'rgba(251, 191, 36, 0.4)' : 'rgba(255, 255, 255, 0.2)'}`,
+                                  ? 'rgba(255, 178, 45, 0.38)' 
+                                  : 'rgba(60, 6, 22, 0.045)',
+                                border: `1px solid ${isStarred ? '#d98a1c' : '#e0b488'}`,
                                 borderRadius: '8px',
-                                color: isStarred ? '#fbbf24' : '#ffffff',
+                                color: isStarred ? '#8a4200' : '#3c0616',
                                 fontSize: '14px',
                                 fontWeight: '500',
                                 cursor: isStarring ? 'not-allowed' : 'pointer',
@@ -1275,7 +1278,7 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
                               {isStarring ? (
                                 <Loader2 size={16} style={{ animation: 'spin 1s linear infinite' }} />
                               ) : (
-                                <Star size={16} fill={isStarred ? '#fbbf24' : 'transparent'} />
+                                <Star size={16} fill={isStarred ? '#8a4200' : 'transparent'} />
                               )}
                               {isStarred ? 'Starred' : 'Star'}
                             </motion.button>
@@ -1302,10 +1305,10 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
                                 }}
                                 style={{
                                   padding: '10px 16px',
-                                  background: 'rgba(139, 92, 246, 0.3)',
-                                  border: '1px solid rgba(139, 92, 246, 0.5)',
+                                  background: 'rgba(255, 74, 156, 0.54)',
+                                  border: '1px solid #b00055',
                                   borderRadius: '8px',
-                                  color: '#ffffff',
+                                  color: '#3c0616',
                                   fontSize: '14px',
                                   fontWeight: '500',
                                   cursor: 'pointer',
@@ -1315,12 +1318,12 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
                                   gap: '6px',
                                 }}
                                 onMouseEnter={(e) => {
-                                  e.target.style.background = 'rgba(139, 92, 246, 0.4)';
-                                  e.target.style.borderColor = 'rgba(139, 92, 246, 0.6)';
+                                  e.target.style.background = 'rgba(255, 74, 156, 0.7)';
+                                  e.target.style.borderColor = '#b00055';
                                 }}
                                 onMouseLeave={(e) => {
-                                  e.target.style.background = 'rgba(139, 92, 246, 0.3)';
-                                  e.target.style.borderColor = 'rgba(139, 92, 246, 0.5)';
+                                  e.target.style.background = 'rgba(255, 74, 156, 0.54)';
+                                  e.target.style.borderColor = '#b00055';
                                 }}
                               >
                                 <Settings size={16} />
@@ -1332,10 +1335,10 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
                                 disabled={isUninstalling}
                                 style={{
                                   padding: '10px 16px',
-                                  background: 'rgba(239, 68, 68, 0.2)',
-                                  border: '1px solid rgba(239, 68, 68, 0.4)',
+                                  background: 'rgba(216, 50, 74, 0.38)',
+                                  border: '1px solid #d8324a',
                                   borderRadius: '8px',
-                                  color: '#fca5a5',
+                                  color: '#b3001f',
                                   fontSize: '14px',
                                   fontWeight: '500',
                                   cursor: isUninstalling ? 'not-allowed' : 'pointer',
@@ -1347,12 +1350,12 @@ const InstalledPackagesModal = ({ isOpen, onClose, onUninstall, onClothingCatego
                                 }}
                                 onMouseEnter={(e) => {
                                   if (!isUninstalling) {
-                                    e.target.style.background = 'rgba(239, 68, 68, 0.3)';
+                                    e.target.style.background = 'rgba(216, 50, 74, 0.54)';
                                   }
                                 }}
                                 onMouseLeave={(e) => {
                                   if (!isUninstalling) {
-                                    e.target.style.background = 'rgba(239, 68, 68, 0.2)';
+                                    e.target.style.background = 'rgba(216, 50, 74, 0.38)';
                                   }
                                 }}
                               >

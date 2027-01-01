@@ -61,35 +61,35 @@ const PromptHistory = ({ history, onSelect, onRemove, onClear, isOpen, onClose }
           width: '360px',
           maxWidth: '92vw',
           height: '100vh',
-          background: 'linear-gradient(180deg, #0c0c14 0%, #09090f 100%)',
-          borderLeft: '1px solid rgba(255,255,255,0.06)',
+          background: 'linear-gradient(180deg, #fff1dc 0%, #fff1dc 100%)',
+          borderLeft: '1px solid #e0b488',
           zIndex: 10002,
           display: 'flex',
           flexDirection: 'column',
-          boxShadow: '-8px 0 40px rgba(0,0,0,0.4)',
+          boxShadow: '-8px 0 40px rgba(60, 6, 22, 0.18)',
         }}
       >
         {/* Header */}
         <div style={{
           padding: '20px 20px 16px',
-          borderBottom: '1px solid rgba(255,255,255,0.06)',
+          borderBottom: '1px solid #e0b488',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <Clock size={16} style={{ color: 'rgba(255,255,255,0.4)' }} />
+            <Clock size={16} style={{ color: '#74283f' }} />
             <span style={{
               fontSize: '14px',
               fontWeight: '600',
-              color: 'rgba(255,255,255,0.8)',
+              color: '#3c0616',
               letterSpacing: '-0.2px',
             }}>
               Prompt History
             </span>
             <span style={{
-              fontSize: '11px',
-              color: 'rgba(255,255,255,0.25)',
+              fontSize: '14px',
+              color: '#74283f',
               fontVariantNumeric: 'tabular-nums',
             }}>
               {history.length}
@@ -101,11 +101,11 @@ const PromptHistory = ({ history, onSelect, onRemove, onClear, isOpen, onClose }
                 onClick={onClear}
                 style={{
                   padding: '4px 10px',
-                  background: 'rgba(239,68,68,0.08)',
-                  border: '1px solid rgba(239,68,68,0.15)',
+                  background: 'rgba(216, 50, 74, 0.19)',
+                  border: '1px solid #d8324a',
                   borderRadius: '6px',
-                  color: 'rgba(239,68,68,0.6)',
-                  fontSize: '11px',
+                  color: '#b3001f',
+                  fontSize: '14px',
                   fontWeight: '500',
                   cursor: 'pointer',
                   transition: 'all 0.2s',
@@ -118,10 +118,10 @@ const PromptHistory = ({ history, onSelect, onRemove, onClear, isOpen, onClose }
               onClick={onClose}
               style={{
                 padding: '6px',
-                background: 'rgba(255,255,255,0.04)',
-                border: '1px solid rgba(255,255,255,0.06)',
+                background: 'rgba(60, 6, 22, 0.036)',
+                border: '1px solid #e0b488',
                 borderRadius: '6px',
-                color: 'rgba(255,255,255,0.4)',
+                color: '#74283f',
                 cursor: 'pointer',
                 display: 'flex',
                 transition: 'all 0.2s',
@@ -142,14 +142,14 @@ const PromptHistory = ({ history, onSelect, onRemove, onClear, isOpen, onClose }
             <div style={{
               textAlign: 'center',
               padding: '60px 20px',
-              color: 'rgba(255,255,255,0.2)',
-              fontSize: '13px',
+              color: '#74283f',
+              fontSize: '14px',
               lineHeight: '1.6',
             }}>
               <Clock size={28} style={{ marginBottom: '12px', opacity: 0.3 }} />
               <p>No prompts yet.</p>
-              <p style={{ fontSize: '12px', marginTop: '4px' }}>
-                Copy or randomize a prompt to start building history.
+              <p style={{ fontSize: '14px', marginTop: '4px' }}>
+                Copy a prompt and it's kept here.
               </p>
             </div>
           ) : (
@@ -167,20 +167,20 @@ const PromptHistory = ({ history, onSelect, onRemove, onClear, isOpen, onClose }
                   style={{
                     marginBottom: '6px',
                     padding: '12px 14px',
-                    background: 'rgba(255,255,255,0.02)',
-                    border: '1px solid rgba(255,255,255,0.04)',
+                    background: 'rgba(60, 6, 22, 0.018)',
+                    border: '1px solid #e0b488',
                     borderRadius: '10px',
                     cursor: 'pointer',
                     transition: 'all 0.2s',
                   }}
                   onClick={() => setExpandedId(isExpanded ? null : entry.id)}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.background = 'rgba(255,255,255,0.04)';
-                    e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)';
+                    e.currentTarget.style.background = 'rgba(60, 6, 22, 0.036)';
+                    e.currentTarget.style.borderColor = '#e0b488';
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.background = 'rgba(255,255,255,0.02)';
-                    e.currentTarget.style.borderColor = 'rgba(255,255,255,0.04)';
+                    e.currentTarget.style.background = 'rgba(60, 6, 22, 0.018)';
+                    e.currentTarget.style.borderColor = '#e0b488';
                   }}
                 >
                   {/* Preview line */}
@@ -191,8 +191,8 @@ const PromptHistory = ({ history, onSelect, onRemove, onClear, isOpen, onClose }
                   }}>
                     <p style={{
                       flex: 1,
-                      fontSize: '12px',
-                      color: 'rgba(255,255,255,0.5)',
+                      fontSize: '14px',
+                      color: '#74283f',
                       lineHeight: '1.5',
                       margin: 0,
                       overflow: 'hidden',
@@ -207,7 +207,7 @@ const PromptHistory = ({ history, onSelect, onRemove, onClear, isOpen, onClose }
                     <ChevronDown
                       size={12}
                       style={{
-                        color: 'rgba(255,255,255,0.2)',
+                        color: '#74283f',
                         transform: isExpanded ? 'rotate(180deg)' : 'none',
                         transition: 'transform 0.2s',
                         flexShrink: 0,
@@ -229,11 +229,11 @@ const PromptHistory = ({ history, onSelect, onRemove, onClear, isOpen, onClose }
                           key={cat}
                           style={{
                             padding: '2px 8px',
-                            background: 'rgba(168,85,247,0.08)',
-                            border: '1px solid rgba(168,85,247,0.15)',
+                            background: 'rgba(255, 74, 156, 0.19)',
+                            border: '1px solid #b00055',
                             borderRadius: '4px',
-                            fontSize: '10px',
-                            color: 'rgba(168,85,247,0.6)',
+                            fontSize: '14px',
+                            color: '#b00055',
                             whiteSpace: 'nowrap',
                           }}
                         >
@@ -243,8 +243,8 @@ const PromptHistory = ({ history, onSelect, onRemove, onClear, isOpen, onClose }
                       {selKeys.length > 8 && (
                         <span style={{
                           padding: '2px 8px',
-                          fontSize: '10px',
-                          color: 'rgba(255,255,255,0.25)',
+                          fontSize: '14px',
+                          color: '#74283f',
                         }}>
                           +{selKeys.length - 8} more
                         </span>
@@ -260,8 +260,8 @@ const PromptHistory = ({ history, onSelect, onRemove, onClear, isOpen, onClose }
                     marginTop: '8px',
                   }}>
                     <span style={{
-                      fontSize: '10px',
-                      color: 'rgba(255,255,255,0.2)',
+                      fontSize: '14px',
+                      color: '#74283f',
                       fontVariantNumeric: 'tabular-nums',
                     }}>
                       {formatTimeAgo(entry.timestamp)}
@@ -271,11 +271,11 @@ const PromptHistory = ({ history, onSelect, onRemove, onClear, isOpen, onClose }
                         onClick={(e) => { e.stopPropagation(); onSelect?.(entry); }}
                         style={{
                           padding: '3px 10px',
-                          background: 'rgba(168,85,247,0.1)',
-                          border: '1px solid rgba(168,85,247,0.2)',
+                          background: 'rgba(255, 74, 156, 0.22)',
+                          border: '1px solid #b00055',
                           borderRadius: '5px',
-                          color: 'rgba(168,85,247,0.7)',
-                          fontSize: '10px',
+                          color: '#b00055',
+                          fontSize: '14px',
                           fontWeight: '600',
                           cursor: 'pointer',
                           transition: 'all 0.15s',
@@ -287,11 +287,11 @@ const PromptHistory = ({ history, onSelect, onRemove, onClear, isOpen, onClose }
                         onClick={(e) => handleCopy(e, entry)}
                         style={{
                           padding: '3px 8px',
-                          background: isCopied ? 'rgba(34,197,94,0.1)' : 'rgba(255,255,255,0.04)',
-                          border: `1px solid ${isCopied ? 'rgba(34,197,94,0.2)' : 'rgba(255,255,255,0.06)'}`,
+                          background: isCopied ? 'rgba(95, 190, 80, 0.22)' : 'rgba(60, 6, 22, 0.036)',
+                          border: `1px solid ${isCopied ? '#3f9a4a' : '#e0b488'}`,
                           borderRadius: '5px',
-                          color: isCopied ? '#22c55e' : 'rgba(255,255,255,0.4)',
-                          fontSize: '10px',
+                          color: isCopied ? '#1d6630' : '#74283f',
+                          fontSize: '14px',
                           cursor: 'pointer',
                           display: 'flex',
                           alignItems: 'center',
@@ -306,9 +306,9 @@ const PromptHistory = ({ history, onSelect, onRemove, onClear, isOpen, onClose }
                         style={{
                           padding: '3px 6px',
                           background: 'transparent',
-                          border: '1px solid rgba(255,255,255,0.04)',
+                          border: '1px solid #e0b488',
                           borderRadius: '5px',
-                          color: 'rgba(255,255,255,0.2)',
+                          color: '#74283f',
                           cursor: 'pointer',
                           display: 'flex',
                           transition: 'all 0.15s',
@@ -334,7 +334,7 @@ const PromptHistory = ({ history, onSelect, onRemove, onClear, isOpen, onClose }
         style={{
           position: 'fixed',
           inset: 0,
-          background: 'rgba(0,0,0,0.4)',
+          background: 'rgba(60, 6, 22, 0.1)',
           zIndex: 10001,
         }}
       />

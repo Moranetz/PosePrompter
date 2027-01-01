@@ -74,7 +74,7 @@ const VisibilitySettingsModal = ({ isOpen, onClose, categoryGroups, onUpdate }) 
         left: 0,
         right: 0,
         bottom: 0,
-        backgroundColor: 'rgba(0, 0, 0, 0.75)',
+        backgroundColor: 'rgba(150, 0, 74, 0.72)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -89,16 +89,16 @@ const VisibilitySettingsModal = ({ isOpen, onClose, categoryGroups, onUpdate }) 
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
         style={{
-          background: 'linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%)',
+          background: 'linear-gradient(135deg, #fff1dc 0%, #fff1dc 100%)',
           borderRadius: '20px',
           padding: '0',
           maxWidth: '600px',
           width: '100%',
           maxHeight: '90vh',
           overflow: 'auto',
-          boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(139, 92, 246, 0.2)',
+          boxShadow: '0 20px 60px rgba(60, 6, 22, 0.23), 0 0 0 1px rgba(60, 6, 22, 0.09)',
           position: 'relative',
-          border: '1px solid rgba(139, 92, 246, 0.3)',
+          border: '1px solid #b00055',
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -109,7 +109,7 @@ const VisibilitySettingsModal = ({ isOpen, onClose, categoryGroups, onUpdate }) 
             position: 'absolute',
             top: '16px',
             right: '16px',
-            background: 'rgba(255, 255, 255, 0.1)',
+            background: 'rgba(60, 6, 22, 0.09)',
             border: 'none',
             borderRadius: '8px',
             width: '32px',
@@ -118,15 +118,15 @@ const VisibilitySettingsModal = ({ isOpen, onClose, categoryGroups, onUpdate }) 
             alignItems: 'center',
             justifyContent: 'center',
             cursor: 'pointer',
-            color: '#ffffff',
+            color: '#3c0616',
             transition: 'all 0.2s ease',
             zIndex: 10,
           }}
           onMouseEnter={(e) => {
-            e.target.style.background = 'rgba(255, 255, 255, 0.2)';
+            e.target.style.background = 'rgba(60, 6, 22, 0.18)';
           }}
           onMouseLeave={(e) => {
-            e.target.style.background = 'rgba(255, 255, 255, 0.1)';
+            e.target.style.background = 'rgba(60, 6, 22, 0.09)';
           }}
         >
           <X size={18} />
@@ -139,7 +139,7 @@ const VisibilitySettingsModal = ({ isOpen, onClose, categoryGroups, onUpdate }) 
               margin: 0,
               fontSize: '28px',
               fontWeight: '700',
-              color: '#ffffff',
+              color: '#3c0616',
               textAlign: 'center',
               marginBottom: '8px',
             }}
@@ -150,7 +150,7 @@ const VisibilitySettingsModal = ({ isOpen, onClose, categoryGroups, onUpdate }) 
             style={{
               margin: 0,
               fontSize: '14px',
-              color: 'rgba(255, 255, 255, 0.6)',
+              color: '#3c0616',
               textAlign: 'center',
             }}
           >
@@ -161,7 +161,7 @@ const VisibilitySettingsModal = ({ isOpen, onClose, categoryGroups, onUpdate }) 
         {/* Content */}
         <div style={{ padding: '0 32px 32px' }}>
           {loading ? (
-            <div style={{ padding: '40px', textAlign: 'center', color: 'rgba(255, 255, 255, 0.5)' }}>
+            <div style={{ padding: '40px', textAlign: 'center', color: '#74283f' }}>
               Loading...
             </div>
           ) : (
@@ -185,35 +185,35 @@ const VisibilitySettingsModal = ({ isOpen, onClose, categoryGroups, onUpdate }) 
                         alignItems: 'center',
                         gap: '12px',
                         padding: '14px 16px',
-                        background: isHidden ? 'rgba(255, 255, 255, 0.05)' : 'rgba(139, 92, 246, 0.1)',
+                        background: isHidden ? 'rgba(60, 6, 22, 0.045)' : 'rgba(255, 74, 156, 0.22)',
                         border: isHidden
-                          ? '1px solid rgba(255, 255, 255, 0.1)'
-                          : '1px solid rgba(139, 92, 246, 0.3)',
+                          ? '1px solid #e0b488'
+                          : '1px solid #b00055',
                         borderRadius: '10px',
                         cursor: 'pointer',
                         transition: 'all 0.2s ease',
                       }}
                       onMouseEnter={(e) => {
                         e.currentTarget.style.background = isHidden 
-                          ? 'rgba(255, 255, 255, 0.08)' 
-                          : 'rgba(139, 92, 246, 0.15)';
+                          ? 'rgba(60, 6, 22, 0.072)' 
+                          : 'rgba(255, 74, 156, 0.3)';
                       }}
                       onMouseLeave={(e) => {
                         e.currentTarget.style.background = isHidden 
-                          ? 'rgba(255, 255, 255, 0.05)' 
-                          : 'rgba(139, 92, 246, 0.1)';
+                          ? 'rgba(60, 6, 22, 0.045)' 
+                          : 'rgba(255, 74, 156, 0.22)';
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1 }}>
                         {isHidden ? (
-                          <EyeOff size={18} color="rgba(255, 255, 255, 0.5)" />
+                          <EyeOff size={18} color="#74283f" />
                         ) : (
-                          <Eye size={18} color="#8b5cf6" />
+                          <Eye size={18} color="#b00055" />
                         )}
                         <div style={{ flex: 1 }}>
                           <div
                             style={{
-                              color: isHidden ? 'rgba(255, 255, 255, 0.5)' : '#ffffff',
+                              color: isHidden ? '#74283f' : '#3c0616',
                               fontSize: '15px',
                               fontWeight: '500',
                               marginBottom: '2px',
@@ -223,8 +223,8 @@ const VisibilitySettingsModal = ({ isOpen, onClose, categoryGroups, onUpdate }) 
                           </div>
                           <div
                             style={{
-                              color: 'rgba(255, 255, 255, 0.4)',
-                              fontSize: '12px',
+                              color: '#74283f',
+                              fontSize: '14px',
                             }}
                           >
                             {group.description}
@@ -239,7 +239,7 @@ const VisibilitySettingsModal = ({ isOpen, onClose, categoryGroups, onUpdate }) 
                           width: '20px',
                           height: '20px',
                           cursor: 'pointer',
-                          accentColor: '#8b5cf6',
+                          accentColor: '#b00055',
                         }}
                       />
                     </label>
@@ -251,11 +251,11 @@ const VisibilitySettingsModal = ({ isOpen, onClose, categoryGroups, onUpdate }) 
               <div
                 style={{
                   padding: '12px 16px',
-                  background: 'rgba(139, 92, 246, 0.1)',
-                  border: '1px solid rgba(139, 92, 246, 0.3)',
+                  background: 'rgba(255, 74, 156, 0.22)',
+                  border: '1px solid #b00055',
                   borderRadius: '8px',
-                  color: 'rgba(255, 255, 255, 0.7)',
-                  fontSize: '12px',
+                  color: '#3c0616',
+                  fontSize: '14px',
                   marginBottom: '24px',
                 }}
               >
@@ -271,10 +271,10 @@ const VisibilitySettingsModal = ({ isOpen, onClose, categoryGroups, onUpdate }) 
                   style={{
                     flex: 1,
                     padding: '14px',
-                    background: 'rgba(255, 255, 255, 0.05)',
-                    border: '1px solid rgba(139, 92, 246, 0.3)',
+                    background: 'rgba(60, 6, 22, 0.045)',
+                    border: '1px solid #b00055',
                     borderRadius: '10px',
-                    color: '#ffffff',
+                    color: '#3c0616',
                     fontSize: '16px',
                     fontWeight: '600',
                     cursor: saving ? 'not-allowed' : 'pointer',
@@ -291,11 +291,11 @@ const VisibilitySettingsModal = ({ isOpen, onClose, categoryGroups, onUpdate }) 
                     flex: 1,
                     padding: '14px',
                     background: saving
-                      ? 'rgba(139, 92, 246, 0.5)'
-                      : 'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)',
+                      ? 'rgba(255, 74, 156, 0.86)'
+                      : 'linear-gradient(135deg, #ff5aa5 0%, #ff5aa5 100%)',
                     border: 'none',
                     borderRadius: '10px',
-                    color: '#ffffff',
+                    color: '#3c0616',
                     fontSize: '16px',
                     fontWeight: '600',
                     cursor: saving ? 'not-allowed' : 'pointer',
@@ -304,7 +304,7 @@ const VisibilitySettingsModal = ({ isOpen, onClose, categoryGroups, onUpdate }) 
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: '8px',
-                    boxShadow: saving ? 'none' : '0 4px 12px rgba(139, 92, 246, 0.4)',
+                    boxShadow: saving ? 'none' : '0 4px 12px rgba(60, 6, 22, 0.18)',
                   }}
                 >
                   {saving ? 'Saving...' : 'Save Preferences'}

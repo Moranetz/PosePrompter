@@ -161,7 +161,7 @@ const RateAppModal = ({ isOpen, onClose, onSuccess }) => {
               left: 0,
               right: 0,
               bottom: 0,
-              background: 'rgba(0, 0, 0, 0.8)',
+              background: 'rgba(150, 0, 74, 0.72)',
               backdropFilter: 'blur(4px)',
               zIndex: 10002,
               display: 'flex',
@@ -176,13 +176,13 @@ const RateAppModal = ({ isOpen, onClose, onSuccess }) => {
               exit={{ scale: 0.9, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
               style={{
-                background: '#12121a',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                background: '#fff1dc',
+                border: '1px solid #e0b488',
                 borderRadius: '16px',
                 width: '100%',
                 maxWidth: '500px',
                 position: 'relative',
-                boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5)',
+                boxShadow: '0 20px 60px rgba(60, 6, 22, 0.23)',
               }}
             >
               {/* Close button */}
@@ -192,7 +192,7 @@ const RateAppModal = ({ isOpen, onClose, onSuccess }) => {
                   position: 'absolute',
                   top: '16px',
                   right: '16px',
-                  background: 'rgba(255, 255, 255, 0.05)',
+                  background: 'rgba(60, 6, 22, 0.045)',
                   border: 'none',
                   borderRadius: '8px',
                   width: '32px',
@@ -201,17 +201,17 @@ const RateAppModal = ({ isOpen, onClose, onSuccess }) => {
                   alignItems: 'center',
                   justifyContent: 'center',
                   cursor: 'pointer',
-                  color: 'rgba(255, 255, 255, 0.7)',
+                  color: '#3c0616',
                   transition: 'all 0.2s ease',
                   zIndex: 1,
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.background = 'rgba(255, 255, 255, 0.1)';
-                  e.currentTarget.style.color = '#ffffff';
+                  e.currentTarget.style.background = 'rgba(60, 6, 22, 0.09)';
+                  e.currentTarget.style.color = '#3c0616';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
-                  e.currentTarget.style.color = 'rgba(255, 255, 255, 0.7)';
+                  e.currentTarget.style.background = 'rgba(60, 6, 22, 0.045)';
+                  e.currentTarget.style.color = '#3c0616';
                 }}
               >
                 <X size={18} />
@@ -228,17 +228,17 @@ const RateAppModal = ({ isOpen, onClose, onSuccess }) => {
                       width: '64px',
                       height: '64px',
                       borderRadius: '50%',
-                      background: 'rgba(251, 191, 36, 0.1)',
+                      background: 'rgba(255, 178, 45, 0.22)',
                       marginBottom: '16px',
                     }}
                   >
-                    <Star size={32} style={{ color: '#fbbf24' }} fill="#fbbf24" />
+                    <Star size={32} style={{ color: '#8a4200' }} fill="#8a4200" />
                   </div>
                   <h2
                     style={{
                       fontSize: '24px',
                       fontWeight: '700',
-                      color: '#ffffff',
+                      color: '#3c0616',
                       margin: 0,
                       marginBottom: '8px',
                     }}
@@ -248,7 +248,7 @@ const RateAppModal = ({ isOpen, onClose, onSuccess }) => {
                   <p
                     style={{
                       fontSize: '14px',
-                      color: 'rgba(255, 255, 255, 0.6)',
+                      color: '#3c0616',
                       margin: 0,
                     }}
                   >
@@ -262,8 +262,8 @@ const RateAppModal = ({ isOpen, onClose, onSuccess }) => {
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     style={{
-                      background: 'rgba(239, 68, 68, 0.1)',
-                      border: '1px solid rgba(239, 68, 68, 0.3)',
+                      background: 'rgba(216, 50, 74, 0.22)',
+                      border: '1px solid #d8324a',
                       borderRadius: '8px',
                       padding: '12px 16px',
                       marginBottom: '20px',
@@ -272,11 +272,11 @@ const RateAppModal = ({ isOpen, onClose, onSuccess }) => {
                       gap: '12px',
                     }}
                   >
-                    <AlertCircle size={20} color="#ef4444" />
+                    <AlertCircle size={20} color="#b3001f" />
                     <p
                       style={{
                         fontSize: '14px',
-                        color: '#ffffff',
+                        color: '#3c0616',
                         margin: 0,
                         flex: 1,
                       }}
@@ -292,31 +292,31 @@ const RateAppModal = ({ isOpen, onClose, onSuccess }) => {
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     style={{
-                      background: 'rgba(34, 197, 94, 0.1)',
-                      border: '1px solid rgba(34, 197, 94, 0.3)',
+                      background: 'rgba(95, 190, 80, 0.22)',
+                      border: '1px solid #3f9a4a',
                       borderRadius: '12px',
                       padding: '24px',
                       textAlign: 'center',
                       marginBottom: '20px',
                     }}
                   >
-                    <Check size={48} color="#22c55e" style={{ marginBottom: '16px' }} />
+                    <Check size={48} color="#1d6630" style={{ marginBottom: '16px' }} />
                     <h3
                       style={{
                         fontSize: '20px',
                         fontWeight: '600',
-                        color: '#ffffff',
+                        color: '#3c0616',
                         margin: 0,
                         marginBottom: '8px',
                       }}
                     >
-                      {creditsAdded > 0 ? 'Credits Added!' : 'Thank You!'}
+                      {creditsAdded > 0 ? 'Gems added' : 'Thank You!'}
                     </h3>
                     {creditsAdded > 0 && (
                       <p
                         style={{
                           fontSize: '16px',
-                          color: '#22c55e',
+                          color: '#1d6630',
                           margin: 0,
                           fontWeight: '600',
                         }}
@@ -328,7 +328,7 @@ const RateAppModal = ({ isOpen, onClose, onSuccess }) => {
                       <p
                         style={{
                           fontSize: '14px',
-                          color: 'rgba(255, 255, 255, 0.7)',
+                          color: '#3c0616',
                           margin: '8px 0 0 0',
                         }}
                       >
@@ -338,7 +338,7 @@ const RateAppModal = ({ isOpen, onClose, onSuccess }) => {
                     <p
                       style={{
                         fontSize: '14px',
-                        color: 'rgba(255, 255, 255, 0.7)',
+                        color: '#3c0616',
                         margin: '8px 0 0 0',
                       }}
                     >
@@ -363,11 +363,11 @@ const RateAppModal = ({ isOpen, onClose, onSuccess }) => {
                         width: '100%',
                         padding: '14px 24px',
                         background: isSubmitting || !user
-                          ? 'rgba(255, 255, 255, 0.1)'
-                          : 'rgba(251, 191, 36, 0.8)',
+                          ? 'rgba(60, 6, 22, 0.09)'
+                          : 'rgba(255, 178, 45, 1)',
                         border: 'none',
                         borderRadius: '8px',
-                        color: '#ffffff',
+                        color: '#3c0616',
                         fontSize: '16px',
                         fontWeight: '600',
                         cursor: isSubmitting || !user ? 'not-allowed' : 'pointer',
@@ -380,12 +380,12 @@ const RateAppModal = ({ isOpen, onClose, onSuccess }) => {
                       }}
                       onMouseEnter={(e) => {
                         if (!isSubmitting && user) {
-                          e.currentTarget.style.background = 'rgba(251, 191, 36, 1)';
+                          e.currentTarget.style.background = '#ffc24d';
                         }
                       }}
                       onMouseLeave={(e) => {
                         if (!isSubmitting && user) {
-                          e.currentTarget.style.background = 'rgba(251, 191, 36, 0.8)';
+                          e.currentTarget.style.background = 'rgba(255, 178, 45, 1)';
                         }
                       }}
                     >
@@ -396,7 +396,7 @@ const RateAppModal = ({ isOpen, onClose, onSuccess }) => {
                         </>
                       ) : (
                         <>
-                          <Star size={18} fill="#ffffff" />
+                          <Star size={18} fill="#3c0616" />
                           Rate on App Store
                           <ExternalLink size={16} />
                         </>
@@ -410,9 +410,9 @@ const RateAppModal = ({ isOpen, onClose, onSuccess }) => {
                         width: '100%',
                         padding: '12px 24px',
                         background: 'transparent',
-                        border: '1px solid rgba(255, 255, 255, 0.2)',
+                        border: '1px solid #e0b488',
                         borderRadius: '8px',
-                        color: 'rgba(255, 255, 255, 0.7)',
+                        color: '#3c0616',
                         fontSize: '14px',
                         fontWeight: '500',
                         cursor: isSubmitting ? 'not-allowed' : 'pointer',
@@ -421,14 +421,14 @@ const RateAppModal = ({ isOpen, onClose, onSuccess }) => {
                       }}
                       onMouseEnter={(e) => {
                         if (!isSubmitting) {
-                          e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
-                          e.currentTarget.style.color = '#ffffff';
+                          e.currentTarget.style.background = 'rgba(60, 6, 22, 0.045)';
+                          e.currentTarget.style.color = '#3c0616';
                         }
                       }}
                       onMouseLeave={(e) => {
                         if (!isSubmitting) {
                           e.currentTarget.style.background = 'transparent';
-                          e.currentTarget.style.color = 'rgba(255, 255, 255, 0.7)';
+                          e.currentTarget.style.color = '#3c0616';
                         }
                       }}
                     >

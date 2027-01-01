@@ -142,7 +142,7 @@ const ImageToPromptModal = ({ isOpen, onClose, onSaveOption, categories }) => {
       style={{
         position: 'fixed',
         top: 0, left: 0, right: 0, bottom: 0,
-        backgroundColor: 'rgba(0, 0, 0, 0.75)',
+        backgroundColor: 'rgba(150, 0, 74, 0.72)',
         backdropFilter: 'blur(4px)',
         display: 'flex',
         alignItems: 'center',
@@ -156,15 +156,15 @@ const ImageToPromptModal = ({ isOpen, onClose, onSaveOption, categories }) => {
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
         style={{
-          background: 'linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%)',
+          background: 'linear-gradient(135deg, #fff1dc 0%, #fff1dc 100%)',
           borderRadius: '20px',
           padding: '32px',
           maxWidth: '640px',
           width: '90%',
           maxHeight: '85vh',
           overflow: 'auto',
-          boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(168, 85, 247, 0.2)',
-          border: '1px solid rgba(168, 85, 247, 0.3)',
+          boxShadow: '0 20px 60px rgba(60, 6, 22, 0.23), 0 0 0 1px rgba(60, 6, 22, 0.09)',
+          border: '1px solid #b00055',
           position: 'relative',
         }}
         onClick={(e) => e.stopPropagation()}
@@ -174,9 +174,9 @@ const ImageToPromptModal = ({ isOpen, onClose, onSaveOption, categories }) => {
           onClick={handleClose}
           style={{
             position: 'absolute', top: '16px', right: '16px',
-            background: 'rgba(255,255,255,0.06)', border: 'none',
+            background: 'rgba(60, 6, 22, 0.054)', border: 'none',
             borderRadius: '8px', padding: '6px', cursor: 'pointer',
-            color: 'rgba(255,255,255,0.5)', display: 'flex',
+            color: '#74283f', display: 'flex',
           }}
         >
           <X size={18} />
@@ -184,8 +184,8 @@ const ImageToPromptModal = ({ isOpen, onClose, onSaveOption, categories }) => {
 
         {/* Header */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '24px' }}>
-          <Camera size={22} color="#a855f7" />
-          <h3 style={{ margin: 0, fontSize: '22px', fontWeight: '600', color: '#ffffff' }}>
+          <Camera size={22} color="#b00055" />
+          <h3 style={{ margin: 0, fontSize: '22px', fontWeight: '600', color: '#3c0616' }}>
             Generate Prompt from Photo
           </h3>
         </div>
@@ -198,21 +198,21 @@ const ImageToPromptModal = ({ isOpen, onClose, onSaveOption, categories }) => {
             onDragLeave={handleDragLeave}
             onClick={() => fileInputRef.current?.click()}
             style={{
-              border: `2px dashed ${dragOver ? '#a855f7' : 'rgba(168, 85, 247, 0.3)'}`,
+              border: `2px dashed ${dragOver ? '#b00055' : '#b00055'}`,
               borderRadius: '16px',
               padding: '48px 24px',
               textAlign: 'center',
               cursor: 'pointer',
-              background: dragOver ? 'rgba(168, 85, 247, 0.08)' : 'rgba(255,255,255,0.02)',
+              background: dragOver ? 'rgba(255, 74, 156, 0.19)' : 'rgba(60, 6, 22, 0.018)',
               transition: 'all 0.2s ease',
               marginBottom: '20px',
             }}
           >
-            <Upload size={36} color={dragOver ? '#a855f7' : 'rgba(255,255,255,0.3)'} style={{ marginBottom: '12px' }} />
-            <p style={{ margin: '0 0 6px 0', color: 'rgba(255,255,255,0.7)', fontSize: '15px', fontWeight: '500' }}>
+            <Upload size={36} color={dragOver ? '#b00055' : '#74283f'} style={{ marginBottom: '12px' }} />
+            <p style={{ margin: '0 0 6px 0', color: '#3c0616', fontSize: '15px', fontWeight: '500' }}>
               Drop an image here or click to upload
             </p>
-            <p style={{ margin: 0, color: 'rgba(255,255,255,0.35)', fontSize: '12px' }}>
+            <p style={{ margin: 0, color: '#74283f', fontSize: '14px' }}>
               JPG, PNG, or WebP — max 5 MB
             </p>
             <input
@@ -234,16 +234,16 @@ const ImageToPromptModal = ({ isOpen, onClose, onSaveOption, categories }) => {
                 maxHeight: '240px',
                 objectFit: 'contain',
                 borderRadius: '12px',
-                border: '1px solid rgba(255,255,255,0.08)',
+                border: '1px solid #e0b488',
               }}
             />
             <button
               onClick={() => { setFile(null); setPreview(null); setGeneratedPrompt(''); setGeneratedTitle(''); setError(null); setSaved(false); }}
               style={{
                 position: 'absolute', top: '8px', right: '8px',
-                background: 'rgba(0,0,0,0.6)', border: 'none',
+                background: 'rgba(150, 0, 74, 0.72)', border: 'none',
                 borderRadius: '6px', padding: '4px', cursor: 'pointer',
-                color: '#fff', display: 'flex',
+                color: '#3c0616', display: 'flex',
               }}
             >
               <X size={14} />
@@ -253,7 +253,7 @@ const ImageToPromptModal = ({ isOpen, onClose, onSaveOption, categories }) => {
 
         {/* Category picker */}
         <div style={{ marginBottom: '20px' }}>
-          <label style={{ display: 'block', marginBottom: '8px', fontSize: '13px', fontWeight: '500', color: 'rgba(255,255,255,0.6)' }}>
+          <label style={{ display: 'block', marginBottom: '8px', fontSize: '14px', fontWeight: '500', color: '#3c0616' }}>
             Target Category
           </label>
           <div style={{ position: 'relative' }}>
@@ -263,25 +263,25 @@ const ImageToPromptModal = ({ isOpen, onClose, onSaveOption, categories }) => {
               style={{
                 width: '100%',
                 padding: '10px 36px 10px 12px',
-                background: 'rgba(255,255,255,0.05)',
-                border: '1px solid rgba(168, 85, 247, 0.3)',
+                background: 'rgba(60, 6, 22, 0.045)',
+                border: '1px solid #b00055',
                 borderRadius: '10px',
                 fontSize: '14px',
-                color: '#ffffff',
+                color: '#3c0616',
                 appearance: 'none',
                 cursor: 'pointer',
                 outline: 'none',
               }}
             >
               {availableCategories.map((cat) => (
-                <option key={cat} value={cat} style={{ background: '#1a1a2e', color: '#fff' }}>
+                <option key={cat} value={cat} style={{ background: '#fff1dc', color: '#3c0616' }}>
                   {categoryDisplayNames[cat] || cat}
                 </option>
               ))}
             </select>
             <ChevronDown
               size={16}
-              color="rgba(255,255,255,0.4)"
+              color="#74283f"
               style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
             />
           </div>
@@ -296,11 +296,11 @@ const ImageToPromptModal = ({ isOpen, onClose, onSaveOption, categories }) => {
               exit={{ opacity: 0, height: 0 }}
               style={{
                 padding: '10px 14px',
-                background: 'rgba(239, 68, 68, 0.1)',
-                border: '1px solid rgba(239, 68, 68, 0.3)',
+                background: 'rgba(216, 50, 74, 0.22)',
+                border: '1px solid #d8324a',
                 borderRadius: '10px',
-                color: '#fca5a5',
-                fontSize: '13px',
+                color: '#b3001f',
+                fontSize: '14px',
                 marginBottom: '16px',
               }}
             >
@@ -318,20 +318,20 @@ const ImageToPromptModal = ({ isOpen, onClose, onSaveOption, categories }) => {
               width: '100%',
               padding: '14px',
               background: analyzing
-                ? 'rgba(168, 85, 247, 0.3)'
-                : 'linear-gradient(135deg, #a855f7 0%, #7c3aed 100%)',
+                ? 'rgba(255, 74, 156, 0.54)'
+                : 'linear-gradient(135deg, #ff5aa5 0%, #ff5aa5 100%)',
               border: 'none',
               borderRadius: '12px',
               cursor: analyzing ? 'not-allowed' : 'pointer',
               fontSize: '15px',
               fontWeight: '600',
-              color: '#ffffff',
+              color: '#3c0616',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               gap: '8px',
               transition: 'all 0.2s ease',
-              boxShadow: analyzing ? 'none' : '0 4px 16px rgba(168, 85, 247, 0.4)',
+              boxShadow: analyzing ? 'none' : '0 4px 16px rgba(60, 6, 22, 0.18)',
               marginBottom: '16px',
             }}
           >
@@ -353,7 +353,7 @@ const ImageToPromptModal = ({ isOpen, onClose, onSaveOption, categories }) => {
         {generatedPrompt && (
           <>
             <div style={{ marginBottom: '16px' }}>
-              <label style={{ display: 'block', marginBottom: '8px', fontSize: '13px', fontWeight: '500', color: 'rgba(255,255,255,0.6)' }}>
+              <label style={{ display: 'block', marginBottom: '8px', fontSize: '14px', fontWeight: '500', color: '#3c0616' }}>
                 Title
               </label>
               <input
@@ -363,11 +363,11 @@ const ImageToPromptModal = ({ isOpen, onClose, onSaveOption, categories }) => {
                 style={{
                   width: '100%',
                   padding: '10px 12px',
-                  background: 'rgba(255,255,255,0.05)',
-                  border: '1px solid rgba(168, 85, 247, 0.3)',
+                  background: 'rgba(60, 6, 22, 0.045)',
+                  border: '1px solid #b00055',
                   borderRadius: '10px',
                   fontSize: '14px',
-                  color: '#ffffff',
+                  color: '#3c0616',
                   boxSizing: 'border-box',
                   outline: 'none',
                 }}
@@ -375,7 +375,7 @@ const ImageToPromptModal = ({ isOpen, onClose, onSaveOption, categories }) => {
             </div>
 
             <div style={{ marginBottom: '20px' }}>
-              <label style={{ display: 'block', marginBottom: '8px', fontSize: '13px', fontWeight: '500', color: 'rgba(255,255,255,0.6)' }}>
+              <label style={{ display: 'block', marginBottom: '8px', fontSize: '14px', fontWeight: '500', color: '#3c0616' }}>
                 Generated Prompt — edit as needed
               </label>
               <textarea
@@ -385,14 +385,14 @@ const ImageToPromptModal = ({ isOpen, onClose, onSaveOption, categories }) => {
                   width: '100%',
                   minHeight: '180px',
                   padding: '12px',
-                  background: 'rgba(255,255,255,0.05)',
-                  border: '1px solid rgba(168, 85, 247, 0.3)',
+                  background: 'rgba(60, 6, 22, 0.045)',
+                  border: '1px solid #b00055',
                   borderRadius: '10px',
-                  fontSize: '13px',
+                  fontSize: '14px',
                   lineHeight: '1.5',
                   fontFamily: 'inherit',
                   resize: 'vertical',
-                  color: '#ffffff',
+                  color: '#3c0616',
                   boxSizing: 'border-box',
                   outline: 'none',
                 }}
@@ -407,13 +407,13 @@ const ImageToPromptModal = ({ isOpen, onClose, onSaveOption, categories }) => {
                 style={{
                   flex: 1,
                   padding: '12px',
-                  background: 'rgba(255,255,255,0.05)',
-                  border: '1px solid rgba(168, 85, 247, 0.3)',
+                  background: 'rgba(60, 6, 22, 0.045)',
+                  border: '1px solid #b00055',
                   borderRadius: '10px',
                   cursor: analyzing ? 'not-allowed' : 'pointer',
-                  fontSize: '13px',
+                  fontSize: '14px',
                   fontWeight: '500',
-                  color: '#ffffff',
+                  color: '#3c0616',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -431,21 +431,21 @@ const ImageToPromptModal = ({ isOpen, onClose, onSaveOption, categories }) => {
                   flex: 2,
                   padding: '12px',
                   background: saved
-                    ? 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)'
+                    ? 'linear-gradient(135deg, #8fdc72 0%, #8fdc72 100%)'
                     : (generatedPrompt.trim() && generatedTitle.trim())
-                      ? 'linear-gradient(135deg, #a855f7 0%, #7c3aed 100%)'
-                      : 'rgba(168, 85, 247, 0.3)',
+                      ? 'linear-gradient(135deg, #ff5aa5 0%, #ff5aa5 100%)'
+                      : 'rgba(255, 74, 156, 0.54)',
                   border: 'none',
                   borderRadius: '10px',
                   cursor: (saved || !generatedPrompt.trim() || !generatedTitle.trim()) ? 'not-allowed' : 'pointer',
                   fontSize: '14px',
                   fontWeight: '600',
-                  color: '#ffffff',
+                  color: '#3c0616',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '6px',
-                  boxShadow: saved ? '0 4px 12px rgba(34,197,94,0.3)' : '0 4px 12px rgba(168,85,247,0.3)',
+                  boxShadow: saved ? '0 4px 12px rgba(60, 6, 22, 0.14)' : '0 4px 12px rgba(60, 6, 22, 0.14)',
                 }}
               >
                 {saved ? (

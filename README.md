@@ -10,7 +10,11 @@ Turning a look into menus makes you name things people usually leave unsaid. Bod
 
 Pictures are paid for with credits, and I got those payments wrong in several ways. I wrote up the mistakes in [their own project](https://github.com/Moranetz/poseprompter-stripe-teardown). What this one can't tell you is whether the finished picture looks like the one you had in mind.
 
-The web app is at [pose-prompter.web.app](https://pose-prompter.web.app).
+<img src="docs/studio.png" width="760" alt="The builder. A wooden figure stands on a round stand with one hand in its red hair, and the brass plate under it says LEANING S-CURVE GESTURE. The menus and the finished prompt are on the right.">
+
+Tap an arm, a leg or the hair to open its menu. The figure has no face until you pick one.
+
+The web app is at [pose-prompter.web.app](https://pose-prompter.web.app). It still has the older, dark look.
 
 ## What you can do
 
@@ -45,7 +49,7 @@ npm run build
 |---|---|
 | `src/` | The React web app |
 | `src/data/categories/` | The options in each category |
-| `src/components/ArticulatedFigure/` | The jointed figure |
+| `src/studio/` | The builder screen and the wooden figure. `pose.js` turns each choice into joint angles |
 | `server/` | Payments, credits and image generation |
 | `PosePrompterApp/` | The iPhone app. It builds and copies prompts; making images and buying credits are switched off until it can talk to the server |
 

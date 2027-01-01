@@ -12,7 +12,7 @@ const StorageIssueModal = ({ isOpen, onClose, errorInfo }) => {
         left: 0,
         right: 0,
         bottom: 0,
-        backgroundColor: 'rgba(0, 0, 0, 0.75)',
+        backgroundColor: 'rgba(150, 0, 74, 0.72)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -24,13 +24,13 @@ const StorageIssueModal = ({ isOpen, onClose, errorInfo }) => {
     >
       <div
         style={{
-          background: 'linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%)',
+          background: 'linear-gradient(135deg, #fff1dc 0%, #fff1dc 100%)',
           borderRadius: '20px',
           padding: '32px',
           maxWidth: '600px',
           width: '100%',
-          boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5)',
-          border: '1px solid rgba(251, 191, 36, 0.3)',
+          boxShadow: '0 20px 60px rgba(60, 6, 22, 0.23)',
+          border: '1px solid #d98a1c',
           position: 'relative'
         }}
         onClick={(e) => e.stopPropagation()}
@@ -42,7 +42,7 @@ const StorageIssueModal = ({ isOpen, onClose, errorInfo }) => {
             position: 'absolute',
             top: '16px',
             right: '16px',
-            background: 'rgba(255, 255, 255, 0.1)',
+            background: 'rgba(60, 6, 22, 0.09)',
             border: 'none',
             borderRadius: '8px',
             width: '32px',
@@ -51,14 +51,14 @@ const StorageIssueModal = ({ isOpen, onClose, errorInfo }) => {
             alignItems: 'center',
             justifyContent: 'center',
             cursor: 'pointer',
-            color: '#ffffff',
+            color: '#3c0616',
             transition: 'all 0.2s ease'
           }}
           onMouseEnter={(e) => {
-            e.target.style.background = 'rgba(255, 255, 255, 0.2)';
+            e.target.style.background = 'rgba(60, 6, 22, 0.18)';
           }}
           onMouseLeave={(e) => {
-            e.target.style.background = 'rgba(255, 255, 255, 0.1)';
+            e.target.style.background = 'rgba(60, 6, 22, 0.09)';
           }}
         >
           <X size={18} />
@@ -69,7 +69,7 @@ const StorageIssueModal = ({ isOpen, onClose, errorInfo }) => {
           <AlertTriangle
             size={64}
             style={{
-              color: '#fbbf24',
+              color: '#8a4200',
               margin: '0 auto'
             }}
           />
@@ -80,7 +80,7 @@ const StorageIssueModal = ({ isOpen, onClose, errorInfo }) => {
           style={{
             fontSize: '24px',
             fontWeight: '700',
-            color: '#ffffff',
+            color: '#3c0616',
             marginBottom: '16px',
             textAlign: 'center'
           }}
@@ -92,7 +92,7 @@ const StorageIssueModal = ({ isOpen, onClose, errorInfo }) => {
         <p
           style={{
             fontSize: '16px',
-            color: 'rgba(255, 255, 255, 0.8)',
+            color: '#3c0616',
             marginBottom: '24px',
             lineHeight: '1.6',
             textAlign: 'center'
@@ -105,7 +105,7 @@ const StorageIssueModal = ({ isOpen, onClose, errorInfo }) => {
         {errorInfo.instructions && errorInfo.instructions.length > 0 && (
           <div
             style={{
-              background: 'rgba(255, 255, 255, 0.05)',
+              background: 'rgba(60, 6, 22, 0.045)',
               borderRadius: '12px',
               padding: '20px',
               marginBottom: '24px'
@@ -115,7 +115,7 @@ const StorageIssueModal = ({ isOpen, onClose, errorInfo }) => {
               style={{
                 fontSize: '16px',
                 fontWeight: '600',
-                color: '#ffffff',
+                color: '#3c0616',
                 marginBottom: '12px'
               }}
             >
@@ -125,7 +125,7 @@ const StorageIssueModal = ({ isOpen, onClose, errorInfo }) => {
               style={{
                 margin: 0,
                 paddingLeft: '20px',
-                color: 'rgba(255, 255, 255, 0.7)',
+                color: '#3c0616',
                 lineHeight: '1.8'
               }}
             >
@@ -141,22 +141,22 @@ const StorageIssueModal = ({ isOpen, onClose, errorInfo }) => {
         {/* Browser-specific help */}
         <div
           style={{
-            background: 'rgba(139, 92, 246, 0.1)',
+            background: 'rgba(255, 74, 156, 0.22)',
             borderRadius: '12px',
             padding: '16px',
             marginBottom: '24px',
-            border: '1px solid rgba(139, 92, 246, 0.3)'
+            border: '1px solid #b00055'
           }}
         >
           <p
             style={{
               fontSize: '14px',
-              color: 'rgba(255, 255, 255, 0.7)',
+              color: '#3c0616',
               margin: 0,
               lineHeight: '1.6'
             }}
           >
-            <strong style={{ color: '#ffffff' }}>Tip:</strong> If you're using Safari, try Chrome or
+            <strong style={{ color: '#3c0616' }}>Tip:</strong> If you're using Safari, try Chrome or
             Firefox for better compatibility. These browsers handle authentication more reliably.
           </p>
         </div>
@@ -167,23 +167,23 @@ const StorageIssueModal = ({ isOpen, onClose, errorInfo }) => {
             onClick={onClose}
             style={{
               padding: '12px 24px',
-              background: 'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)',
+              background: 'linear-gradient(135deg, #ff5aa5 0%, #ff5aa5 100%)',
               border: 'none',
               borderRadius: '10px',
-              color: '#ffffff',
+              color: '#3c0616',
               fontSize: '16px',
               fontWeight: '600',
               cursor: 'pointer',
               transition: 'all 0.2s ease',
-              boxShadow: '0 4px 12px rgba(139, 92, 246, 0.4)'
+              boxShadow: '0 4px 12px rgba(60, 6, 22, 0.18)'
             }}
             onMouseEnter={(e) => {
               e.target.style.transform = 'translateY(-1px)';
-              e.target.style.boxShadow = '0 6px 16px rgba(139, 92, 246, 0.5)';
+              e.target.style.boxShadow = '0 6px 16px rgba(60, 6, 22, 0.23)';
             }}
             onMouseLeave={(e) => {
               e.target.style.transform = 'translateY(0)';
-              e.target.style.boxShadow = '0 4px 12px rgba(139, 92, 246, 0.4)';
+              e.target.style.boxShadow = '0 4px 12px rgba(60, 6, 22, 0.18)';
             }}
           >
             I'll Fix My Settings
