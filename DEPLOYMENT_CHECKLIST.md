@@ -63,9 +63,8 @@ Use this checklist before deploying Pose Prompter to production.
 - [ ] Don't overwrite `index.html` (no)
 
 ### Build and Deploy
-- [ ] Build production bundle: `npm run build`
-- [ ] Test production build locally: `npm run preview`
-- [ ] Deploy to Firebase Hosting: `firebase deploy --only hosting`
+- [ ] Test production build locally: `npm run build`, then `npm run preview`
+- [ ] Build and deploy to Firebase Hosting: `npm run release`. It stops before building if a setting from `.env.production` is missing
 - [ ] Verify deployment at your Firebase Hosting URL
 
 ### Custom Domain (Optional)

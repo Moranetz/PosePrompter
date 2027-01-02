@@ -20,6 +20,15 @@ These variables are required for Firebase to work. Get them from your Firebase p
 | `VITE_FIREBASE_APP_ID` | Firebase app ID | `1:123456789012:web:abcdef1234567890` | Yes |
 | `VITE_FIREBASE_MEASUREMENT_ID` | Firebase Analytics measurement ID | `G-XXXXXXXXXX` | No (optional) |
 
+### Server, payments and visits
+
+| Variable | Description | Example | Required |
+|----------|-------------|---------|----------|
+| `VITE_API_URL` | Address of the server, ending with `/api` | `http://localhost:3001/api` | For making pictures, buying gems and deleting an account |
+| `VITE_STRIPE_PUBLISHABLE_KEY` | Stripe publishable key. Without it every buy button is hidden and the rest works | `pk_test_xxxxxxxxxxxxx` | No (optional) |
+| `VITE_POSTHOG_KEY` | PostHog key for counting visits | `phc_xxxxxxxxxxxxx` | No (optional) |
+| `VITE_POSTHOG_HOST` | PostHog address | `https://us.i.posthog.com` | No (optional) |
+
 ### AI Image Generation API Keys
 
 **IMPORTANT:** These API keys are **NOT** used in client-side code. All image generation goes through the backend API server for security. These keys should **ONLY** be configured in the server's `.env` file (see Backend Server Environment Variables below).

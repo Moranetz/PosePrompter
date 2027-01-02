@@ -43,6 +43,8 @@ npm test
 npm run build
 ```
 
+Without a Stripe key the buy buttons are hidden, and building and copying prompts still works.
+
 ## Where things are
 
 | Path | What's there |

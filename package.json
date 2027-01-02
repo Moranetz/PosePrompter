@@ -9,6 +9,7 @@
     "dev:all": "concurrently \"npm run dev:server\" \"npm run dev\" --names \"backend,frontend\" --prefix-colors \"cyan,green\"",
     "build": "vite build",
     "preview": "vite preview",
+    "release": "node scripts/check-live-settings.mjs && vite build && firebase deploy --only hosting --project pose-prompter",
     "test": "vitest",
     "test:ui": "vitest --ui",
     "test:coverage": "vitest --coverage"
