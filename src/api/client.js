@@ -245,7 +245,7 @@ class ApiClient {
           const error = {
             status: response.status,
             statusText: response.statusText,
-            message: errorData.message || `HTTP ${response.status}: ${response.statusText}`,
+            message: errorData.message || errorData.error || `HTTP ${response.status}: ${response.statusText}`,
             data: errorData,
             response,
           };
@@ -264,6 +264,14 @@ class ApiClient {
         // Parse response
         const contentType = response.headers.get('content-type');
         let data;
+
+        // The server only sends JSON. A web page here means the site answered in its place, so
+        // nothing was done, and passing it on would show "deleted" for an account that isn't.
+        if (contentType?.includes('text/html')) {
+          const noServer = new Error("The server isn't answering. Nothing was changed.");
+          noServer.isNoServer = true;
+          throw noServer;
+        }
         
         if (contentType?.includes('application/json')) {
           data = await response.json();

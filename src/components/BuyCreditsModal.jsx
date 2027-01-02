@@ -13,7 +13,7 @@ import {
   useElements,
   Elements,
 } from '@stripe/react-stripe-js';
-import { loadStripe } from '@stripe/stripe-js';
+import { openStripe } from '../config/payments.js';
 import { X, Gem, Loader2, Check, AlertCircle } from 'lucide-react';
 import { useAuth } from '../contexts/UserContext';
 import { getUserProfile } from '../firestoreService';
@@ -23,8 +23,7 @@ import Confetti from './Animations/Confetti';
 import { TOUCH_TARGETS, SPACING, TYPOGRAPHY, PATTERNS } from '../config/uxDesignSystem';
 
 // Load Stripe for nested Elements
-// Without a key Stripe throws and takes the page down, so leave payments off instead.
-const stripePromise = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY ? loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY) : null;
+const stripePromise = openStripe();
 
 // Credit packages configuration (must match server)
 const CREDIT_PACKAGES = [

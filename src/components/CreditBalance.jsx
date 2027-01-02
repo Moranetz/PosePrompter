@@ -7,6 +7,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/UserContext';
 import { getUserProfile } from '../firestoreService';
+import { canBuyGems } from '../config/payments.js';
 import BuyCreditsModal from './BuyCreditsModal';
 
 const CreditBalance = () => {
@@ -58,10 +59,14 @@ const CreditBalance = () => {
     return null;
   }
 
+  const balance = loading && credits === null ? 'Gems' : `${credits.toLocaleString()} ${credits === 1 ? 'gem' : 'gems'}`;
+
+  if (!canBuyGems()) return <span>{balance}</span>;
+
   return (
     <>
       <button onClick={() => setShowBuyModal(true)} aria-label={`Get gems. You have ${credits ?? 0}.`}>
-        {loading && credits === null ? 'Gems' : `${credits.toLocaleString()} ${credits === 1 ? 'gem' : 'gems'}`}
+        {balance}
       </button>
 
       <BuyCreditsModal

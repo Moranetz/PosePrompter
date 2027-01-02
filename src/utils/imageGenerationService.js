@@ -356,7 +356,8 @@ const generateViaBackend = async (provider, prompt, options = {}, userId = null)
     if (userId) {
       try {
         const { reportError } = await import('./errorReportingService.js');
-        await reportError(userId, error, {
+        // Not awaited: with no connection this never finishes, and the person would wait forever.
+        reportError(userId, error, {
           component: 'imageGenerationService',
           action: 'generateViaBackend',
           metadata: { provider, status: error.status },
@@ -577,7 +578,8 @@ export const generateImage = async (provider, prompt, options = {}, userId = nul
     if (userId) {
       try {
         const { reportError } = await import('./errorReportingService.js');
-        await reportError(userId, error, {
+        // Not awaited: with no connection this never finishes, and the person would wait forever.
+        reportError(userId, error, {
           component: 'imageGenerationService',
           action: 'generateImage',
           metadata: { provider, prompt: prompt.substring(0, 100) },

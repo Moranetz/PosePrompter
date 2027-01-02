@@ -6,12 +6,10 @@
  */
 
 import React from 'react';
-import { loadStripe } from '@stripe/stripe-js';
 import { Elements } from '@stripe/react-stripe-js';
+import { canBuyGems, openStripe } from '../config/payments.js';
 
-// Load Stripe publishable key from environment variable
-// Without a key Stripe throws and takes the page down, so leave payments off instead.
-const stripePromise = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY ? loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY) : null;
+const stripePromise = openStripe();
 
 /**
  * StripeProvider Component
@@ -20,13 +18,7 @@ const stripePromise = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY ? loadStripe(i
  * @param {React.ReactNode} props.children - Child components that need Stripe context
  */
 const StripeProvider = ({ children }) => {
-  // Check if Stripe key is configured
-  if (!import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY) {
-    console.warn(
-      '[StripeProvider] VITE_STRIPE_PUBLISHABLE_KEY not found in environment variables. ' +
-      'Stripe payments will not work. Please add it to your .env.local file.'
-    );
-  }
+  if (!canBuyGems()) return children;
 
   // Elements wrapper - doesn't need clientSecret or mode at this level
   // The actual clientSecret will be provided in nested Elements in BuyCreditsModal

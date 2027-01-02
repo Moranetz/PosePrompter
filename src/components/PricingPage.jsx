@@ -4,6 +4,7 @@ import { Star, ArrowLeft, Gem } from 'lucide-react';
 import Header from './Header';
 import { useAuth } from '../contexts/UserContext';
 import { CREDIT_COSTS, PROVIDERS } from '../utils/imageGenerationService';
+import { canBuyGems } from '../config/payments.js';
 import BuyCreditsModal from './BuyCreditsModal';
 import AuthModal from './AuthModal';
 
@@ -100,7 +101,7 @@ const PricingPage = ({ onClose }) => {
               lineHeight: '1.6'
             }}
           >
-            One-time purchase. No subscriptions.
+            {canBuyGems() ? 'One-time purchase. No subscriptions.' : "Gems aren't on sale right now."}
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -147,7 +148,7 @@ const PricingPage = ({ onClose }) => {
         </div>
 
         {/* Gem Packages Grid */}
-        <div style={{
+        {canBuyGems() && <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
           gap: '24px',
@@ -363,7 +364,7 @@ const PricingPage = ({ onClose }) => {
               </button>
             </motion.div>
           ))}
-        </div>
+        </div>}
       </main>
 
       <BuyCreditsModal isOpen={buying} onClose={() => setBuying(false)} onSuccess={() => {}} />

@@ -19,6 +19,7 @@ import { generateImage, PROVIDERS, checkCredits, isProviderAvailable, CREDIT_COS
 import { getErrorMessage } from '../utils/errorHandler';
 import { logger } from '../utils/logger';
 import apiClient from '../api/client';
+import { canBuyGems } from '../config/payments.js';
 import Header from './Header';
 import RateAppModal from './RateAppModal';
 import { TOUCH_TARGETS, PROGRESS, getProgressPercent, SPACING, TYPOGRAPHY, PATTERNS } from '../config/uxDesignSystem';
@@ -256,7 +257,13 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
             }
           } catch (err) {
             logger.error(`Generation error for variation ${index + 1}:`, err);
-            errors.push(`Variation ${index + 1}: ${getErrorMessage(err)}`);
+            // The server explains a refusal in words. Anything else means it never really answered.
+            const answer = err.data?.error && (err.data.message || err.data.error);
+            const noAnswer = err instanceof TypeError || err.isNoServer || err.status;
+            const reason = answer || (noAnswer
+              ? "The picture server isn't answering. Check your connection, or try again in a few minutes."
+              : getErrorMessage(err));
+            errors.push(numVariations > 1 ? `Variation ${index + 1}: ${reason}` : reason);
             setGeneratingCount(prev => prev + 1);
             return null;
           }
@@ -472,14 +479,16 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
               marginBottom: '12px',
               color: '#3c0616'
             }}>
-              Sign In Required
+              {canBuyGems() ? 'Sign In Required' : 'Pictures are off for now'}
             </h2>
             <p style={{
               fontSize: '16px',
               color: '#3c0616',
               marginBottom: '24px'
             }}>
-              Please sign in to use the AI Image Generator
+              {canBuyGems()
+                ? 'Please sign in to use the AI Image Generator'
+                : "A picture costs gems, and gems aren't on sale right now. Your prompt is free: go back, copy it, and paste it into any image maker. If you already have gems, sign in to use them."}
             </p>
           </motion.div>
         </div>
@@ -549,7 +558,7 @@ const AIImageGenerator = ({ currentPrompt: externalPrompt, onPromptChange }) => 
           color: '#3c0616',
           lineHeight: '1.6'
         }}>
-          Turn your prompt into a picture.{CREDIT_COSTS[selectedModel] ? ` Each one costs ${CREDIT_COSTS[selectedModel]} gems.` : ''}
+          Turn your prompt into a picture.{CREDIT_COSTS[selectedModel] ? ` Each one costs ${CREDIT_COSTS[selectedModel]} gems.` : ''}{!canBuyGems() && " Gems aren't on sale right now, so this only works with gems you already have."}
         </p>
       </motion.div>
 
